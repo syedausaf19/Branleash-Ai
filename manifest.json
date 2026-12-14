@@ -1,0 +1,11 @@
+{"id":"/","name":"Branleash — Five Softwares, One Window","short_name":"Branleash",
+"description":"SCMS, SCCMS, GADMS, BMS and CMS in one download, operated by Branleash AI. Business, On Your Command.",
+"lang":"en","start_url":"/home.html","scope":"/","display":"standalone",
+"background_color":"#083b2a","theme_color":"#0a7d4f","categories":["business","productivity"],
+"icons":[{"src":"/icon-branleash-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+{"src":"/icon-branleash-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+{"src":"/icon-branleash-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
+"shortcuts":[
+{"name":"Branleash AI","url":"/ai.html","icons":[{"src":"/icon-branleash-192.png","sizes":"192x192"}]},
+{"name":"My Softwares","url":"/home.html","icons":[{"src":"/icon-branleash-192.png","sizes":"192x192"}]},
+{"name":"One Subscription","url":"/subscription.html","icons":[{"src":"/icon-branleash-192.png","sizes":"192x192"}]}]}

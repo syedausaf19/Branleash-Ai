@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Softwares — Branleash One</title>
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/branleash-one.css"></head>
+<body>
+<header class="top"><div class="topin">
+<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
+<nav class="nav"><a class="on" href="/home.html">Softwares</a><a href="/ai.html">Branleash AI</a><a href="/subscription.html">One Subscription</a><a href="/knowledge.html">AI Knowledge</a><a href="/guide.html">Guide</a><a href="#" id="authLink">Sign In</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><span class="pill" id="planPill">Free services open</span>
+<h1 id="hello">Which software do you want to open?</h1>
+<p>Open any software and use its free services. Paid features open with the one pack subscription — or with that software's own subscription. Branleash AI is complementary with every software, so let it do the work on your command.</p>
+<p><a class="btn" href="/ai.html">✨ Command Branleash AI</a>
+<button class="btn ghost" id="installBtn" type="button">⬇ Install on this device</button></p>
+<p id="msg" role="status"></p></section>
+
+<div class="grid" id="apps"></div>
+
+<section class="panel"><h2>Free services — no subscription needed</h2>
+<div id="freeList" class="muted"></div>
+<p class="muted">Sending messages, publishing and paid AI work always show the full calculation first and need your approval. Nothing is charged without it.</p>
+<p><a class="btn" href="/subscription.html">One subscription — all five softwares</a></p></section>
+</main>
+<footer class="footer">Branleash by HiFive Matrix</footer>
+<script src="/branleash-knowledge.js"></script>
+<script src="/branleash-one.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function render(acc){
+ var g=$("apps");g.innerHTML="";
+ Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
+  var open=acc.apps[k];
+  var el=document.createElement("a");el.className="card";el.href=BranleashOne.appUrl(k,"dashboard");
+  el.innerHTML="<span class='ic'>"+a.icon+"</span><b>"+a.name+"</b><span>"+a.full+"</span>"+
+   (open?"<span class='badge'>● Subscribed — open</span>":"<span class='badge free'>Free services open</span><span class='badge lock'>🔒 Paid features locked</span>")+
+   "<span>"+a.free.join(" · ")+"</span>";
+  g.appendChild(el);});
+ var ai=document.createElement("a");ai.className="card";ai.href="/ai.html";
+ ai.innerHTML="<span class='ic'>✨</span><b>Branleash AI</b><span>Chat and command any software — like talking to Muse or ChatGPT.</span><span class='badge'>● Always here</span>";
+ g.appendChild(ai);
+ $("freeList").innerHTML=Object.keys(BranleashOne.apps).map(function(k){
+   return "<p><b>"+k+":</b> "+BranleashOne.apps[k].free.join(", ")+"</p>";}).join("");
+ $("planPill").textContent = acc.pack ? ("Pack subscription active"+(acc.packPlan?" — "+acc.packPlan:"")+" · all five open")
+   : acc.signedIn ? "Signed in · free services open · pack not active yet" : "Free services open · sign in for your business data";
+ if(!acc.tablesReady && acc.signedIn) $("msg").textContent="Owner note: run branleash-ai-v2.sql in Supabase once so pack access can be read.";
+}
+BranleashOne.access().then(render);
+BranleashOne.session().then(function(s){
+ if(s){$("authLink").textContent="Sign Out";$("hello").textContent="Welcome back — which software today?";
+  $("authLink").onclick=async function(e){e.preventDefault();var sb=await BranleashOne.client();await sb.auth.signOut();location.href="/index.html";};}
+ else $("authLink").href="/login.html";});
+$("installBtn").onclick=async function(){var r=await BranleashOne.install();
+ $("msg").textContent=r==="accepted"?"✅ Installed on this device.":"Browser menu → Install App / Add to Home Screen.";};
+</script></body></html>

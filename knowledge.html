@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branleash AI Knowledge — Har Software, Har Feature</title>
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/branleash-one.css"></head>
+<body>
+<header class="top"><div class="topin">
+<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
+<nav class="nav"><a href="/home.html">Softwares</a><a href="/ai.html">Branleash AI</a><a class="on" href="/knowledge.html">AI Knowledge</a><a href="/subscription.html">One Subscription</a><a href="/guide.html">Guide</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><span class="pill">Branleash AI ki PHD</span>
+<h1>Paanchon softwares ka har feature — aik jagah.</h1>
+<p>SCMS, SCCMS, GADMS, BMS aur CMS ke tamam pages aur command features neeche hain. Kisi feature par click karo, wo software khul jayega — ya Branleash AI ko command do, wo khud sahi software chune ga.</p>
+<p><a class="btn" href="/ai.html">✨ Branleash AI ko command do</a></p></section>
+<section class="panel"><label for="q">Feature search karo (English / Roman Urdu)</label>
+<input id="q" type="search" placeholder="e.g. payroll, template, game, campaign, lead score…">
+<p class="muted" id="count"></p><div id="list"></div></section>
+</main>
+<footer class="footer">Branleash by HiFive Matrix · Sending / spending hamesha approval se</footer>
+<script src="/branleash-knowledge.js"></script>
+<script src="/branleash-one.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function render(q){
+ q=(q||"").toLowerCase();var html="",n=0;
+ Object.keys(BranleashKB.apps).forEach(function(app){
+  var a=BranleashOne.apps[app],k=BranleashKB.apps[app];
+  var intents=BranleashKB.intents.filter(function(it){return it[0]===app&&(!q||(it[2]+" "+it[4]).toLowerCase().indexOf(q)>-1)});
+  var pages=BranleashKB.pages[app].filter(function(p){return !q||p[1].toLowerCase().indexOf(q)>-1});
+  if(q&&!intents.length&&!pages.length)return;
+  n+=pages.length;
+  html+="<h2>"+a.icon+" "+app+" — "+esc(k.full)+"</h2><p class='muted'>"+esc(k.does)+"<br><b>Honest:</b> "+esc(k.honest)+"</p>";
+  if(intents.length)html+="<p>"+intents.map(function(it){
+    return "<a class='chip' style='display:inline-block;margin:3px;text-decoration:none' href='"+BranleashOne.appUrl(app,it[1])+"'>"+esc(it[2])+"</a>"}).join("")+"</p>";
+  html+="<p class='muted'>"+pages.map(function(p){
+    return "<a href='"+BranleashOne.appUrl(app,p[0])+"'>"+esc(p[1])+"</a>"}).join(" · ")+"</p>";
+ });
+ $("list").innerHTML=html||"<p class='muted'>Kuch nahi mila — Branleash AI se poochho.</p>";
+ $("count").textContent=n+" pages · "+BranleashKB.intents.length+" command features · 5 softwares";
+}
+render("");$("q").addEventListener("input",function(){render(this.value)});
+</script></body></html>

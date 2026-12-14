@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branleash AI — Business, On Your Command</title>
+<meta name="description" content="Branleash AI operates SCMS, SCCMS, GADMS, BMS and CMS on your command — chat or voice, in your language.">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icon-branleash-180.png">
+<style>
+:root{--green:#0a7d4f;--green2:#0b9a63;--dark:#0b2e21;--ink:#14201a;--muted:#5a6b62;--line:#dfe8e2;--bg:#f7faf8;--card:#fff;--soft:#e7f3ec;--user:#e9f6ef;--shadow:0 12px 36px rgba(20,32,26,.10)}
+body.dark{--ink:#e8f2ec;--muted:#9fb8aa;--line:#24443a;--bg:#0c1a14;--card:#12261c;--soft:#173528;--user:#173528;--shadow:0 12px 36px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a{color:var(--green)}
+.shell{display:grid;grid-template-columns:276px minmax(0,1fr) 304px;height:100vh;height:100dvh}
+.shell.noright{grid-template-columns:276px minmax(0,1fr)}.shell.noright .right{display:none}
+/* ===== left sidebar (ChatGPT/Muse style) ===== */
+.side{background:linear-gradient(180deg,#0d3526,#08241a);color:#eafff3;display:flex;flex-direction:column;padding:16px 14px;gap:10px;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px;padding:2px 6px}
+.logo img{width:38px;height:38px;border-radius:11px}.logo small{display:block;font-size:11px;color:#a9d3bb;font-weight:600}
+.newchat{display:flex;align-items:center;gap:10px;background:#fff;color:#0b2e21;font-weight:800;border-radius:14px;padding:13px 14px;width:100%;text-align:left}
+.newchat:hover{background:#e7f3ec}.newchat .k{margin-left:auto;font-size:11px;color:#5a6b62;font-weight:700}
+.search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 12px}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;min-width:0}.search input::placeholder{color:#a9d3bb}
+.side h4{margin:14px 6px 2px;color:#8fc3a5;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.side a.nav{color:#eafff3;text-decoration:none;padding:10px 12px;border-radius:12px;display:flex;gap:10px;align-items:center;font-weight:600}
+.side a.nav:hover,.side a.nav.on{background:rgba(255,255,255,.13)}
+.conv{display:flex;align-items:center;gap:8px;width:100%;text-align:left;color:#eafff3;padding:10px 12px;border-radius:12px;font-size:14px}
+.conv:hover,.conv.on{background:rgba(255,255,255,.13)}
+.conv .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv .x{opacity:0;font-size:15px;padding:2px 6px;border-radius:8px}.conv:hover .x{opacity:.85}
+.side .foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.profile{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.profile .ava{width:36px;height:36px;border-radius:50%;background:var(--green2);display:grid;place-items:center;font-weight:900;color:#fff}
+.profile small{display:block;color:#a9d3bb}
+/* ===== center chat ===== */
+.main{display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+.burger{display:none;font-size:20px;padding:6px 10px;border-radius:10px}
+.model{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:800}
+.model .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.model small{color:var(--muted);font-weight:600}
+.topbar .sp{flex:1}
+.tbtn{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:700}
+.tbtn:hover{border-color:var(--green);color:var(--green)}
+.menuwrap{position:relative}
+.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;z-index:60;display:none}
+.menu.open{display:block}.menu.right{left:auto;right:0}
+.menu button,.menu a{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.menu button:hover,.menu a:hover{background:var(--soft)}
+.menu b{display:block}.menu small{color:var(--muted);line-height:1.35}
+.menu .tick{margin-left:auto;color:var(--green);font-weight:900}
+.msgs{flex:1;overflow:auto;padding:30px 20px 18px;scroll-behavior:smooth}
+.msgs-in{max-width:820px;margin:auto;display:flex;flex-direction:column;gap:22px}
+.welcome{text-align:center;padding:34px 8px 4px}
+.orb{width:78px;height:78px;margin:auto;border-radius:26px;background:linear-gradient(135deg,var(--green2),var(--dark));display:grid;place-items:center;box-shadow:0 18px 44px rgba(10,125,79,.35)}
+.orb img{width:52px;height:52px;border-radius:14px}
+.welcome h1{font-size:clamp(28px,4vw,42px);margin:18px 0 8px;line-height:1.12}
+.welcome p{color:var(--muted);font-size:16.5px;line-height:1.6;max-width:640px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:26px auto 6px;max-width:820px;text-align:left}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.16s}
+.scard:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:var(--shadow)}
+.scard .ic{font-size:24px}.scard b{font-size:15px}.scard span{color:var(--muted);font-size:13.5px;line-height:1.45}
+.msg{display:flex;gap:12px;line-height:1.65}
+.msg .ava{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px}
+.msg.ai .ava{background:linear-gradient(135deg,var(--green2),var(--dark));color:#fff}
+.msg.user{flex-direction:row-reverse}.msg.user .ava{background:#dbeafe;color:#1e40af}
+body.dark .msg.user .ava{background:#1d3a5f;color:#bfdbfe}
+.bwrap{max-width:88%;display:flex;flex-direction:column;gap:6px}
+.msg.user .bwrap{align-items:flex-end}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 17px;overflow-wrap:anywhere}
+.msg.user .bubble{background:var(--user);border-color:transparent;border-bottom-right-radius:6px}
+.msg.ai .bubble{border-bottom-left-radius:6px}
+.bubble p{margin:0 0 10px}.bubble p:last-child{margin:0}
+.bubble ul,.bubble ol{margin:6px 0 10px;padding-left:22px}
+.bubble code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.92em}
+.bubble pre{background:#0b2e21;color:#d9f5e6;padding:14px;border-radius:14px;overflow:auto}
+.bubble pre code{background:none;padding:0;color:inherit}
+.bubble img.att{max-width:260px;border-radius:14px;display:block;margin-bottom:8px}
+.acts{display:flex;gap:4px}
+.acts button{padding:5px 9px;border-radius:9px;color:var(--muted);font-size:14px}
+.acts button:hover{background:var(--soft);color:var(--green)}
+.plan{border:1px solid #bfe0cd;background:#f2faf5;border-radius:16px;padding:16px;margin-top:12px}
+body.dark .plan{background:#10281c;border-color:#245c40}
+.plan b{color:var(--green)}.plan ol{margin:8px 0;padding-left:20px}.plan .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 19px;font-weight:800;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.thinking{display:flex;gap:12px;align-items:center;color:var(--muted);font-weight:600}
+.thinking .ava{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--green2),var(--dark));display:grid;place-items:center;color:#fff}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:4px;animation:bl 1.1s infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+/* ===== composer ===== */
+.composer{padding:10px 20px 18px}
+.composer-in{max-width:820px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:10px 12px;box-shadow:var(--shadow)}
+.composer-in:focus-within{border-color:var(--green)}
+.attrow{display:none;gap:8px;flex-wrap:wrap;padding:4px 6px 8px}
+.attrow.show{display:flex}
+.attchip{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700}
+.attchip img{width:34px;height:34px;object-fit:cover;border-radius:8px}
+#input{width:100%;border:0;outline:0;resize:none;background:none;color:inherit;font:inherit;font-size:16.5px;line-height:1.5;max-height:180px;padding:8px 8px 2px}
+.cbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:1px solid transparent}
+.cbtn:hover{background:var(--soft)}.cbtn.on{background:var(--soft);color:var(--green);border-color:var(--green)}
+.toolpill{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13.5px;background:var(--card)}
+.toolpill.on{border-color:var(--green);color:var(--green);background:var(--soft)}
+.cbar select{padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:600;max-width:172px}
+.cbar .sp{flex:1}.status{color:var(--muted);font-size:13px;font-weight:600}
+.send{background:var(--green);color:#fff;width:42px;height:42px;border-radius:50%;font-size:19px;font-weight:900;display:grid;place-items:center}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:10px auto 0;max-width:820px;line-height:1.5}
+/* ===== right AI machine panel ===== */
+.right{border-left:1px solid var(--line);background:var(--card);overflow:auto;padding:20px 18px;display:flex;flex-direction:column;gap:18px}
+.rhead{text-align:center}
+.rhead .orb{width:84px;height:84px;border-radius:50%}
+.rhead h2{margin:12px 0 2px;font-size:21px}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-weight:800;font-size:13.5px}
+.live i{width:9px;height:9px;border-radius:50%;background:#22c55e}
+.right h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.approw{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:15px;margin-bottom:8px;text-decoration:none;color:var(--ink)}
+.approw:hover{border-color:var(--green)}
+.approw .ic{font-size:22px}.approw b{display:block}.approw small{color:var(--muted)}
+.approw .go{margin-left:auto;color:var(--green);font-weight:900}
+.capgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cap{border:1px solid var(--line);border-radius:15px;padding:12px;text-align:left;background:var(--card)}
+.cap:hover{border-color:var(--green);background:var(--soft)}
+.cap .ic{font-size:20px;display:block;margin-bottom:5px}.cap b{font-size:13.5px;display:block}.cap small{color:var(--muted);font-size:12px;line-height:1.35}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.task:last-child{border:0}.task small{display:block;color:var(--muted)}
+.scrim{display:none}
+@media(max-width:1180px){.shell,.shell.noright{grid-template-columns:276px minmax(0,1fr)}.right{display:none}}
+@media(max-width:820px){
+ .shell,.shell.noright{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;inset:0 auto 0 0;width:282px;z-index:80;transform:translateX(-105%);transition:.22s}
+ .side.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.4)}
+ .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;opacity:0;pointer-events:none;transition:.22s}
+ .scrim.show{opacity:1;pointer-events:auto}
+ .burger{display:block}.model small{display:none}.bwrap{max-width:92%}
+ .msgs{padding:20px 14px 14px}.composer{padding:8px 12px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<div class="shell" id="shell">
+<!-- ============ LEFT SIDEBAR ============ -->
+<aside class="side" id="side">
+<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
+<button class="newchat" id="newChat" type="button">＋ New chat <span class="k">Ctrl+Shift+O</span></button>
+<div class="search">🔍<input id="chatSearch" type="search" placeholder="Search chats…" aria-label="Search chats"></div>
+<h4>Softwares — aik window</h4><div id="sideApps"></div>
+<h4>Recent chats</h4><div id="convs"></div>
+<div class="foot">
+<a class="nav" href="/home.html">⬢ All softwares &amp; free services</a>
+<a class="nav" href="/knowledge.html">🧠 AI Knowledge — har feature</a>
+<a class="nav" href="/subscription.html">👑 One subscription pack</a>
+<a class="nav" href="/guide.html">📖 User Guide</a>
+<div class="profile"><div class="ava" id="profileAva">B</div>
+<div><b id="profileName">Guest</b><small id="profileSub">Sign in — aik account, paanch softwares</small></div></div>
+<a class="nav" href="/login.html" id="authLink">🔐 Sign In</a>
+</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<!-- ============ CENTER CHAT ============ -->
+<main class="main">
+<div class="topbar">
+<button class="burger" id="burger" type="button" aria-label="Open menu">☰</button>
+<div class="menuwrap">
+<button class="model" id="modelBtn" type="button"><span class="dot"></span><span id="modelName">Branleash AI</span><small id="modelSub">Auto · paanchon softwares</small>▾</button>
+<div class="menu" id="modelMenu" role="menu"></div>
+</div>
+<span class="sp"></span>
+<button class="tbtn" id="exportBtn" type="button" title="Chat download karo">⬇ Export</button>
+<button class="tbtn" id="themeBtn" type="button" title="Dark / light">🌙</button>
+<button class="tbtn" id="panelBtn" type="button" title="AI panel">⬢ AI Panel</button>
+</div>
+
+<div class="msgs" id="msgs"><div class="msgs-in" id="msgsIn"></div></div>
+
+<div class="composer"><div class="composer-in">
+<div class="attrow" id="attRow"></div>
+<textarea id="input" rows="2" placeholder="Message Branleash AI… e.g. Eid post banao aur Friday 7pm publish karo" aria-label="Message Branleash AI"></textarea>
+<div class="cbar">
+<div class="menuwrap">
+<button class="cbtn" id="plusBtn" type="button" title="Attach / tools">＋</button>
+<div class="menu" id="plusMenu" style="bottom:calc(100% + 10px);top:auto" role="menu"></div>
+</div>
+<button class="toolpill" id="thinkPill" type="button" title="Gehri soch — plan pehle, kaam baad me">💡 Think</button>
+<button class="toolpill" id="createPill" type="button" title="Create mode — post, video, design, game">🎨 Create</button>
+<select id="target" title="Software — Auto par AI khud chunta hai" aria-label="Software">
+<option value="">⬢ Auto software</option><option>SCMS</option><option>SCCMS</option><option>GADMS</option><option>BMS</option><option>CMS</option></select>
+<select id="langSel" title="Language / زبان" aria-label="Language"></select>
+<span class="sp"></span><span class="status" id="status"></span>
+<button class="cbtn" id="speakBtn" type="button" title="Voice reply on/off">🔊</button>
+<button class="cbtn" id="micBtn" type="button" title="Voice command — bolo, main sunta hoon">🎤</button>
+<button class="send" id="sendBtn" type="button" title="Send (Enter)">↑</button>
+</div></div>
+<p class="note">Branleash AI naukar hai, malik nahi — drafts aur plans banata hai, lekin message bhejna, publish karna ya paisa kharch karna hamesha tumhari approval aur full calculation ke baad hoga.</p>
+</div>
+</main>
+
+<!-- ============ RIGHT AI MACHINE PANEL ============ -->
+<aside class="right" id="rightPanel">
+<div class="rhead"><div class="orb"><img src="/icon-branleash-192.png" alt="Branleash AI"></div>
+<h2>Branleash AI</h2><span class="live"><i></i>Connected — 5 softwares</span>
+<p style="color:var(--muted);font-size:13.5px;line-height:1.55;margin:8px 0 0">Har software ka har feature mujhe aata hai. Command do — main supporting AI use kar ke kaam kar ke dunga.</p></div>
+<section><h4>Connected softwares</h4><div id="rightApps"></div></section>
+<section><h4>AI capabilities — tap karo, command bhar jayega</h4><div class="capgrid" id="capGrid"></div></section>
+<section><h4>Aaj ke kaam</h4><div id="taskList"></div></section>
+<section><h4>Trust</h4>
+<div class="task">✅<div><b>Approval pehle</b><small>Sending / publishing / spending full calculation ke baad</small></div></div>
+<div class="task">🔒<div><b>Opt-in only</b><small>Bulk DM nahi, customer data training ke liye nahi</small></div></div>
+<div class="task">🌐<div><b>15 languages</b><small>Chat + voice, Urdu RTL samet</small></div></div>
+</section>
+</aside>
+</div>
+<input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
+<script src="/branleash-knowledge.js"></script>
+<script src="/branleash-one.js"></script>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* ---------- modes (model selector) ---------- */
+var MODES=[
+ {id:"auto",icon:"⬢",name:"Branleash AI",sub:"Auto · paanchon softwares",desc:"Command samajh kar sahi software khud chunta hai",prefix:""},
+ {id:"operator",icon:"🕹️",name:"Business Operator",sub:"Kaam kar ke do",desc:"Plan + steps + approval gate, har software me kaam bhejna",prefix:"[Mode: Business Operator — exact software, page aur steps ke saath plan do] "},
+ {id:"think",icon:"💡",name:"Deep Think",sub:"Gehri soch",desc:"Analysis, competition, gaps — phir mashwara",prefix:"[Mode: Deep Think — pehle analysis, phir options, phir clear mashwara do] "},
+ {id:"create",icon:"🎨",name:"Creator",sub:"Post · video · design",desc:"Script, design, caption, video plan — SCCMS ke saath",prefix:"[Mode: Creator — script/design/caption tayyar kar ke do] "},
+ {id:"fast",icon:"⚡",name:"Fast",sub:"Short jawab",desc:"Aik line / short jawab, jaldi",prefix:"[Mode: Fast — bohat short jawab do] "}];
+var mode=localStorage.getItem("branleash_ai_mode")||"auto";
+function modeObj(){return MODES.filter(function(m){return m.id===mode})[0]||MODES[0]}
+function renderModes(){
+ $("modelName").textContent=modeObj().name;$("modelSub").textContent=modeObj().sub;
+ $("thinkPill").classList.toggle("on",mode==="think");
+ $("createPill").classList.toggle("on",mode==="create");
+ $("modelMenu").innerHTML=MODES.map(function(m){
+  return '<button type="button" data-mode="'+m.id+'"><span style="font-size:20px">'+m.icon+'</span><span><b>'+esc(m.name)+'</b><small>'+esc(m.desc)+'</small></span>'+(m.id===mode?'<span class="tick">✓</span>':'')+"</button>"}).join("")+
+  '<button type="button" data-mode="__engines"><span style="font-size:20px">🤖</span><span><b>Supporting AI engines</b><small>ChatGPT · Muse · Gemini waghera SCMS me connected hain — jahan main phansun, un se script/design/management help leta hoon</small></span></button>';
+ Array.prototype.forEach.call($("modelMenu").querySelectorAll("[data-mode]"),function(b){
+  b.onclick=function(){var id=b.getAttribute("data-mode");
+   if(id==="__engines"){closeMenus();setInput("Supporting AI engines se help le kar meri campaign ki script aur design banao");return}
+   mode=id;localStorage.setItem("branleash_ai_mode",mode);renderModes();closeMenus();
+   $("status").textContent=modeObj().icon+" "+modeObj().name+" mode";};});
+}
+$("thinkPill").onclick=function(){mode=mode==="think"?"auto":"think";localStorage.setItem("branleash_ai_mode",mode);renderModes()};
+$("createPill").onclick=function(){mode=mode==="create"?"auto":"create";localStorage.setItem("branleash_ai_mode",mode);renderModes()};
+/* ---------- tools (+) menu ---------- */
+var TOOLS=[
+ {icon:"📎",name:"Attach file / photo",desc:"Photo, text, CSV — main parh kar kaam karunga",act:"attach"},
+ {icon:"🎬",name:"Video banao",desc:"SCCMS se video — script, voiceover, subtitles",prompt:"Mere business ke liye aik short video banao — script, voiceover aur subtitles ke saath"},
+ {icon:"🖼️",name:"Post / design banao",desc:"SCCMS design studio + templates",prompt:"Mere business ke liye Eid post design banao aur Friday publish karo"},
+ {icon:"📣",name:"Campaign chalao",desc:"SCMS — WhatsApp/email, calculation + approval pehle",prompt:"Opt-in customers ko WhatsApp campaign bhejo — pehle full calculation dikhao"},
+ {icon:"🎮",name:"Game / app banao",desc:"GADMS — character, graphics, publish plan",prompt:"Meri dukaan ke liye aik game banao, character aur graphics ke saath"},
+ {icon:"🧾",name:"Invoice / hisaab",desc:"BMS — invoice, stock, salary, reports",prompt:"Invoice banao, stock aur salary check karo"},
+ {icon:"🤝",name:"Leads follow up",desc:"CMS — hot leads, pipeline forecast",prompt:"Hot leads kis ko call karun? Pipeline forecast dikhao"},
+ {icon:"🔬",name:"Deep research",desc:"Competition + market gaps analysis",prompt:"Mere competitors ka analysis karo — gaps kahan hain, hum kaisay behtar hon?"},
+ {icon:"✍️",name:"Script / content likho",desc:"Supporting AI se script, caption, ad copy",prompt:"Meri product ke liye script aur caption likho, Urdu aur English dono me"},
+ {icon:"🌐",name:"Live web search",desc:"Coming Soon — abhi AI knowledge + tumhare softwares se jawab",act:"soon"}];
+function renderTools(){
+ $("plusMenu").innerHTML=TOOLS.map(function(t,i){
+  return '<button type="button" data-tool="'+i+'"><span style="font-size:20px">'+t.icon+'</span><span><b>'+esc(t.name)+'</b><small>'+esc(t.desc)+'</small></span></button>'}).join("");
+ Array.prototype.forEach.call($("plusMenu").querySelectorAll("[data-tool]"),function(b){
+  b.onclick=function(){var t=TOOLS[+b.getAttribute("data-tool")];closeMenus();
+   if(t.act==="attach"){$("fileInput").click();return}
+   if(t.act==="soon"){$("status").textContent="Live web search Coming Soon hai — abhi knowledge se jawab dunga";return}
+   setInput(t.prompt);};});
+}
+function setInput(t){$("input").value=t;$("input").focus();autoGrow()}
+function closeMenus(){$("modelMenu").classList.remove("open");$("plusMenu").classList.remove("open")}
+$("modelBtn").onclick=function(e){e.stopPropagation();var o=$("modelMenu").classList.contains("open");closeMenus();if(!o)$("modelMenu").classList.add("open")};
+$("plusBtn").onclick=function(e){e.stopPropagation();var o=$("plusMenu").classList.contains("open");closeMenus();if(!o)$("plusMenu").classList.add("open")};
+document.addEventListener("click",function(e){if(!e.target.closest(".menuwrap"))closeMenus()});
+/* ---------- language / theme / panel ---------- */
+var langSel=$("langSel");
+BranleashOne.langs.forEach(function(l){var o=document.createElement("option");o.value=l.code;o.textContent=l.label;langSel.appendChild(o)});
+langSel.value=localStorage.getItem("branleash_lang")||"roman-ur";
+langSel.onchange=function(){localStorage.setItem("branleash_lang",langSel.value)};
+if(localStorage.getItem("branleash_ai_theme")==="dark")document.body.classList.add("dark");
+function themeIcon(){$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"}
+themeIcon();
+$("themeBtn").onclick=function(){document.body.classList.toggle("dark");
+ localStorage.setItem("branleash_ai_theme",document.body.classList.contains("dark")?"dark":"light");themeIcon()};
+$("panelBtn").onclick=function(){$("shell").classList.toggle("noright")};
+$("burger").onclick=function(){$("side").classList.add("open");$("scrim").classList.add("show")};
+$("scrim").onclick=function(){$("side").classList.remove("open");$("scrim").classList.remove("show")};
+/* ---------- softwares sidebar + right panel ---------- */
+Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
+ var l=document.createElement("a");l.className="nav";l.href=BranleashOne.appUrl(k,"dashboard");
+ l.innerHTML="<span>"+a.icon+"</span> "+esc(a.name)+" <small style='opacity:.75'>"+esc(a.full)+"</small>";
+ $("sideApps").appendChild(l);
+ var r=document.createElement("a");r.className="approw";r.href=BranleashOne.appUrl(k,"dashboard");
+ r.innerHTML='<span class="ic">'+a.icon+'</span><span><b>'+esc(a.name)+'</b><small>'+esc(a.full)+'</small></span><span class="go">↗</span>';
+ $("rightApps").appendChild(r);});
+var CAPS=[
+ {icon:"🎬",name:"Video banana",sub:"SCCMS",prompt:"Mere business ke liye short video banao — script, voiceover, subtitles"},
+ {icon:"🖼️",name:"Design / post",sub:"SCCMS",prompt:"Eid post design banao aur Friday publish karo, leads follow up karo"},
+ {icon:"📣",name:"Campaign",sub:"SCMS",prompt:"WhatsApp campaign bhejo opt-in customers ko — calculation pehle"},
+ {icon:"🎮",name:"Game / app",sub:"GADMS",prompt:"Game aur character banao meri dukaan ke liye"},
+ {icon:"🧾",name:"Invoice / stock",sub:"BMS",prompt:"Invoice banao, stock aur salary check karo"},
+ {icon:"🤝",name:"Leads / sales",sub:"CMS",prompt:"Hot leads follow up karo, pipeline forecast dikhao"},
+ {icon:"🎤",name:"Voice command",sub:"15 languages",act:"mic"},
+ {icon:"🧠",name:"Har feature",sub:"AI Knowledge",act:"knowledge"}];
+CAPS.forEach(function(c){var b=document.createElement("button");b.className="cap";b.type="button";
+ b.innerHTML='<span class="ic">'+c.icon+'</span><b>'+esc(c.name)+'</b><small>'+esc(c.sub)+'</small>';
+ b.onclick=function(){if(c.act==="mic"){$("micBtn").click();return}
+  if(c.act==="knowledge"){location.href="/knowledge.html";return}setInput(c.prompt)};
+ $("capGrid").appendChild(b)});
+function renderTasks(){
+ var t=[];try{t=JSON.parse(localStorage.getItem("branleash_ai_tasks")||"[]")}catch(e){}
+ $("taskList").innerHTML=t.length?t.slice(0,6).map(function(x){
+  return '<div class="task">'+(x.done?"✅":"⏳")+"<div><b>"+esc(x.title)+"</b><small>"+esc(x.sub||"")+"</small></div></div>"}).join("")
+  :'<div class="task">💬<div><b>Abhi koi kaam nahi</b><small>Command do — approve karne par kaam yahan aur software ke Hub me waiting hoga</small></div></div>';
+}
+function addTask(title,sub){var t=[];try{t=JSON.parse(localStorage.getItem("branleash_ai_tasks")||"[]")}catch(e){}
+ t.unshift({title:title,sub:sub,done:false});localStorage.setItem("branleash_ai_tasks",JSON.stringify(t.slice(0,20)));renderTasks()}
+/* ---------- chats storage ---------- */
+function loadChats(){try{return JSON.parse(localStorage.getItem("branleash_ai_v3_chats")||"[]")}catch(e){return[]}}
+function saveChats(){localStorage.setItem("branleash_ai_v3_chats",JSON.stringify(chats.slice(0,40)))}
+var chats=loadChats(),curId=null;
+if(!chats.length){ /* migrate v2 titles */
+ try{(JSON.parse(localStorage.getItem("branleash_ai_chats")||"[]")).slice(0,10).forEach(function(t,i){
+  chats.push({id:"old"+i,title:t,msgs:[{who:"user",text:t}]})});saveChats()}catch(e){}}
+function cur(){return chats.filter(function(c){return c.id===curId})[0]||null}
+function newChat(){curId=null;renderConvs();renderMsgs();$("input").focus();
+ $("side").classList.remove("open");$("scrim").classList.remove("show")}
+$("newChat").onclick=newChat;
+function renderConvs(){
+ var q=($("chatSearch").value||"").toLowerCase();
+ var list=chats.filter(function(c){return !q||c.title.toLowerCase().indexOf(q)>-1});
+ $("convs").innerHTML=list.length?"":'<div style="padding:8px 12px;color:#a9d3bb;font-size:14px">No chats yet</div>';
+ list.slice(0,20).forEach(function(c){
+  var b=document.createElement("button");b.className="conv"+(c.id===curId?" on":"");b.type="button";
+  b.innerHTML='💬<span class="t">'+esc(c.title)+'</span><span class="x" title="Delete chat">✕</span>';
+  b.onclick=function(e){
+   if(e.target.classList.contains("x")){chats=chats.filter(function(x){return x.id!==c.id});
+    if(curId===c.id)curId=null;saveChats();renderConvs();renderMsgs();return}
+   curId=c.id;renderConvs();renderMsgs();
+   $("side").classList.remove("open");$("scrim").classList.remove("show")};
+  $("convs").appendChild(b)});}
+$("chatSearch").addEventListener("input",renderConvs);
+/* ---------- markdown (safe) ---------- */
+function md(text){
+ var lines=esc(text).split("\n"),out="",inList=false,inCode=false;
+ lines.forEach(function(ln){
+  if(/^```/.test(ln)){out+=inCode?"</code></pre>":"<pre><code>";inCode=!inCode;return}
+  if(inCode){out+=ln+"\n";return}
+  ln=ln.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  var li=ln.match(/^\s*(?:[-•]|\d+[.)])\s+(.*)$/);
+  if(li){if(!inList){out+="<ul>";inList=true}out+="<li>"+li[1]+"</li>";return}
+  if(inList){out+="</ul>";inList=false}
+  if(ln.trim())out+="<p>"+ln+"</p>";});
+ if(inList)out+="</ul>";if(inCode)out+="</code></pre>";
+ return out||"<p></p>";}
+/* ---------- messages ---------- */
+var SUGGEST=[
+ {icon:"🎬",t:"Video banao",s:"Script, voiceover, subtitles — SCCMS",p:"Mere business ke liye short video banao — script, voiceover aur subtitles ke saath"},
+ {icon:"🖼️",t:"Post + publish",s:"Design SCCMS, publish SCMS, leads CMS",p:"Eid post banao aur Friday publish karo, leads ko follow up karo"},
+ {icon:"📣",t:"WhatsApp campaign",s:"Opt-in only, calculation pehle",p:"WhatsApp campaign bhejo opt-in customers ko"},
+ {icon:"🎮",t:"Game / app",s:"Character + graphics — GADMS",p:"میری دکان کے لیے گیم اور کردار بناؤ"},
+ {icon:"🧾",t:"Hisaab kitaab",s:"Invoice, stock, salary — BMS",p:"Invoice banao, stock aur salary check karo"},
+ {icon:"🤝",t:"Sales barhao",s:"Hot leads + forecast — CMS",p:"Hot leads kis ko call karun? Pipeline forecast dikhao"},
+ {icon:"🔬",t:"Competition analysis",s:"Gaps + mashwara — Deep Think",p:"Mere competitors ka analysis karo — gaps kahan hain?"},
+ {icon:"🎤",t:"Voice me bolo",s:"Urdu, English, Arabic — 15 languages",act:"mic"}];
+function welcomeHTML(){
+ return '<div class="welcome"><div class="orb"><img src="/icon-branleash-192.png" alt=""></div>'+
+ '<h1>Assalam-o-Alaikum, aaj kya kaam karna hai?</h1>'+
+ '<p>Main <b>Branleash AI</b> hoon — Muse / ChatGPT ki tarha mujh se baat karo, aur main tumhare paanchon softwares (SCMS, SCCMS, GADMS, BMS, CMS) ko command par chalata hoon. Video, post, campaign, game, invoice, leads — jo bolo, kar ke dunga. English, Roman Urdu, اردو, العربية, हिन्दी — kisi bhi language me.</p>'+
+ '<div class="cards">'+SUGGEST.map(function(s,i){
+   return '<button class="scard" type="button" data-sug="'+i+'"><span class="ic">'+s.icon+'</span><b>'+esc(s.t)+'</b><span>'+esc(s.s)+'</span></button>'}).join("")+
+ '</div></div>';}
+function bubble(who,text,opts){
+ opts=opts||{};
+ var d=document.createElement("div");d.className="msg "+who;
+ d.innerHTML='<div class="ava">'+(who==="user"?"You":"✨")+"</div>";
+ var wrap=document.createElement("div");wrap.className="bwrap";
+ var b=document.createElement("div");b.className="bubble";
+ if(opts.img){var im=document.createElement("img");im.className="att";im.src=opts.img;im.alt="Attached photo";b.appendChild(im)}
+ var body=document.createElement("div");body.innerHTML=who==="ai"?md(text):esc(text).replace(/\n/g,"<br>");
+ b.appendChild(body);wrap.appendChild(b);
+ var acts=document.createElement("div");acts.className="acts";
+ function actBtn(label,title,fn){var x=document.createElement("button");x.type="button";x.textContent=label;x.title=title;x.onclick=fn;acts.appendChild(x);return x}
+ actBtn("⧉ Copy","Copy",function(){if(navigator.clipboard)navigator.clipboard.writeText(text);$("status").textContent="Copied ✓"});
+ if(who==="ai"){
+  actBtn("🔊","Sunao",function(){speak(text,true)});
+  actBtn("↻ Retry","Dobara jawab",function(){var c=cur();if(c){var u=c.msgs.filter(function(m){return m.who==="user"}).pop();
+    if(u)sendText(u.text,true)}});
+  actBtn("👍","Acha jawab",function(){$("status").textContent="Shukriya — feedback note kar liya 👍"});
+  actBtn("👎","Behtar karo",function(){setInput("Is jawab ko behtar karo: ")});
+ }else{
+  actBtn("✏️ Edit","Edit kar ke dobara bhejo",function(){setInput(text)});
+ }
+ wrap.appendChild(acts);d.appendChild(wrap);
+ $("msgsIn").appendChild(d);scrollDown();
+ return {bubble:b,body:body};}
+function scrollDown(){$("msgs").scrollTop=$("msgs").scrollHeight}
+function renderMsgs(){
+ var c=cur();
+ if(!c||!c.msgs.length){$("msgsIn").innerHTML=welcomeHTML();
+  Array.prototype.forEach.call($("msgsIn").querySelectorAll("[data-sug]"),function(b){
+   b.onclick=function(){var s=SUGGEST[+b.getAttribute("data-sug")];
+    if(s.act==="mic"){$("micBtn").click();return}sendText(s.p)}});
+  return}
+ $("msgsIn").innerHTML="";
+ c.msgs.forEach(function(m){var r=bubble(m.who,m.text,{img:m.img});
+  if(m.plan)planCard(r.bubble,m.plan,m.prompt||m.text,true)});
+ scrollDown();}
+function planCard(b,plan,prompt,restored){
+ var chain=plan.chain&&plan.chain.length?plan.chain:[plan];
+ chain.forEach(function(c,i){
+  var p=document.createElement("div");p.className="plan";
+  var a=BranleashOne.apps[c.app]||{icon:"⬢"};
+  var gate={send:"📨 Sending — full calculation + tumhari final approval pehle",
+            spend:"💳 Spending — full calculation + tumhari final approval pehle",
+            publish:"🚀 Publishing — preview + tumhari final approval pehle",
+            draft:"✏️ Draft tayyar hoga — bhejna tumhare approval se",
+            none:"✅ Sirf dekhna / manage karna — koi charge nahi"}[c.approval]||"";
+  p.innerHTML="<b>Step "+(i+1)+"/"+chain.length+" · "+a.icon+" "+esc(c.title)+" — "+esc(c.app)+"</b><ol>"+
+   (c.steps||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol><small>"+esc(gate)+"</small>";
+  var row=document.createElement("div");row.className="row";
+  var open=document.createElement("a");open.className="btn ghost";open.textContent="Open "+c.app+" ↗";
+  open.href=BranleashOne.appUrl(c.app,c.page);open.target="_blank";open.rel="noopener";
+  row.appendChild(open);p.appendChild(row);b.appendChild(p);});
+ var row2=document.createElement("div");row2.className="row";row2.style.marginTop="10px";
+ var ok=document.createElement("button");ok.className="btn";ok.type="button";
+ ok.textContent="✅ Approve — "+chain.map(function(c){return c.app}).join(" → ")+" ko bhejo";
+ var no=document.createElement("button");no.className="btn ghost";no.type="button";no.textContent="Cancel";
+ ok.onclick=async function(){ok.disabled=true;ok.textContent="Sending…";
+  try{await BranleashOne.saveCommand(plan,prompt);
+   ok.textContent="✅ Sent — har software ke Hub me waiting";
+   addTask(chain.map(function(c){return c.title}).join(" → "),"Hub me waiting — final approval wahan");
+   var msg="Done. Kaam "+chain.map(function(c){return c.app}).join(", ")+" ke Hub me waiting hai. Sending/spending wahan tumhari final approval ke baad hi hoga.";
+   pushMsg("ai",msg);bubble("ai",msg);speak(msg);
+  }catch(e){ok.disabled=false;ok.textContent="✅ Approve — dobara try karo";
+   bubble("ai","⚠️ "+(e.message||e))}};
+ no.onclick=function(){row2.remove();bubble("ai","Cancelled. Kuch send nahi hua.")};
+ row2.appendChild(ok);row2.appendChild(no);b.appendChild(row2);scrollDown();}
+function pushMsg(who,text,extra){
+ var c=cur();
+ if(!c){c={id:"c"+Date.now(),title:text.slice(0,60),msgs:[]};chats.unshift(c);curId=c.id}
+ var m={who:who,text:text};if(extra)Object.assign(m,extra);
+ c.msgs.push(m);saveChats();renderConvs();return m;}
+/* ---------- voice ---------- */
+var speakOn=localStorage.getItem("branleash_ai_speak")==="1";
+function speakIcon(){$("speakBtn").textContent=speakOn?"🔈":"🔊";$("speakBtn").classList.toggle("on",speakOn)}
+speakIcon();
+$("speakBtn").onclick=function(){speakOn=!speakOn;localStorage.setItem("branleash_ai_speak",speakOn?"1":"0");
+ speakIcon();$("status").textContent=speakOn?"Voice reply ON":"Voice reply OFF";
+ if(!speakOn&&window.speechSynthesis)speechSynthesis.cancel()};
+function speak(text,force){if((!speakOn&&!force)||!window.speechSynthesis)return;
+ var u=new SpeechSynthesisUtterance(String(text).replace(/[*#`]/g,"").slice(0,500));
+ var l=BranleashOne.langs.filter(function(x){return x.code===langSel.value})[0];
+ u.lang=l?l.voice:"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}
+$("micBtn").onclick=function(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("status").textContent="Voice is browser me available nahi — type karein (Chrome best hai)";return}
+ var r=new SR();var lv=BranleashOne.langs.filter(function(x){return x.code===langSel.value})[0];
+ r.lang=lv?lv.voice:"en-US";r.interimResults=true;
+ $("micBtn").classList.add("on");$("status").textContent="🎤 Sun raha hoon… bolo";
+ r.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+  $("input").value=t;autoGrow();
+  if(e.results[e.results.length-1].isFinal){$("micBtn").classList.remove("on");sendText(t)}};
+ r.onerror=function(){$("micBtn").classList.remove("on");$("status").textContent="Voice sun nahi saka — dobara try karein"};
+ r.onend=function(){$("micBtn").classList.remove("on")};
+ r.start();};
+/* ---------- attachments ---------- */
+var attachments=[]; /* {name,img?,text?} */
+$("fileInput").addEventListener("change",function(){
+ Array.prototype.forEach.call(this.files,function(f){
+  if(f.type.indexOf("image/")===0){var rd=new FileReader();
+   rd.onload=function(){attachments.push({name:f.name,img:rd.result});renderAtts()};
+   rd.readAsDataURL(f);}
+  else if(f.size<300000){f.text().then(function(t){
+   attachments.push({name:f.name,text:t.slice(0,4000)});renderAtts()}).catch(function(){})}
+  else $("status").textContent=f.name+" bohat bari hai (300KB tak text file)";});
+ this.value="";});
+function renderAtts(){
+ $("attRow").className="attrow"+(attachments.length?" show":"");
+ $("attRow").innerHTML="";
+ attachments.forEach(function(a,i){
+  var c=document.createElement("span");c.className="attchip";
+  c.innerHTML=(a.img?'<img src="'+a.img+'" alt="">':"📄")+" "+esc(a.name);
+  var x=document.createElement("button");x.type="button";x.textContent="✕";x.title="Remove";
+  x.onclick=function(){attachments.splice(i,1);renderAtts()};
+  c.appendChild(x);$("attRow").appendChild(c)});}
+/* ---------- send ---------- */
+var busy=false,streamTimer=null;
+function autoGrow(){var t=$("input");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,180)+"px";
+ $("sendBtn").disabled=!t.value.trim()&&!attachments.length}
+$("input").addEventListener("input",autoGrow);
+$("input").addEventListener("keydown",function(e){
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText($("input").value)}});
+$("sendBtn").onclick=function(){
+ if(busy){if(streamTimer)clearInterval(streamTimer);busy=false;$("sendBtn").textContent="↑";
+  $("status").textContent="Stopped";return}
+ sendText($("input").value)};
+async function sendText(raw,isRetry){
+ var text=String(raw||"").trim();
+ var atts=attachments.slice();
+ if(!text&&!atts.length)return;
+ if(!text)text="Is file/photo ko dekh kar batao kya karna chahiye";
+ $("input").value="";attachments=[];renderAtts();autoGrow();
+ if(!cur()||!cur().msgs.length)$("msgsIn").innerHTML="";
+ var img=atts.filter(function(a){return a.img})[0];
+ if(!isRetry){pushMsg("user",text,img?{img:img.img}:null);bubble("user",text,{img:img?img.img:null})}
+ var fileCtx=atts.filter(function(a){return a.text}).map(function(a){
+  return "\n\n[Attached file: "+a.name+"]\n"+a.text}).join("");
+ var chosen=$("target").value;
+ var plan=BranleashOne.plan(text,chosen||null);
+ if(chosen&&!plan)plan={app:chosen,page:"dashboard.html",title:"Work in "+chosen,approval:"draft",
+  chain:[{app:chosen,page:"dashboard.html",title:"Work in "+chosen,approval:"draft",
+   steps:["Open "+chosen,"Branleash AI command is ke Hub me save hoga","Sending / spending se pehle tum approve karoge"]}],
+  language:BranleashOne.detectLang(text),needsApproval:true};
+ if(plan){plan.language=langSel.value||plan.language;
+  var names=plan.chain.map(function(x){return x.app}).join(" → ");
+  var intro="Samajh gaya. Ye kaam **"+names+"** me hoga — poora plan ye hai:";
+  pushMsg("ai",intro,{plan:plan,prompt:text});
+  var r=bubble("ai",intro);planCard(r.bubble,plan,text);
+  speak("Samajh gaya. Plan tayyar hai: "+names);return}
+ /* general question -> supporting AI (Groq via ai-draft) */
+ busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;
+ var th=document.createElement("div");th.className="thinking";th.id="thinking";
+ th.innerHTML='<div class="ava">✨</div><span>'+esc(modeObj().name)+' soch raha hai</span><span class="dots"><i></i><i></i><i></i></span>';
+ $("msgsIn").appendChild(th);scrollDown();
+ var ans=null;
+ try{ans=await BranleashOne.askAI(modeObj().prefix+text+fileCtx,langSel.value)}catch(e){}
+ th.remove();busy=false;$("sendBtn").textContent="↑";autoGrow();
+ var reply=ans||("Main Branleash AI hoon — paanchon softwares ka har feature mujhe aata hai.\n"+
+  "Try karein: “video banao”, “post banao aur publish karo”, “WhatsApp campaign bhejo”, “game aur character banao”, “invoice, stock, salary check karo”, “hot leads follow up karo”.\n"+
+  "Sign in karne par main tumhare business ke hisaab se jawab dunga. Sending / spending hamesha tumhari approval se hoga.");
+ pushMsg("ai",reply);
+ var rr=bubble("ai","");
+ /* streaming reveal, Muse style */
+ var words=reply.split(/(?<=\s)/),i=0;busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;
+ streamTimer=setInterval(function(){
+  i+=3;rr.body.innerHTML=md(words.slice(0,i).join(""));scrollDown();
+  if(i>=words.length){clearInterval(streamTimer);streamTimer=null;busy=false;
+   $("sendBtn").textContent="↑";autoGrow();speak(reply)}},24);}
+/* ---------- export / shortcuts / auth ---------- */
+$("exportBtn").onclick=function(){
+ var c=cur();if(!c||!c.msgs.length){$("status").textContent="Export ke liye pehle chat karo";return}
+ var mdText="# Branleash AI chat\n\n"+c.msgs.map(function(m){
+  return (m.who==="user"?"**You:** ":"**Branleash AI:** ")+m.text}).join("\n\n");
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([mdText],{type:"text/markdown"}));
+ a.download="branleash-ai-chat.md";a.click();URL.revokeObjectURL(a.href);};
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
+  $("side").classList.add("open");$("scrim").classList.add("show");$("chatSearch").focus()}
+ if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="o"){e.preventDefault();newChat()}});
+BranleashOne.session().then(function(s){
+ if(s&&s.user){$("authLink").textContent="✅ Signed in";
+  $("profileName").textContent=(s.user.email||"Owner").split("@")[0];
+  $("profileSub").textContent="Aik account — paanchon softwares";
+  $("profileAva").textContent=(s.user.email||"B").charAt(0).toUpperCase()}}).catch(function(){});
+renderModes();renderTools();renderConvs();renderMsgs();renderTasks();autoGrow();
+</script></body></html>

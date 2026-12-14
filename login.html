@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In — Branleash One</title>
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/branleash-one.css"></head>
+<body>
+<header class="top"><div class="topin">
+<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
+<nav class="nav"><a href="/home.html">Softwares</a><a href="/ai.html">Branleash AI</a><a href="/guide.html">Guide</a></nav>
+</div></header>
+<main class="wrap" style="max-width:560px">
+<section class="panel"><h2>Sign in once</h2>
+<p class="muted">Same email / Google account opens SCMS, SCCMS, GADMS, BMS, CMS and Branleash AI. New here? Create your account in SCMS first (free trial), then come back and sign in.</p>
+<label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@business.com">
+<label>Password</label><input id="pass" type="password" autocomplete="current-password">
+<p><button class="btn" id="loginBtn" type="button" style="width:100%;justify-content:center">Sign In</button></p>
+<p><button class="btn ghost" id="googleBtn" type="button" style="width:100%;justify-content:center">Continue with Google</button></p>
+<p id="msg" role="status" class="muted"></p>
+<p class="muted">Forgot password? Use “Forgot password” in SCMS sign-in — same account everywhere.</p>
+</section></main>
+<script src="/branleash-knowledge.js"></script>
+<script src="/branleash-one.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+BranleashOne.session().then(function(s){if(s)location.href="/home.html";});
+$("loginBtn").onclick=async function(){
+ $("msg").textContent="Signing in…";
+ try{var sb=await BranleashOne.client();
+  var r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});
+  if(r.error)throw r.error; location.href="/home.html";
+ }catch(e){$("msg").textContent="❌ "+(e.message||e);}};
+$("googleBtn").onclick=async function(){
+ try{var sb=await BranleashOne.client();
+  var r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/home.html"}});
+  if(r.error)throw r.error;
+ }catch(e){$("msg").textContent="❌ "+(e.message||e);}};
+</script></body></html>
