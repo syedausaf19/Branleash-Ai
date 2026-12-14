@@ -4,6 +4,12 @@
    No password or token is ever put in a link. */
 (function () {
 "use strict";
+/* v10: dark theme every page — same key ai.html uses (branleash_ai_theme),
+   system preference when nothing saved. */
+function blApplyTheme(){try{var t=localStorage.getItem("branleash_ai_theme");
+  var dark=t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  if(document.body)document.body.classList.toggle("dark",!!dark);}catch(e){}}
+if(document.body)blApplyTheme();else document.addEventListener("DOMContentLoaded",blApplyTheme);
 var SB_URL = "https://knobvpnvbvdgogkmldby.supabase.co";
 var SB_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
 var APPS = {
@@ -554,6 +560,13 @@ function blTopActions(){
     LANGS.forEach(function(l){var o=document.createElement("option");o.value=l.code;o.textContent=l.label;sel.appendChild(o)});
     sel.value=cur;lab.appendChild(sel);wrap.appendChild(lab);
   }
+  var th=document.createElement("button");th.type="button";th.className="bl-dl";th.id="blThemeTop";
+  th.setAttribute("aria-label","Dark / light mode");
+  function thLabel(){th.textContent=document.body.classList.contains("dark")?"☀️":"🌙";}
+  thLabel();th.onclick=function(){var d=!document.body.classList.contains("dark");
+    document.body.classList.toggle("dark",d);
+    try{localStorage.setItem("branleash_ai_theme",d?"dark":"light")}catch(e){} thLabel();};
+  wrap.appendChild(th);
   var dl=document.createElement("button");dl.type="button";dl.className="bl-dl";dl.id="blInstallTop";
   dl.textContent=blLabels(cur).dl;wrap.appendChild(dl);
   var si=document.createElement("a");si.className="bl-si";si.id="blSignTop";si.href="/login.html";
