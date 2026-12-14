@@ -206,25 +206,114 @@ async function saveCommand(planObj, prompt) {
   }
   return r.data;
 }
-async function askAI(prompt, lang) {
-  var sb = await client(); var s = await session();
-  if (!s) return null;
+/* v8 chat speed fix. Root causes of stuck/slow in v7:
+   1) prompt was ~6000 chars but ai-draft slices to 2000 server-side, so the
+      customer's actual question (at the end) was cut off -> generic, long,
+      slow, truncated answers. Now total prompt <=1850 chars, question kept.
+   2) Integrated AI (customer's own ChatGPT/Gemini/etc key saved in SCMS,
+      server-side encrypted) was never called by chat - only Groq. Now chat
+      tries the customer's integrated AI first (ai-provider-key action
+      "chat"), and falls back to Branleash AI (Groq) automatically.
+   3) Simple questions waited on network. Now instant local answers.
+   Returns {text, engine} or null. Never throws. */
+function blTimeout(promise, ms){
+  return Promise.race([promise, new Promise(function(_,rej){
+    setTimeout(function(){rej(new Error("timeout"))}, ms); })]);
+}
+function localAnswer(prompt, lang){
+  var t=" "+String(prompt||"").toLowerCase().replace(/[^a-z0-9 ]/g," ")+" ";
+  var roman = lang==="roman-ur" || / (bhai|kya|kitnay|kitne|tum|aap|hai|hain|batao) /.test(t);
+  function pick(en,ur){ return roman?ur:en; }
+  if(/how many (softwear|software|softwares|apps)/.test(t) || /kitn(ay|e) (softwear|software)/.test(t))
+    return pick("I run **5 softwares** for you: **SCMS** (marketing), **SCCMS** (content/video), **GADMS** (game & app), **BMS** (business management) and **CMS** (customers) — plus me, Branleash AI, free with every software. Command me in any language, by typing or voice.",
+                "Main aap ke **5 softwares** chalata hoon: **SCMS** (marketing), **SCCMS** (content/video), **GADMS** (game & app), **BMS** (business management) aur **CMS** (customers) — aur main, Branleash AI, har software ke saath complementary hoon. Kisi bhi language me command dein, likh kar ya bol kar.");
+  if(/(master|expert|know every|har software|har feature|sab software|sab softwear|generate and manage|manage everything)/.test(t))
+    return pick("Yes — I know every page and feature of all five softwares (SCMS, SCCMS, GADMS, BMS, CMS). Tell me the work — video, post, campaign, game, invoice, leads — I prepare the full plan across the right softwares, use your connected supporting AI where needed, and execute after your approval. Sending/publishing/spending always needs your approval after full calculation.",
+                "Ji haan — mujhe paanchon softwares (SCMS, SCCMS, GADMS, BMS, CMS) ka har page aur har feature aata hai. Kaam batayein — video, post, campaign, game, invoice, leads — main sahi softwares ka poora plan banata hoon, jahan zaroorat ho aap ki connected supporting AI use karta hoon, aur aap ki approval ke baad execute karta hoon. Bhejna/publish/kharch hamesha full calculation + aap ki approval ke baad hoga.");
+  if(/^(hi|hello|hey|salam|assalam|aoa) /.test(t.trim()+" ") && t.trim().length<25)
+    return pick("Assalam-o-Alaikum! What shall we do today — video, post, campaign, game, accounts or leads? Command in any language.",
+                "Assalam-o-Alaikum! Aaj kya kaam karna hai — video, post, campaign, game, hisaab ya leads? Kisi bhi language me command dein.");
+  if(/(who are you|tum kon|aap kon|your name|tumhara naam)/.test(t))
+    return pick("I am **Branleash AI** by HiFive Matrix — your servant, not your master. I operate your five softwares on your command, in 15 languages, by chat or voice. Business, On Your Command.",
+                "Main **Branleash AI** hoon, HiFive Matrix ki taraf se — aap ka naukar, malik nahi. Main aap ke paanchon softwares aap ki command par chalata hoon, 15 languages me, chat ya voice se. Business, On Your Command.");
+  if(/(price|pricing|kitnay ka|kitne ka|subscription.*(cost|price)|cost kit)/.test(t))
+    return pick("One pack subscription opens all five softwares; one software subscription opens only that one (other 4 locked, free services open). Branleash AI is complementary — no separate AI subscription. Price is owner-set and the full calculation is shown before payment. See **One subscription pack** in the left menu.",
+                "Aik pack subscription se paanchon softwares khulte hain; aik software ki subscription se sirf wohi khulta hai (baaki 4 locked, free services open). Branleash AI complementary hai — alag AI subscription nahi. Price owner-set hai aur payment se pehle full calculation dikhta hai. Left menu me **One subscription pack** dekhein.");
+  return null;
+}
+function compactKnowledge(prompt){
+  var kb=window.BranleashKB; if(!kb) return "";
+  var t=String(prompt||"").toLowerCase();
+  var hits=Object.keys(APPS).filter(function(k){
+    return t.indexOf(k.toLowerCase())>-1 ||
+      APPS[k].full.toLowerCase().split(" ").some(function(w){return w.length>4&&t.indexOf(w)>-1});
+  });
+  var keys=hits.length?hits:Object.keys(APPS);
+  return keys.map(function(k){
+    var pages=kb.pages&&kb.pages[k]?kb.pages[k].map(function(p){return p[1]}).join(", "):"";
+    return k+"="+APPS[k].full+(pages?(" ["+pages.slice(0,hits.length?420:110)+"]"):"");
+  }).join("; ");
+}
+async function askAI(prompt, lang, history) {
   var language = lang || detectLang(prompt);
-  var system = "You are Branleash AI by HiFive Matrix. Slogan: Business, On Your Command. "+
-    "You operate five softwares for the customer and know every feature:\n"+knowledgeSummary()+
-    "\nRules: reply in the SAME language/script the customer used (detected: "+language+"). "+
-    "Give a short clear plan naming the exact software and page. Never claim a message was sent, "+
-    "published or money spent — sending/publishing/spending needs customer approval after full calculation. "+
-    "Opt-in only, no bulk DM. Anything not connected is Coming Soon, never fake-live. "+
-    "One pack subscription opens all five; one software subscription opens only that one, others locked, free services open. Branleash AI is complementary with every software — no separate AI subscription.";
-  var cust=String(prompt).slice(0,1500);
-  var sysBudget=Math.max(1200,6000-cust.length-40);
-  var full=system.slice(0,sysBudget)+"\n\nCustomer: "+cust;
-  var r = await Promise.race([
-    sb.functions.invoke("ai-draft", { body:{ prompt:full, language:language } }),
-    new Promise(function(_,rej){ setTimeout(function(){rej(new Error("timeout"))},25000); }) ]);
-  if (r.error) return null;
-  return (r.data && (r.data.text || r.data.draft || r.data.answer)) || null;
+  var local = localAnswer(prompt, language);
+  if (local) return { text:local, engine:"Branleash AI" };
+  var sb, s;
+  try { sb = await client(); s = await blTimeout(session(), 6000); } catch(e){ return null; }
+  if (!s) return null;
+  var cust = String(prompt||"").slice(0, 900);
+  var hist = "";
+  if (history && history.length)
+    hist = "\nRecent chat:\n" + history.slice(-4).map(function(m){
+      return (m.who==="user"?"Customer: ":"Branleash AI: ")+String(m.text||"").slice(0,120);
+    }).join("\n");
+  var system = "You are Branleash AI by HiFive Matrix (Business, On Your Command), servant not master. "+
+    "You operate 5 softwares: "+compactKnowledge(cust)+". "+
+    "Reply ONLY to what was asked, in the customer's language/script ("+language+"), short and clear "+
+    "(under 160 words unless asked for detail/script/plan). Name exact software+page when relevant. "+
+    "Never claim sent/published/spent - that needs approval after full calculation. Opt-in only, no bulk DM. "+
+    "Not connected = Coming Soon, never fake-live. Branleash AI complementary, no separate AI subscription.";
+  var tail="\n\nCustomer: "+cust;
+  var histBudget=Math.max(0,1850-system.length-tail.length);
+  var full = system + hist.slice(0,histBudget) + tail; /* question NEVER cut */
+  /* 1) customer's own integrated AI first (ChatGPT/Gemini/etc key saved in
+        SCMS, encrypted server-side - key never reaches the browser).
+        If the server chat action is not deployed yet, remember that for a
+        day so chat does not wait twice on every message. */
+  var skipIntegrated = false;
+  try { skipIntegrated = (+localStorage.getItem("bl_ai_chat_unsupported")||0) > Date.now(); } catch(e){}
+  if (!skipIntegrated) {
+    try {
+      var bid = await blTimeout(businessId(), 5000);
+      if (bid) {
+        var res = await blTimeout(fetch(SB_URL+"/functions/v1/ai-provider-key", {
+          method:"POST",
+          headers:{ "Content-Type":"application/json",
+                    "Authorization":"Bearer "+s.access_token, "apikey":SB_KEY },
+          body:JSON.stringify({ business_id:bid, action:"chat", prompt:full, language:language })
+        }), 14000);
+        var out = await res.json().catch(function(){ return {}; });
+        var txt = out && (out.text || out.answer || out.draft);
+        if (res.ok && txt) return { text:String(txt), engine:(out.provider||out.engine||"Your AI") };
+        if (res.status===400 || res.status===404 || res.status===501) {
+          try { localStorage.setItem("bl_ai_chat_unsupported", String(Date.now()+86400000)); } catch(e){}
+        }
+      }
+    } catch(e){ /* integrated AI slow/down -> Branleash AI fallback below */ }
+  }
+  /* 2) Branleash AI (Groq via ai-draft) - compact prompt, 15s cap, one retry */
+  for (var attempt=0; attempt<2; attempt++) {
+    try {
+      var r = await blTimeout(
+        sb.functions.invoke("ai-draft", { body:{ prompt:full, language:language } }),
+        attempt===0 ? 15000 : 10000);
+      if (!r.error) {
+        var t2 = r.data && (r.data.text || r.data.draft || r.data.answer);
+        if (t2) return { text:String(t2), engine:"Branleash AI" };
+      }
+    } catch(e){}
+  }
+  return null;
 }
 /* Install (one download) */
 var deferred = null;
@@ -496,5 +585,5 @@ else blTopActions();
 window.BranleashOne = { apps:APPS, appUrl:appUrl, client:client, session:session,
   businessId:businessId, access:access, route:route, plan:plan, detectLang:detectLang,
   langs:LANGS, knowledgeSummary:knowledgeSummary, saveCommand:saveCommand,
-  askAI:askAI, install:install, t:blT, applyI18n:blApplyI18n };
+  askAI:askAI, localAnswer:localAnswer, install:install, t:blT, applyI18n:blApplyI18n };
 })();

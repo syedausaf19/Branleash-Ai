@@ -1,6 +1,6 @@
-# Branleash AI v7 — Start Here (14 Dec 2026)
+# Branleash AI v9 — Start Here (14 Dec 2026)
 
-## v7 — account yahin banta hai (customer complaint fix)
+## v8 — account yahin banta hai (customer complaint fix)
 - Sign-in page par ab sab se pehle **Continue with Google** hai — customer
   apni Gmail se yahin login karega, naya ho to account khud ban jayega.
 - Email se **Create Account bhi yahin** hai (naam, business, password +
@@ -23,7 +23,7 @@
   Ye check abhi confirm nahi — upload ke baad Google se login test karo.
 - Upload: GitHub repo `Branleash-Ai` → saari files flat → Commit.
   Vercel project `branleash-ai` khud deploy karega. Verify: sw.js me
-  `branleash-ai-v7`.
+  `branleash-ai-v9`.
 
 One download, one login, one pack subscription — paanchon softwares
 (SCMS, SCCMS, GADMS, BMS, CMS) + Branleash AI, jo har software ke har
@@ -61,7 +61,7 @@ command par kaam karwata hai.
    Vercel address `/**` add karo (maslan `https://branleash-ai.vercel.app/**`).
 5. Site khol kar Install karo, login karke Branleash AI test karo:
    "Eid post banao aur Friday publish karo, leads follow up karo".
-   "done" bolo — backend sw.js verify hoga (`branleash-ai-v7`).
+   "done" bolo — backend sw.js verify hoga (`branleash-ai-v9`).
 
 ## Rule
 AI naukar hai, malik nahi: sending / publishing / spending hamesha
@@ -71,3 +71,22 @@ Owner Panel me; is package me admin nahi hai.
 
 ## v6 change (14 Dec 2026)
 Har page ke oopar right side saaf teen cheezein: 🌐 Language selector (15 languages, bakiyon softwares jaisa), ⬇ Download / Install button, 🔐 Sign In button. Language choice yaad rehti hai, Urdu/Arabic par RTL. SQL naya nahi — branleash-ai-v2.sql pehle run ho chuka ho to dobara nahi.
+
+
+## v8 chat speed fix (14 Dec 2026)
+Chat stuck/slow root cause: prompt ~6000 chars, ai-draft slices 2000, customer question cut off; integrated ChatGPT/Gemini keys were saved but chat never called them. v8: prompt <=1850 chars with question kept, customer's integrated AI tried first (ai-provider-key action "chat", key stays server-side), Branleash AI (Groq) automatic fallback, instant local answers for simple questions, send-while-busy no longer drops the message, stop cancels thinking, faster reply reveal. No new SQL. If server "chat" action is not deployed yet, chat still works fast via Branleash AI and retries integrated AI after a day.
+
+## v9 — full chat redesign (ChatGPT/Claude study, 14 Dec 2026)
+Masla: permanent right panel + sidebar + topbar sab aik saath = clutter,
+duplicate buttons (Export/Theme/Panel/Install/SignIn/language), AI bubble
+box, 8 bare cards. Study: ChatGPT (sidebar+768px column+pill composer),
+Claude (plain AI text, greeting, artifacts drawer), Gemini (chips),
+Perplexity (follow-ups), Copilot (drawer). v9: collapsible sidebar
+(chats Today/Yesterday/Pinned, pin/rename/delete-confirm, profile menu
+bottom), minimal topbar (model, language, Install, Sign In), AI jawab
+plain text, user bubble right, hover actions, follow-up chips, software
+drawer (permanent panel khatam), composer drag-drop/paste-image/target
+chip, markdown headings/tables/code-copy/safe links, thinking elapsed,
+scroll-to-bottom, toast, offline banner, draft autosave, dark auto.
+Chat engine v8 wala hi (integrated AI first, Groq fallback, instant local).
+SQL naya nahi. Verify sw.js `branleash-ai-v9`.

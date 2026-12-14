@@ -1,222 +1,246 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Branleash AI — Business, On Your Command</title>
 <meta name="description" content="Branleash AI operates SCMS, SCCMS, GADMS, BMS and CMS on your command — chat or voice, in your language.">
 <meta name="theme-color" content="#0a7d4f">
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/icon-branleash-180.png">
 <style>
-:root{--green:#0a7d4f;--green2:#0b9a63;--dark:#0b2e21;--ink:#14201a;--muted:#5a6b62;--line:#dfe8e2;--bg:#f7faf8;--card:#fff;--soft:#e7f3ec;--user:#e9f6ef;--shadow:0 12px 36px rgba(20,32,26,.10)}
-body.dark{--ink:#e8f2ec;--muted:#9fb8aa;--line:#24443a;--bg:#0c1a14;--card:#12261c;--soft:#173528;--user:#173528;--shadow:0 12px 36px rgba(0,0,0,.45)}
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a{color:var(--green)}
-.shell{display:grid;grid-template-columns:276px minmax(0,1fr) 304px;height:100vh;height:100dvh}
-.shell.noright{grid-template-columns:276px minmax(0,1fr)}.shell.noright .right{display:none}
-/* ===== left sidebar (ChatGPT/Muse style) ===== */
-.side{background:linear-gradient(180deg,#0d3526,#08241a);color:#eafff3;display:flex;flex-direction:column;padding:16px 14px;gap:10px;overflow:auto}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px;padding:2px 6px}
-.logo img{width:38px;height:38px;border-radius:11px}.logo small{display:block;font-size:11px;color:#a9d3bb;font-weight:600}
-.newchat{display:flex;align-items:center;gap:10px;background:#fff;color:#0b2e21;font-weight:800;border-radius:14px;padding:13px 14px;width:100%;text-align:left}
-.newchat:hover{background:#e7f3ec}.newchat .k{margin-left:auto;font-size:11px;color:#5a6b62;font-weight:700}
-.search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 12px}
-.search input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;min-width:0}.search input::placeholder{color:#a9d3bb}
-.side h4{margin:14px 6px 2px;color:#8fc3a5;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
-.side a.nav{color:#eafff3;text-decoration:none;padding:10px 12px;border-radius:12px;display:flex;gap:10px;align-items:center;font-weight:600}
-.side a.nav:hover,.side a.nav.on{background:rgba(255,255,255,.13)}
-.conv{display:flex;align-items:center;gap:8px;width:100%;text-align:left;color:#eafff3;padding:10px 12px;border-radius:12px;font-size:14px}
-.conv:hover,.conv.on{background:rgba(255,255,255,.13)}
+:root{--green:#0a7d4f;--green2:#0b9a63;--dark:#0b2e21;--ink:#1a2420;--muted:#66756d;--line:#e6ebe8;--bg:#fff;--side:#f7f8f7;--card:#fff;--soft:#eef5f1;--user:#eef5f1;--hover:#eef1ef;--shadow:0 8px 30px rgba(20,32,26,.12);--r:18px}
+body.dark{--ink:#ecefec;--muted:#a3ada6;--line:#2e3531;--bg:#212121;--side:#171717;--card:#2a2a2a;--soft:#2f3a34;--user:#2f3a34;--hover:#2c2c2c;--shadow:0 8px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a{color:var(--green);text-decoration:none}
+:focus-visible{outline:2px solid var(--green2);outline-offset:2px;border-radius:8px}
+.shell{display:flex;height:100vh;height:100dvh;overflow:hidden}
+/* ---------- sidebar: ChatGPT/Claude pattern, one job ---------- */
+.side{width:268px;flex:0 0 268px;background:var(--side);display:flex;flex-direction:column;padding:14px 12px;gap:6px;transition:margin .22s;z-index:80}
+.shell.closed .side{margin-left:-268px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:17px;padding:6px 8px}
+.logo img{width:32px;height:32px;border-radius:9px}.logo small{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.newchat{display:flex;align-items:center;gap:10px;font-weight:700;border-radius:12px;padding:11px 12px;width:100%;text-align:left}
+.newchat:hover{background:var(--hover)}.newchat .k{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:600}
+.search{display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;color:var(--muted)}
+.search:hover{background:var(--hover)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:14px;min-width:0}
+.side h4{margin:16px 10px 4px;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+#convs{overflow:auto;flex:1;min-height:60px;margin:0 -4px;padding:0 4px}
+.conv{position:relative;display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;font-size:14px;color:var(--ink)}
+.conv:hover,.conv.on{background:var(--hover)}
 .conv .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.conv .x{opacity:0;font-size:15px;padding:2px 6px;border-radius:8px}.conv:hover .x{opacity:.85}
-.side .foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:flex;flex-direction:column;gap:4px}
-.profile{display:flex;align-items:center;gap:10px;padding:8px 10px}
-.profile .ava{width:36px;height:36px;border-radius:50%;background:var(--green2);display:grid;place-items:center;font-weight:900;color:#fff}
-.profile small{display:block;color:#a9d3bb}
-/* ===== center chat ===== */
-.main{display:flex;flex-direction:column;min-width:0;background:var(--bg)}
-.topbar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--card)}
-.burger{display:none;font-size:20px;padding:6px 10px;border-radius:10px}
-.model{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:800}
-.model .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
-.model small{color:var(--muted);font-weight:600}
-.topbar .sp{flex:1}
-.tbtn{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:700}
-.tbtn:hover{border-color:var(--green);color:var(--green)}
+.conv .pin{font-size:11px}.conv .x{opacity:0;padding:2px 6px;border-radius:7px;color:var(--muted)}
+.conv:hover .x,.conv:focus-within .x{opacity:1}.conv .x:hover{background:var(--line);color:var(--ink)}
+.empty{padding:10px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.foot{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.nav{color:var(--ink);padding:9px 10px;border-radius:10px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;width:100%;text-align:left}
+.nav:hover{background:var(--hover)}.nav small{color:var(--muted);font-weight:500}
+.profile{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;width:100%;text-align:left}
+.profile:hover{background:var(--hover)}
+.profile .ava{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:800;color:#fff}
+.profile b{font-size:14px;display:block;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile small{color:var(--muted);font-size:12px;display:block}
+/* ---------- main ---------- */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.topbar{display:flex;align-items:center;gap:6px;padding:10px 16px}
+.iconbtn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;color:var(--muted)}
+.iconbtn:hover{background:var(--hover);color:var(--ink)}
+.model{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:750;font-size:15.5px}
+.model:hover{background:var(--hover)}.model small{color:var(--muted);font-weight:600}
+.model .dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.sp{flex:1}
+.langwrap{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:14px}
+.langwrap select{border:0;background:none;color:var(--ink);font:inherit;font-weight:650;max-width:118px;cursor:pointer}
+.pillbtn{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card)}
+.pillbtn:hover{border-color:var(--green);color:var(--green)}
+.pillbtn.solid{background:var(--dark);color:#fff;border-color:var(--dark)}
+body.dark .pillbtn.solid{background:var(--green);border-color:var(--green)}
 .menuwrap{position:relative}
-.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;z-index:60;display:none}
-.menu.open{display:block}.menu.right{left:auto;right:0}
-.menu button,.menu a{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
-.menu button:hover,.menu a:hover{background:var(--soft)}
-.menu b{display:block}.menu small{color:var(--muted);line-height:1.35}
+.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:292px;max-width:92vw;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;z-index:90;display:none}
+.menu.open{display:block;animation:pop .14s ease}
+.menu.right{left:auto;right:0}.menu.up{top:auto;bottom:calc(100% + 10px)}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.menu button,.menu a{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:10px 11px;border-radius:11px;color:var(--ink);font-size:14.5px}
+.menu button:hover,.menu a:hover{background:var(--hover)}
+.menu b{display:block;font-size:14.5px}.menu small{color:var(--muted);line-height:1.4;font-size:12.5px}
 .menu .tick{margin-left:auto;color:var(--green);font-weight:900}
-.msgs{flex:1;overflow:auto;padding:30px 20px 18px;scroll-behavior:smooth}
-.msgs-in{max-width:820px;margin:auto;display:flex;flex-direction:column;gap:22px}
-.welcome{text-align:center;padding:34px 8px 4px}
-.orb{width:78px;height:78px;margin:auto;border-radius:26px;background:linear-gradient(135deg,var(--green2),var(--dark));display:grid;place-items:center;box-shadow:0 18px 44px rgba(10,125,79,.35)}
-.orb img{width:52px;height:52px;border-radius:14px}
-.welcome h1{font-size:clamp(28px,4vw,42px);margin:18px 0 8px;line-height:1.12}
-.welcome p{color:var(--muted);font-size:16.5px;line-height:1.6;max-width:640px;margin:auto}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:26px auto 6px;max-width:820px;text-align:left}
-.scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.16s}
-.scard:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:var(--shadow)}
-.scard .ic{font-size:24px}.scard b{font-size:15px}.scard span{color:var(--muted);font-size:13.5px;line-height:1.45}
-.msg{display:flex;gap:12px;line-height:1.65}
-.msg .ava{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px}
-.msg.ai .ava{background:linear-gradient(135deg,var(--green2),var(--dark));color:#fff}
-.msg.user{flex-direction:row-reverse}.msg.user .ava{background:#dbeafe;color:#1e40af}
-body.dark .msg.user .ava{background:#1d3a5f;color:#bfdbfe}
-.bwrap{max-width:88%;display:flex;flex-direction:column;gap:6px}
-.msg.user .bwrap{align-items:flex-end}
-.bubble{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 17px;overflow-wrap:anywhere}
-.msg.user .bubble{background:var(--user);border-color:transparent;border-bottom-right-radius:6px}
-.msg.ai .bubble{border-bottom-left-radius:6px}
-.bubble p{margin:0 0 10px}.bubble p:last-child{margin:0}
-.bubble ul,.bubble ol{margin:6px 0 10px;padding-left:22px}
-.bubble code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.92em}
-.bubble pre{background:#0b2e21;color:#d9f5e6;padding:14px;border-radius:14px;overflow:auto}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+/* messages: Claude/ChatGPT — AI plain text, user bubble right */
+.msgs{flex:1;overflow:auto;padding:12px 20px 24px;scroll-behavior:smooth}
+.msgs-in{max-width:768px;margin:auto;display:flex;flex-direction:column;gap:26px}
+.welcome{text-align:center;padding:9vh 8px 0}
+.welcome img{width:56px;height:56px;border-radius:16px}
+.welcome h1{font-size:clamp(27px,4vw,38px);margin:16px 0 8px;font-weight:750;letter-spacing:-.02em}
+.welcome p{color:var(--muted);font-size:16px;line-height:1.6;max-width:600px;margin:auto}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:28px auto 0;max-width:700px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-weight:650;font-size:14px}
+.chip:hover{border-color:var(--green);color:var(--green);background:var(--soft)}
+.msg{display:flex;flex-direction:column;line-height:1.7;font-size:16px}
+.msg.user{align-items:flex-end}
+.bubble{overflow-wrap:anywhere;max-width:100%}
+.msg.user .bubble{background:var(--user);border-radius:22px;padding:11px 18px;max-width:78%}
+.msg.ai .bubble{padding:2px 2px}
+.bubble p{margin:0 0 12px}.bubble p:last-child{margin:0}
+.bubble h1,.bubble h2,.bubble h3{margin:18px 0 8px;line-height:1.3}
+.bubble ul,.bubble ol{margin:6px 0 12px;padding-left:24px}.bubble li{margin:4px 0}
+.bubble code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.9em}
+.bubble pre{position:relative;background:#14201a;color:#d9f5e6;padding:16px;border-radius:14px;overflow:auto;font-size:13.5px;line-height:1.55}
 .bubble pre code{background:none;padding:0;color:inherit}
-.bubble img.att{max-width:260px;border-radius:14px;display:block;margin-bottom:8px}
-.acts{display:flex;gap:4px}
-.acts button{padding:5px 9px;border-radius:9px;color:var(--muted);font-size:14px}
-.acts button:hover{background:var(--soft);color:var(--green)}
-.plan{border:1px solid #bfe0cd;background:#f2faf5;border-radius:16px;padding:16px;margin-top:12px}
-body.dark .plan{background:#10281c;border-color:#245c40}
-.plan b{color:var(--green)}.plan ol{margin:8px 0;padding-left:20px}.plan .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 19px;font-weight:800;text-decoration:none}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.thinking{display:flex;gap:12px;align-items:center;color:var(--muted);font-weight:600}
-.thinking .ava{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--green2),var(--dark));display:grid;place-items:center;color:#fff}
-.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:4px;animation:bl 1.1s infinite}
-.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
-@keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-/* ===== composer ===== */
-.composer{padding:10px 20px 18px}
-.composer-in{max-width:820px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:10px 12px;box-shadow:var(--shadow)}
-.composer-in:focus-within{border-color:var(--green)}
-.attrow{display:none;gap:8px;flex-wrap:wrap;padding:4px 6px 8px}
-.attrow.show{display:flex}
-.attchip{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700}
+.bubble pre .copycode{position:absolute;top:8px;right:8px;color:#a9d3bb;font-size:12px;padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.08)}
+.bubble table{border-collapse:collapse;margin:10px 0;width:100%;font-size:14.5px;display:block;overflow:auto}
+.bubble th,.bubble td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+.bubble th{background:var(--soft)}
+.bubble blockquote{border-left:3px solid var(--green);margin:10px 0;padding:2px 0 2px 14px;color:var(--muted)}
+.bubble img.att{max-width:280px;border-radius:14px;display:block;margin-bottom:8px}
+.engine{font-size:12px;color:var(--muted);margin-top:8px}
+.acts{display:flex;gap:2px;margin-top:6px;opacity:0;transition:opacity .15s}
+.msg:hover .acts,.msg:focus-within .acts{opacity:1}
+@media(hover:none){.acts{opacity:.75}}
+.acts button{padding:6px 9px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:600}
+.acts button:hover{background:var(--hover);color:var(--ink)}
+.follow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.follow button{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:650;color:var(--muted)}
+.follow button:hover{color:var(--green);border-color:var(--green)}
+.plan{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:14px;background:var(--card)}
+.plan .ph{display:flex;align-items:center;gap:10px;font-weight:800}
+.plan .stepno{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;flex:0 0 26px}
+.plan ol{margin:12px 0 8px;padding-left:22px;color:var(--ink)}
+.plan small{color:var(--muted)}
+.plan .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border-radius:999px;padding:10px 18px;font-weight:750;font-size:14.5px}
+.btn:hover{background:var(--green2)}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.thinking{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:600;font-size:15px}
+.thinking .orb{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--green2),var(--dark));animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.65}}
+.thinking .elapsed{font-size:12.5px;font-weight:500}
+/* composer: ChatGPT pill */
+.composer{padding:8px 20px 14px}
+.composer-in{max-width:768px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:8px 10px;box-shadow:0 4px 24px rgba(20,32,26,.07);transition:border-color .15s}
+body.dark .composer-in{background:#2f2f2f}
+.composer-in:focus-within{border-color:#c4d4c9}
+.composer-in.drag{border-color:var(--green);background:var(--soft)}
+.attrow{display:none;gap:8px;flex-wrap:wrap;padding:6px 8px 4px}.attrow.show{display:flex}
+.attchip{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:650}
 .attchip img{width:34px;height:34px;object-fit:cover;border-radius:8px}
-#input{width:100%;border:0;outline:0;resize:none;background:none;color:inherit;font:inherit;font-size:16.5px;line-height:1.5;max-height:180px;padding:8px 8px 2px}
-.cbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.cbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:1px solid transparent}
-.cbtn:hover{background:var(--soft)}.cbtn.on{background:var(--soft);color:var(--green);border-color:var(--green)}
-.toolpill{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13.5px;background:var(--card)}
-.toolpill.on{border-color:var(--green);color:var(--green);background:var(--soft)}
-.cbar select{padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:600;max-width:172px}
-.cbar .sp{flex:1}.status{color:var(--muted);font-size:13px;font-weight:600}
-.send{background:var(--green);color:#fff;width:42px;height:42px;border-radius:50%;font-size:19px;font-weight:900;display:grid;place-items:center}
-.send:disabled{opacity:.45;cursor:not-allowed}
-.note{font-size:12px;color:var(--muted);text-align:center;margin:10px auto 0;max-width:820px;line-height:1.5}
-/* ===== right AI machine panel ===== */
-.right{border-left:1px solid var(--line);background:var(--card);overflow:auto;padding:20px 18px;display:flex;flex-direction:column;gap:18px}
-.rhead{text-align:center}
-.rhead .orb{width:84px;height:84px;border-radius:50%}
-.rhead h2{margin:12px 0 2px;font-size:21px}
-.live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-weight:800;font-size:13.5px}
-.live i{width:9px;height:9px;border-radius:50%;background:#22c55e}
-.right h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.approw{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:15px;margin-bottom:8px;text-decoration:none;color:var(--ink)}
-.approw:hover{border-color:var(--green)}
-.approw .ic{font-size:22px}.approw b{display:block}.approw small{color:var(--muted)}
+.targetchip{display:none;align-items:center;gap:7px;background:var(--soft);color:var(--green);border-radius:999px;padding:5px 8px 5px 12px;font-size:13px;font-weight:750;margin:6px 8px 0}
+.targetchip.show{display:inline-flex}
+#input{width:100%;border:0;outline:0;resize:none;background:none;color:inherit;font:inherit;font-size:16.5px;line-height:1.55;max-height:200px;padding:9px 10px 4px}
+#input::placeholder{color:var(--muted)}
+.cbar{display:flex;align-items:center;gap:4px}
+.cbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--muted)}
+.cbtn:hover{background:var(--hover);color:var(--ink)}.cbtn.on{background:var(--soft);color:var(--green)}
+.toolpill{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-weight:650;font-size:13.5px;color:var(--muted)}
+.toolpill:hover{background:var(--hover)}.toolpill.on{color:var(--green);background:var(--soft)}
+.send{background:var(--dark);color:#fff;width:38px;height:38px;border-radius:50%;font-size:17px;font-weight:900;display:grid;place-items:center;transition:.15s}
+body.dark .send{background:#fff;color:#111}
+.send:disabled{opacity:.28;cursor:not-allowed}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:10px auto 0;max-width:768px;line-height:1.5}
+#scrollBtn{position:absolute;right:26px;bottom:150px;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:none;place-items:center;z-index:40}
+#scrollBtn.show{display:grid}
+/* software drawer (replaces permanent right panel) */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(360px,94vw);background:var(--card);border-left:1px solid var(--line);z-index:100;transform:translateX(105%);transition:transform .24s;overflow:auto;padding:20px 18px;box-shadow:-18px 0 50px rgba(0,0,0,.18)}
+.drawer.open{transform:none}
+.drawer h3{margin:4px 0 2px;font-size:18px}.drawer .sub{color:var(--muted);font-size:13.5px;line-height:1.55}
+.drawer h4{margin:22px 0 10px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.approw{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:15px;margin-bottom:9px;color:var(--ink)}
+.approw:hover{border-color:var(--green)}.approw .ic{font-size:22px}.approw b{display:block}.approw small{color:var(--muted)}
 .approw .go{margin-left:auto;color:var(--green);font-weight:900}
-.capgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cap{border:1px solid var(--line);border-radius:15px;padding:12px;text-align:left;background:var(--card)}
-.cap:hover{border-color:var(--green);background:var(--soft)}
-.cap .ic{font-size:20px;display:block;margin-bottom:5px}.cap b{font-size:13.5px;display:block}.cap small{color:var(--muted);font-size:12px;line-height:1.35}
 .task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.task:last-child{border:0}.task small{display:block;color:var(--muted)}
-.scrim{display:none}
-@media(max-width:1180px){.shell,.shell.noright{grid-template-columns:276px minmax(0,1fr)}.right{display:none}
- .shell.showright .right{display:flex;position:fixed;inset:0 0 0 auto;width:min(340px,92vw);z-index:90;box-shadow:-20px 0 60px rgba(0,0,0,.35)}}
-.topbar{flex-wrap:wrap}
-:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
-@media(max-width:640px){#exportBtn{display:none}.model small{display:none}}
-@media(max-width:820px){
- .shell,.shell.noright{grid-template-columns:minmax(0,1fr)}
- .side{position:fixed;inset:0 auto 0 0;width:282px;z-index:80;transform:translateX(-105%);transition:.22s}
- .side.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.4)}
- .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;opacity:0;pointer-events:none;transition:.22s}
- .scrim.show{opacity:1;pointer-events:auto}
- .burger{display:block}.model small{display:none}.bwrap{max-width:92%}
- .msgs{padding:20px 14px 14px}.composer{padding:8px 12px 14px}
+.task small{display:block;color:var(--muted)}
+.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:70;opacity:0;pointer-events:none;transition:.22s}
+.scrim.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--dark);color:#fff;padding:11px 18px;border-radius:999px;font-weight:650;font-size:14px;opacity:0;pointer-events:none;transition:.22s;z-index:200;max-width:92vw;text-align:center}
+body.dark .toast{background:#fff;color:#111}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.offline{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13.5px;font-weight:650}
+body.dark .offline{background:#3a2f14;color:#fcd34d}
+.offline.show{display:block}
+@media(max-width:860px){
+ .side{position:fixed;inset:0 auto 0 0;box-shadow:0 0 60px rgba(0,0,0,.35)}
+ .shell.closed .side{margin-left:-268px}
+ .scrim{display:block}.msg.user .bubble{max-width:88%}
+ .msgs{padding:10px 16px 20px}.composer{padding:6px 12px 12px}
+ .model small{display:none}.langwrap select{max-width:86px}
+ .welcome{padding-top:6vh}.toolpill span{display:none}.toolpill{padding:8px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
 <body>
 <div class="shell" id="shell">
-<!-- ============ LEFT SIDEBAR ============ -->
-<aside class="side" id="side">
+<aside class="side" id="side" aria-label="Chats">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
-<button class="newchat" id="newChat" type="button"><span data-i18n="new_chat">＋ New chat</span> <span class="k">Ctrl+Shift+O</span></button>
-<div class="search">🔍<input id="chatSearch" type="search" data-i18n-ph="search_chats" placeholder="Search chats…" aria-label="Search chats"></div>
-<h4 data-i18n="softwares_window">Softwares — one window</h4><div id="sideApps"></div>
-<h4 data-i18n="recent">Recent chats</h4><div id="convs"></div>
+<button class="newchat" id="newChat" type="button"><span data-i18n="new_chat">＋ New chat</span><span class="k">Ctrl+Shift+O</span></button>
+<div class="search">🔍<input id="chatSearch" type="search" placeholder="Search chats…" aria-label="Search chats"></div>
+<div id="convs"></div>
 <div class="foot">
-<a class="nav" href="/home.html" data-i18n="all_soft">⬢ All softwares &amp; free services</a>
+<button class="nav" id="appsBtn" type="button">⬢ <span data-i18n="all_soft">All softwares &amp; free services</span></button>
 <a class="nav" href="/knowledge.html">🧠 <span data-i18n="ai_knowledge">AI Knowledge</span></a>
-<a class="nav" href="/subscription.html" data-i18n="one_pack">👑 One subscription pack</a>
-<a class="nav" href="/guide.html" data-i18n="user_guide">📖 User Guide</a>
-<div class="profile"><div class="ava" id="profileAva">B</div>
-<div><b id="profileName" data-i18n="guest">Guest</b><small id="profileSub" data-i18n="sign_sub">Sign in — one account, five softwares</small></div></div>
-<a class="nav" href="/login.html" id="authLink">🔐 Sign In</a>
+<div class="menuwrap">
+<button class="profile" id="profileBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+<span class="ava" id="profileAva">B</span>
+<span><b id="profileName">Guest</b><small id="profileSub">Sign in — one account, five softwares</small></span>
+<span style="margin-left:auto;color:var(--muted)">▾</span></button>
+<div class="menu up" id="profileMenu" role="menu" style="min-width:262px"></div>
+</div>
 </div>
 </aside>
 <div class="scrim" id="scrim"></div>
 
-<!-- ============ CENTER CHAT ============ -->
 <main class="main">
+<div class="offline" id="offline">📴 Offline — chats saved on this device, AI replies need internet.</div>
 <div class="topbar">
-<button class="burger" id="burger" type="button" aria-label="Open menu">☰</button>
+<button class="iconbtn" id="burger" type="button" aria-label="Toggle sidebar" title="Sidebar">☰</button>
 <div class="menuwrap">
-<button class="model" id="modelBtn" type="button" aria-haspopup="menu" aria-expanded="false"><span class="dot"></span><span id="modelName">Branleash AI</span><small id="modelSub">Auto</small>▾</button>
+<button class="model" id="modelBtn" type="button" aria-haspopup="menu" aria-expanded="false"><span class="dot"></span><span id="modelName">Branleash AI</span><small id="modelSub">Auto</small><span style="color:var(--muted)">▾</span></button>
 <div class="menu" id="modelMenu" role="menu"></div>
 </div>
 <span class="sp"></span>
-<label class="bl-langwrap" title="Language / زبان">🌐<select id="langSel" aria-label="Language"></select></label>
-<button class="tbtn" id="exportBtn" type="button" title="Chat download karo" data-i18n="export">⬇ Export</button>
-<button class="tbtn" id="themeBtn" type="button" aria-label="Dark / light theme" title="Dark / light">🌙</button>
-<button class="tbtn" id="panelBtn" type="button" title="AI panel" data-i18n="ai_panel">⬢ AI Panel</button>
+<label class="langwrap" title="Language">🌐<select id="langSel" aria-label="Language"></select></label>
+<button class="pillbtn" id="installBtn" type="button" title="Download / Install">⬇ <span class="hide-sm">Install</span></button>
+<button class="pillbtn solid" id="authBtn" type="button">Sign In</button>
 </div>
 
 <div class="msgs" id="msgs"><div class="msgs-in" id="msgsIn"></div></div>
+<button id="scrollBtn" type="button" aria-label="Scroll to bottom" title="Scroll to bottom">↓</button>
 
-<div class="composer"><div class="composer-in">
+<div class="composer"><div class="composer-in" id="composerBox">
 <div class="attrow" id="attRow"></div>
-<textarea id="input" rows="2" data-i18n-ph="msg_ph" placeholder="Message Branleash AI…" aria-label="Message Branleash AI"></textarea>
+<span class="targetchip" id="targetChip"></span>
+<textarea id="input" rows="1" placeholder="Message Branleash AI…" aria-label="Message Branleash AI"></textarea>
 <div class="cbar">
 <div class="menuwrap">
-<button class="cbtn" id="plusBtn" type="button" aria-label="Attach / tools" title="Attach / tools">＋</button>
-<div class="menu" id="plusMenu" style="bottom:calc(100% + 10px);top:auto" role="menu"></div>
+<button class="cbtn" id="plusBtn" type="button" aria-label="Attach and tools" title="Attach / tools">＋</button>
+<div class="menu up" id="plusMenu" role="menu"></div>
 </div>
-<button class="toolpill" id="thinkPill" type="button" title="Think" data-i18n="think">💡 Think</button>
-<button class="toolpill" id="createPill" type="button" title="Create" data-i18n="create">🎨 Create</button>
-<select id="target" title="Software — Auto par AI khud chunta hai" aria-label="Software">
-<option value="" data-i18n="auto_soft">⬢ Auto software</option><option>SCMS</option><option>SCCMS</option><option>GADMS</option><option>BMS</option><option>CMS</option></select>
-<span class="sp"></span><span class="status" id="status"></span>
-<button class="cbtn" id="speakBtn" type="button" aria-label="Voice reply on/off" title="Voice reply on/off">🔊</button>
-<button class="cbtn" id="micBtn" type="button" aria-label="Voice command" title="Voice command — bolo, main sunta hoon">🎤</button>
+<button class="toolpill" id="thinkPill" type="button" title="Deep Think">💡<span> Think</span></button>
+<button class="toolpill" id="createPill" type="button" title="Create">🎨<span> Create</span></button>
+<span class="sp"></span>
+<button class="cbtn" id="speakBtn" type="button" aria-label="Voice reply on/off" title="Voice reply">🔊</button>
+<button class="cbtn" id="micBtn" type="button" aria-label="Voice command" title="Voice command">🎤</button>
 <button class="send" id="sendBtn" type="button" aria-label="Send" title="Send (Enter)">↑</button>
 </div></div>
-<p class="note" data-i18n="note">Branleash AI is your servant, not your master.</p>
+<p class="note" id="note">Branleash AI is your servant, not your master — nothing is sent, published or spent without your approval after full calculation.</p>
 </div>
 </main>
-
-<!-- ============ RIGHT AI MACHINE PANEL ============ -->
-<aside class="right" id="rightPanel">
-<div class="rhead"><div class="orb"><img src="/icon-branleash-192.png" alt="Branleash AI"></div>
-<h2>Branleash AI</h2><span class="live"><i></i><span id="liveLabel">5 softwares linked</span></span>
-<p style="color:var(--muted);font-size:13.5px;line-height:1.55;margin:8px 0 0" data-i18n="right_intro">I know every feature of every software.</p></div>
-<section><h4 data-i18n="connected_soft">Your softwares</h4><div id="rightApps"></div></section>
-<section><h4 data-i18n="cap_h">AI capabilities</h4><div class="capgrid" id="capGrid"></div></section>
-<section><h4 data-i18n="aaj_kaam">Today's work</h4><div id="taskList"></div></section>
-<section><h4 data-i18n="trust">Trust</h4>
-<div class="task">✅<div><b data-i18n="approval_first">Approval first</b><small data-i18n="approval_sub">After full calculation</small></div></div>
-<div class="task">🔒<div><b>Opt-in only</b><small data-i18n="optin_sub">No bulk DM</small></div></div>
-<div class="task">🌐<div><b>15 languages</b><small data-i18n="langs_sub">Chat + voice</small></div></div>
-</section>
-</aside>
 </div>
+
+<aside class="drawer" id="drawer" aria-label="Softwares">
+<div style="display:flex;align-items:flex-start;gap:10px">
+<div><h3>⬢ Five softwares, one window</h3>
+<p class="sub" id="drawerSub">Branleash AI is complementary with every software — no separate AI subscription. Locked paid features stay locked.</p></div>
+<button class="iconbtn" id="drawerClose" type="button" aria-label="Close" style="margin-left:auto">✕</button></div>
+<h4>Your softwares</h4><div id="drawerApps"></div>
+<h4>Today's work</h4><div id="taskList"></div>
+<h4>Trust</h4>
+<div class="task">✅<div><b>Approval first</b><small>Full calculation before sending / spending</small></div></div>
+<div class="task">🔒<div><b>Opt-in only</b><small>No bulk DM, ever</small></div></div>
+<div class="task">🌐<div><b>15 languages</b><small>Chat + voice, RTL included</small></div></div>
+<div style="margin-top:18px;display:flex;gap:9px;flex-wrap:wrap">
+<a class="btn ghost" href="/home.html">All softwares</a>
+<a class="btn ghost" href="/subscription.html">One subscription</a>
+<a class="btn ghost" href="/guide.html">Guide</a></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
 <script src="/branleash-knowledge.js"></script>
 <script src="/branleash-one.js"></script>
@@ -227,31 +251,44 @@ function T(k){return BranleashOne.t(k)}
 function curLang(){return localStorage.getItem("branleash_lang")||"en"}
 function pickP(o){return curLang()==="roman-ur"?(o.prompt||o.p):(o.promptEn||o.pEn||o.prompt||o.p)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-/* ---------- modes (model selector) ---------- */
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+/* ---------- modes ---------- */
 var MODES=[
  {id:"auto",icon:"⬢",name:"Branleash AI",subK:"mode_auto_sub",descK:"mode_auto_desc",prefix:""},
- {id:"operator",icon:"🕹️",nameK:"mode_op",subK:"mode_op_sub",descK:"mode_op_desc",prefix:"[Mode: Business Operator — give a plan with exact software, page and steps] "},
- {id:"think",icon:"💡",nameK:"mode_think",subK:"mode_think_sub",descK:"mode_think_desc",prefix:"[Mode: Deep Think — analysis first, then options, then a clear recommendation] "},
- {id:"create",icon:"🎨",nameK:"mode_create",subK:"mode_create_sub",descK:"mode_create_desc",prefix:"[Mode: Creator — prepare the script/design/caption] "},
+ {id:"operator",icon:"🕹️",nameK:"mode_op",subK:"mode_op_sub",descK:"mode_op_desc",prefix:"[Mode: Business Operator — exact software, page and steps] "},
+ {id:"think",icon:"💡",nameK:"mode_think",subK:"mode_think_sub",descK:"mode_think_desc",prefix:"[Mode: Deep Think — analysis, options, clear recommendation] "},
+ {id:"create",icon:"🎨",nameK:"mode_create",subK:"mode_create_sub",descK:"mode_create_desc",prefix:"[Mode: Creator — prepare script/design/caption] "},
  {id:"fast",icon:"⚡",nameK:"mode_fast",subK:"mode_fast_sub",descK:"mode_fast_desc",prefix:"[Mode: Fast — very short answer] "}];
 var mode=localStorage.getItem("branleash_ai_mode")||"auto";
 function modeObj(){return MODES.filter(function(m){return m.id===mode})[0]||MODES[0]}
+function modeName(m){return m.nameK?T(m.nameK):m.name}
+function setMode(id){mode=id;localStorage.setItem("branleash_ai_mode",mode);renderModes()}
 function renderModes(){
- $("modelName").textContent=modeObj().nameK?T(modeObj().nameK):modeObj().name;$("modelSub").textContent=T(modeObj().subK);
+ $("modelName").textContent=modeName(modeObj());$("modelSub").textContent=T(modeObj().subK);
  $("thinkPill").classList.toggle("on",mode==="think");
  $("createPill").classList.toggle("on",mode==="create");
  $("modelMenu").innerHTML=MODES.map(function(m){
-  return '<button type="button" data-mode="'+m.id+'"><span style="font-size:20px">'+m.icon+'</span><span><b>'+esc(m.nameK?T(m.nameK):m.name)+'</b><small>'+esc(T(m.descK))+'</small></span>'+(m.id===mode?'<span class="tick">✓</span>':'')+"</button>"}).join("")+
-  '<button type="button" data-mode="__engines"><span style="font-size:20px">🤖</span><span><b>'+esc(T("engines"))+'</b><small>'+esc(T("engines_desc"))+'</small></span></button>';
- Array.prototype.forEach.call($("modelMenu").querySelectorAll("[data-mode]"),function(b){
-  b.onclick=function(){var id=b.getAttribute("data-mode");
-   if(id==="__engines"){closeMenus();setInput(T("engines_prompt"));return}
-   mode=id;localStorage.setItem("branleash_ai_mode",mode);renderModes();closeMenus();
-   $("status").textContent=modeObj().icon+" "+(modeObj().nameK?T(modeObj().nameK):modeObj().name)+" mode";};});
+  return '<button type="button" data-mode="'+m.id+'"><span style="font-size:19px">'+m.icon+'</span><span><b>'+esc(modeName(m))+'</b><small>'+esc(T(m.descK))+'</small></span>'+(m.id===mode?'<span class="tick">✓</span>':'')+"</button>"}).join("")+
+  '<hr><button type="button" data-mode="__engines"><span style="font-size:19px">🤖</span><span><b>'+esc(T("engines"))+'</b><small>'+esc(T("engines_desc"))+'</small></span></button>';
+ $("modelMenu").querySelectorAll("[data-mode]").forEach(function(b){
+  b.onclick=function(){var id=b.getAttribute("data-mode");closeMenus();
+   if(id==="__engines"){setInput(T("engines_prompt"));return}
+   setMode(id);toast(modeObj().icon+" "+modeName(modeObj()))};});
 }
-$("thinkPill").onclick=function(){mode=mode==="think"?"auto":"think";localStorage.setItem("branleash_ai_mode",mode);renderModes()};
-$("createPill").onclick=function(){mode=mode==="create"?"auto":"create";localStorage.setItem("branleash_ai_mode",mode);renderModes()};
-/* ---------- tools (+) menu ---------- */
+$("thinkPill").onclick=function(){setMode(mode==="think"?"auto":"think")};
+$("createPill").onclick=function(){setMode(mode==="create"?"auto":"create")};
+/* ---------- + tools menu (attach, software target, commands) ---------- */
+var targetApp="";
+function renderTarget(){
+ var c=$("targetChip");
+ if(!targetApp){c.className="targetchip";c.innerHTML="";return}
+ var a=BranleashOne.apps[targetApp];
+ c.className="targetchip show";
+ c.innerHTML=a.icon+" "+esc(targetApp)+' <button type="button" aria-label="Clear software" title="Auto par wapas">✕</button>';
+ c.querySelector("button").onclick=function(){targetApp="";renderTarget()};
+}
 var TOOLS=[
  {icon:"📎",nameK:"tool_attach",descK:"tool_attach_d",act:"attach"},
  {icon:"🎬",nameK:"tool_video",descK:"tool_video_d",prompt:"Mere business ke liye aik short video banao — script, voiceover aur subtitles ke saath",promptEn:"Make a short video for my business — with script, voiceover and subtitles"},
@@ -264,58 +301,45 @@ var TOOLS=[
  {icon:"✍️",nameK:"tool_script",descK:"tool_script_d",prompt:"Meri product ke liye script aur caption likho, Urdu aur English dono me",promptEn:"Write a script and caption for my product, in Urdu and English"},
  {icon:"🌐",nameK:"tool_search",descK:"tool_search_d",act:"soon"}];
 function renderTools(){
+ var apps=Object.keys(BranleashOne.apps).map(function(k){var a=BranleashOne.apps[k];
+  return '<button type="button" data-app="'+k+'"><span style="font-size:19px">'+a.icon+'</span><span><b>'+k+'</b><small>'+esc(a.full)+'</small></span>'+(targetApp===k?'<span class="tick">✓</span>':'')+"</button>"}).join("");
  $("plusMenu").innerHTML=TOOLS.map(function(t,i){
-  return '<button type="button" data-tool="'+i+'"><span style="font-size:20px">'+t.icon+'</span><span><b>'+esc(T(t.nameK))+'</b><small>'+esc(T(t.descK))+'</small></span></button>'}).join("");
- Array.prototype.forEach.call($("plusMenu").querySelectorAll("[data-tool]"),function(b){
+  return '<button type="button" data-tool="'+i+'"><span style="font-size:19px">'+t.icon+'</span><span><b>'+esc(T(t.nameK))+'</b><small>'+esc(T(t.descK))+'</small></span></button>'}).join("")+
+  '<hr><div style="padding:6px 11px 2px;color:var(--muted);font-size:11.5px;font-weight:750;letter-spacing:.06em">SOFTWARE — AUTO DEFAULT</div>'+apps;
+ $("plusMenu").querySelectorAll("[data-tool]").forEach(function(b){
   b.onclick=function(){var t=TOOLS[+b.getAttribute("data-tool")];closeMenus();
    if(t.act==="attach"){$("fileInput").click();return}
-   if(t.act==="soon"){$("status").textContent=T("search_soon");return}
-   setInput(pickP(t));};});
+   if(t.act==="soon"){toast(T("search_soon"));return}
+   setInput(pickP(t))};});
+ $("plusMenu").querySelectorAll("[data-app]").forEach(function(b){
+  b.onclick=function(){var k=b.getAttribute("data-app");
+   targetApp=targetApp===k?"":k;renderTarget();closeMenus();$("input").focus()};});
 }
-function setInput(t){$("input").value=t;$("input").focus();autoGrow()}
-function closeMenus(){$("modelMenu").classList.remove("open");$("plusMenu").classList.remove("open")}
-$("modelBtn").onclick=function(e){e.stopPropagation();var o=$("modelMenu").classList.contains("open");closeMenus();if(!o)$("modelMenu").classList.add("open")};
-$("plusBtn").onclick=function(e){e.stopPropagation();var o=$("plusMenu").classList.contains("open");closeMenus();if(!o)$("plusMenu").classList.add("open")};
+function setInput(t){$("input").value=t;$("input").focus();autoGrow();saveDraft()}
+function closeMenus(){["modelMenu","plusMenu","profileMenu"].forEach(function(id){$(id).classList.remove("open")})}
+function toggleMenu(id,btn){var m=$(id),was=m.classList.contains("open");closeMenus();
+ if(!was){m.classList.add("open");if(btn)btn.setAttribute("aria-expanded","true")}}
+$("modelBtn").onclick=function(e){e.stopPropagation();toggleMenu("modelMenu",this)};
+$("plusBtn").onclick=function(e){e.stopPropagation();renderTools();toggleMenu("plusMenu",this)};
+$("profileBtn").onclick=function(e){e.stopPropagation();toggleMenu("profileMenu",this)};
 document.addEventListener("click",function(e){if(!e.target.closest(".menuwrap"))closeMenus()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMenus();
- $("side").classList.remove("open");$("scrim").classList.remove("show");$("shell").classList.remove("showright")}});
-/* ---------- language / theme / panel ---------- */
-var langSel=$("langSel");
-BranleashOne.langs.forEach(function(l){var o=document.createElement("option");o.value=l.code;o.textContent=l.label;langSel.appendChild(o)});
-langSel.value=localStorage.getItem("branleash_lang")||"en";
-langSel.onchange=function(){localStorage.setItem("branleash_lang",langSel.value);
-  renderModes();renderTools();renderCaps();renderConvs();renderMsgs();renderTasks();
-  var ll=$("liveLabel");if(ll)ll.textContent=T(ll.dataset.on?"connected5":"linked5")};
-if(localStorage.getItem("branleash_ai_theme")==="dark")document.body.classList.add("dark");
-function themeIcon(){$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"}
-themeIcon();
-$("themeBtn").onclick=function(){document.body.classList.toggle("dark");
- localStorage.setItem("branleash_ai_theme",document.body.classList.contains("dark")?"dark":"light");themeIcon()};
-$("panelBtn").onclick=function(){$("shell").classList.toggle("noright");$("shell").classList.toggle("showright")};
-$("burger").onclick=function(){$("side").classList.add("open");$("scrim").classList.add("show")};
-$("scrim").onclick=function(){$("side").classList.remove("open");$("scrim").classList.remove("show")};
-/* ---------- softwares sidebar + right panel ---------- */
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMenus();closeDrawer();
+ if(window.innerWidth<=860){$("shell").classList.add("closed");$("scrim").classList.remove("show")}}});
+/* ---------- sidebar / drawer / theme / language ---------- */
+if(window.innerWidth<=860||localStorage.getItem("branleash_ai_side")==="closed")$("shell").classList.add("closed");
+$("burger").onclick=function(){
+ var closed=$("shell").classList.toggle("closed");
+ localStorage.setItem("branleash_ai_side",closed?"closed":"open");
+ $("scrim").classList.toggle("show",!closed&&window.innerWidth<=860)};
+$("scrim").onclick=function(){$("shell").classList.add("closed");$("scrim").classList.remove("show");closeDrawer()};
+function openDrawer(){renderTasks();$("drawer").classList.add("open");$("scrim").classList.add("show")}
+function closeDrawer(){$("drawer").classList.remove("open");
+ if($("shell").classList.contains("closed"))$("scrim").classList.remove("show")}
+$("appsBtn").onclick=openDrawer;$("drawerClose").onclick=closeDrawer;
 Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
- var l=document.createElement("a");l.className="nav";l.href=BranleashOne.appUrl(k,"dashboard");
- l.innerHTML="<span>"+a.icon+"</span> "+esc(a.name)+" <small style='opacity:.75'>"+esc(a.full)+"</small>";
- $("sideApps").appendChild(l);
  var r=document.createElement("a");r.className="approw";r.href=BranleashOne.appUrl(k,"dashboard");
  r.innerHTML='<span class="ic">'+a.icon+'</span><span><b>'+esc(a.name)+'</b><small>'+esc(a.full)+'</small></span><span class="go">↗</span>';
- $("rightApps").appendChild(r);});
-var CAPS=[
- {icon:"🎬",nameK:"cap_video",sub:"SCCMS",prompt:"Mere business ke liye short video banao — script, voiceover, subtitles",promptEn:"Make a short video for my business — script, voiceover, subtitles"},
- {icon:"🖼️",nameK:"cap_design",sub:"SCCMS",prompt:"Eid post design banao aur Friday publish karo, leads follow up karo",promptEn:"Design an Eid post and publish Friday, follow up leads"},
- {icon:"📣",nameK:"cap_campaign",sub:"SCMS",prompt:"WhatsApp campaign bhejo opt-in customers ko — calculation pehle",promptEn:"Send WhatsApp campaign to opt-in customers — calculation first"},
- {icon:"🎮",nameK:"cap_game",sub:"GADMS",prompt:"Game aur character banao meri dukaan ke liye",promptEn:"Make a game and character for my shop"},
- {icon:"🧾",nameK:"cap_invoice",sub:"BMS",prompt:"Invoice banao, stock aur salary check karo",promptEn:"Create an invoice, check stock and salary"},
- {icon:"🤝",nameK:"cap_leads",sub:"CMS",prompt:"Hot leads follow up karo, pipeline forecast dikhao",promptEn:"Follow up hot leads, show pipeline forecast"},
- {icon:"🎤",nameK:"cap_voice",sub:"15 languages",act:"mic"},
- {icon:"🧠",nameK:"cap_feature",sub:"AI Knowledge",act:"knowledge"}];
-function renderCaps(){$("capGrid").innerHTML="";CAPS.forEach(function(c){var b=document.createElement("button");b.className="cap";b.type="button";
- b.innerHTML='<span class="ic">'+c.icon+'</span><b>'+esc(T(c.nameK))+'</b><small>'+esc(c.sub)+'</small>';
- b.onclick=function(){if(c.act==="mic"){$("micBtn").click();return}
-  if(c.act==="knowledge"){location.href="/knowledge.html";return}setInput(pickP(c))};
- $("capGrid").appendChild(b)});}
+ $("drawerApps").appendChild(r)});
 function renderTasks(){
  var t=[];try{t=JSON.parse(localStorage.getItem("branleash_ai_tasks")||"[]")}catch(e){}
  $("taskList").innerHTML=t.length?t.slice(0,6).map(function(x){
@@ -324,215 +348,315 @@ function renderTasks(){
 }
 function addTask(title,sub){var t=[];try{t=JSON.parse(localStorage.getItem("branleash_ai_tasks")||"[]")}catch(e){}
  t.unshift({title:title,sub:sub,done:false});localStorage.setItem("branleash_ai_tasks",JSON.stringify(t.slice(0,20)));renderTasks()}
-/* ---------- chats storage ---------- */
+var langSel=$("langSel");
+BranleashOne.langs.forEach(function(l){var o=document.createElement("option");o.value=l.code;o.textContent=l.label;langSel.appendChild(o)});
+langSel.value=curLang();
+langSel.onchange=function(){localStorage.setItem("branleash_lang",langSel.value);
+ renderModes();renderTools();renderConvs();renderMsgs();renderTasks();applyStatic();toast("🌐 "+langSel.options[langSel.selectedIndex].text)};
+function applyStatic(){
+ document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=T(el.getAttribute("data-i18n"))});
+ $("input").placeholder=T("msg_ph");$("note").textContent=T("note");
+ var rtl=["ur","ar","fa","ps"].indexOf(curLang())>-1;
+ document.documentElement.dir=rtl?"rtl":"ltr";document.documentElement.lang=curLang();
+}
+if(localStorage.getItem("branleash_ai_theme")==="dark"||
+ (!localStorage.getItem("branleash_ai_theme")&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))
+ document.body.classList.add("dark");
+function renderProfileMenu(signedIn,email){
+ var dark=document.body.classList.contains("dark");
+ $("profileMenu").innerHTML=
+  (signedIn?'<div style="padding:10px 11px"><b>'+esc(email||"")+'</b><small style="color:var(--muted)">One account — five softwares</small></div><hr>'
+           :'<a href="/login.html"><span>🔐</span><span><b>Sign In / Create account</b><small>Google ya email — aik account, paanch softwares</small></span></a><hr>')+
+  '<button type="button" id="pmTheme"><span>'+(dark?"☀️":"🌙")+'</span><span><b>'+(dark?"Light mode":"Dark mode")+'</b></span></button>'+
+  '<button type="button" id="pmExport"><span>⬇</span><span><b>Export chat</b><small>Markdown file download</small></span></button>'+
+  '<a href="/subscription.html"><span>👑</span><span><b>One subscription pack</b></span></a>'+
+  '<a href="/guide.html"><span>📖</span><span><b>User Guide</b></span></a>'+
+  (signedIn?'<hr><button type="button" id="pmOut"><span>↩</span><span><b>Sign Out</b></span></button>':"");
+ $("pmTheme").onclick=function(){document.body.classList.toggle("dark");
+  localStorage.setItem("branleash_ai_theme",document.body.classList.contains("dark")?"dark":"light");
+  renderProfileMenu(signedIn,email)};
+ $("pmExport").onclick=function(){closeMenus();exportChat()};
+ var out=$("pmOut");if(out)out.onclick=async function(){var sb=await BranleashOne.client();
+  await sb.auth.signOut();location.href="/index.html"};
+}
+renderProfileMenu(false,"");
+$("installBtn").onclick=async function(){
+ if(window.matchMedia("(display-mode: standalone)").matches){toast("✅ Installed");return}
+ var r=await BranleashOne.install();
+ if(r==="manual")toast(curLang()==="roman-ur"?"Install: address bar ke install icon ya menu ⋮ → Install App":"Install: tap the install icon in the address bar, or menu ⋮ → Install App")};
+if(window.matchMedia("(display-mode: standalone)").matches)$("installBtn").innerHTML="✅ <span>Installed</span>";
+window.addEventListener("online",function(){$("offline").classList.remove("show")});
+window.addEventListener("offline",function(){$("offline").classList.add("show")});
+if(!navigator.onLine)$("offline").classList.add("show");
+/* ---------- chats: grouped, pin, rename, draft ---------- */
 function loadChats(){try{return JSON.parse(localStorage.getItem("branleash_ai_v3_chats")||"[]")}catch(e){return[]}}
 function saveChats(){try{localStorage.setItem("branleash_ai_v3_chats",JSON.stringify(chats.slice(0,40)))}
- catch(e){try{var slim=chats.slice(0,20).map(function(c){return{id:c.id,title:c.title,
+ catch(e){try{var slim=chats.slice(0,20).map(function(c){return{id:c.id,title:c.title,ts:c.ts,pin:c.pin,
    msgs:c.msgs.map(function(m){var x={who:m.who,text:m.text};if(m.plan){x.plan=m.plan;x.prompt=m.prompt}return x})}});
   localStorage.setItem("branleash_ai_v3_chats",JSON.stringify(slim))}catch(e2){}}}
 var chats=loadChats(),curId=null;
-if(!chats.length){ /* migrate v2 titles */
- try{(JSON.parse(localStorage.getItem("branleash_ai_chats")||"[]")).slice(0,10).forEach(function(t,i){
-  chats.push({id:"old"+i,title:t,msgs:[{who:"user",text:t}]})});saveChats()}catch(e){}}
+if(!chats.length){try{(JSON.parse(localStorage.getItem("branleash_ai_chats")||"[]")).slice(0,10).forEach(function(t,i){
+  chats.push({id:"old"+i,title:t,ts:Date.now()-i*86400000,msgs:[{who:"user",text:t}]})});saveChats()}catch(e){}}
 function cur(){return chats.filter(function(c){return c.id===curId})[0]||null}
-function newChat(){curId=null;renderConvs();renderMsgs();$("input").focus();
- $("side").classList.remove("open");$("scrim").classList.remove("show")}
+function saveDraft(){try{localStorage.setItem("branleash_ai_draft_"+(curId||"new"),$("input").value)}catch(e){}}
+function loadDraft(){try{$("input").value=localStorage.getItem("branleash_ai_draft_"+(curId||"new"))||""}catch(e){$("input").value=""}autoGrow()}
+function newChat(){saveDraft();curId=null;renderConvs();renderMsgs();loadDraft();$("input").focus();
+ if(window.innerWidth<=860){$("shell").classList.add("closed");$("scrim").classList.remove("show")}}
 $("newChat").onclick=newChat;
+function groupLabel(ts){var d=new Date(ts||Date.now()),now=new Date();
+ var day=function(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime()};
+ var diff=Math.round((day(now)-day(d))/86400000);
+ return diff<=0?"Today":diff===1?"Yesterday":diff<7?"Previous 7 days":"Older"}
 function renderConvs(){
  var q=($("chatSearch").value||"").toLowerCase();
- var list=chats.filter(function(c){return !q||c.title.toLowerCase().indexOf(q)>-1||c.msgs.some(function(m){return (m.text||"").toLowerCase().indexOf(q)>-1})});
- $("convs").innerHTML=list.length?"":'<div style="padding:8px 12px;color:#a9d3bb;font-size:14px">'+esc(T("no_chats"))+'</div>';
- list.slice(0,20).forEach(function(c){
+ var list=chats.filter(function(c){return !q||c.title.toLowerCase().indexOf(q)>-1||
+   c.msgs.some(function(m){return (m.text||"").toLowerCase().indexOf(q)>-1})})
+  .slice().sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||(b.ts||0)-(a.ts||0)});
+ if(!list.length){$("convs").innerHTML='<div class="empty">'+esc(T("no_chats"))+'</div>';return}
+ $("convs").innerHTML="";var lastGroup="";
+ list.slice(0,40).forEach(function(c){
+  var g=c.pin?"📌 Pinned":groupLabel(c.ts);
+  if(g!==lastGroup){lastGroup=g;var h=document.createElement("h4");h.textContent=g;$("convs").appendChild(h)}
   var b=document.createElement("button");b.className="conv"+(c.id===curId?" on":"");b.type="button";
-  b.innerHTML='💬<span class="t">'+esc(c.title)+'</span><span class="x" title="Delete chat">✕</span>';
+  b.title=c.title+" — double-click: rename";
+  b.innerHTML='<span class="t">'+esc(c.title)+'</span><span class="x" data-act="pin" title="Pin / unpin">📌</span><span class="x" data-act="del" title="Delete chat">✕</span>';
   b.onclick=function(e){
-   if(e.target.classList.contains("x")){chats=chats.filter(function(x){return x.id!==c.id});
-    if(curId===c.id)curId=null;saveChats();renderConvs();renderMsgs();return}
-   curId=c.id;renderConvs();renderMsgs();
-   $("side").classList.remove("open");$("scrim").classList.remove("show")};
+   var act=e.target.getAttribute&&e.target.getAttribute("data-act");
+   if(act==="del"){if(b.dataset.confirm){chats=chats.filter(function(x){return x.id!==c.id});
+      if(curId===c.id)curId=null;saveChats();renderConvs();renderMsgs();toast("Chat deleted")}
+     else{b.dataset.confirm="1";e.target.textContent="Sure?";setTimeout(function(){delete b.dataset.confirm;renderConvs()},2200)}return}
+   if(act==="pin"){c.pin=!c.pin;saveChats();renderConvs();return}
+   saveDraft();curId=c.id;renderConvs();renderMsgs();loadDraft();
+   if(window.innerWidth<=860){$("shell").classList.add("closed");$("scrim").classList.remove("show")}};
+  b.ondblclick=function(){var t=prompt("Chat name:",c.title);
+   if(t&&t.trim()){c.title=t.trim().slice(0,80);saveChats();renderConvs()}};
   $("convs").appendChild(b)});}
 $("chatSearch").addEventListener("input",renderConvs);
-/* ---------- markdown (safe) ---------- */
+/* ---------- markdown (safe): headings, tables, code copy, links ---------- */
+function inlineMd(s){
+ return s.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+  .replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<i>$2</i>")
+  .replace(/`([^`]+)`/g,"<code>$1</code>")
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');}
 function md(text){
- var lines=esc(text).split("\n"),out="",inList=false,inCode=false;
- lines.forEach(function(ln){
-  if(/^```/.test(ln)){out+=inCode?"</code></pre>":"<pre><code>";inCode=!inCode;return}
-  if(inCode){out+=ln+"\n";return}
-  ln=ln.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
-  var li=ln.match(/^\s*(?:[-•]|\d+[.)])\s+(.*)$/);
-  if(li){if(!inList){out+="<ul>";inList=true}out+="<li>"+li[1]+"</li>";return}
-  if(inList){out+="</ul>";inList=false}
-  if(ln.trim())out+="<p>"+ln+"</p>";});
- if(inList)out+="</ul>";if(inCode)out+="</code></pre>";
+ var lines=esc(text).split("\n"),out="",inList=false,listTag="ul",inCode=false,codeBuf=[];
+ function closeList(){if(inList){out+="</"+listTag+">";inList=false}}
+ for(var i=0;i<lines.length;i++){var ln=lines[i];
+  if(/^```/.test(ln)){if(inCode){out+='<pre><button class="copycode" type="button">Copy</button><code>'+codeBuf.join("\n")+"</code></pre>";codeBuf=[];inCode=false}
+   else{closeList();inCode=true}continue}
+  if(inCode){codeBuf.push(ln);continue}
+  if(/^\s*\|.*\|\s*$/.test(ln)&&i+1<lines.length&&/^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+   closeList();var cells=function(r){return r.trim().replace(/^\||\|$/g,"").split("|").map(function(x){return inlineMd(x.trim())})};
+   out+="<table><tr>"+cells(ln).map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>";i+=2;
+   while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i])){
+    out+="<tr>"+cells(lines[i]).map(function(x){return "<td>"+x+"</td>"}).join("")+"</tr>";i++}
+   i--;out+="</table>";continue}
+  var h=ln.match(/^(#{1,3})\s+(.*)$/);
+  if(h){closeList();var lvl=h[1].length+1;out+="<h"+lvl+">"+inlineMd(h[2])+"</h"+lvl+">";continue}
+  if(/^\s*&gt;\s?/.test(ln)){closeList();out+="<blockquote>"+inlineMd(ln.replace(/^\s*&gt;\s?/,""))+"</blockquote>";continue}
+  var li=ln.match(/^\s*([-*•]|\d+[.)])\s+(.*)$/);
+  if(li){var tag=/^\d/.test(li[1])?"ol":"ul";
+   if(!inList||listTag!==tag){closeList();out+="<"+tag+">";inList=true;listTag=tag}
+   out+="<li>"+inlineMd(li[2])+"</li>";continue}
+  closeList();
+  if(ln.trim())out+="<p>"+inlineMd(ln)+"</p>";}
+ closeList();
+ if(inCode)out+="<pre><code>"+codeBuf.join("\n")+"</code></pre>";
  return out||"<p></p>";}
+function wireCodeCopy(root){root.querySelectorAll(".copycode").forEach(function(b){
+ b.onclick=function(){var code=b.parentElement.querySelector("code").textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(code).then(function(){b.textContent="Copied ✓";
+   setTimeout(function(){b.textContent="Copy"},1600)})}})}
 /* ---------- messages ---------- */
 var SUGGEST=[
- {icon:"🎬",tK:"sug_video",sK:"sug_video_s",p:"Mere business ke liye short video banao — script, voiceover aur subtitles ke saath",pEn:"Make a short video for my business — with script, voiceover and subtitles"},
- {icon:"🖼️",tK:"sug_post",sK:"sug_post_s",p:"Eid post banao aur Friday publish karo, leads ko follow up karo",pEn:"Make an Eid post and publish Friday, follow up the leads"},
- {icon:"📣",tK:"sug_wa",sK:"sug_wa_s",p:"WhatsApp campaign bhejo opt-in customers ko",pEn:"Send a WhatsApp campaign to opt-in customers"},
- {icon:"🎮",tK:"sug_game",sK:"sug_game_s",p:"میری دکان کے لیے گیم اور کردار بناؤ",pEn:"Make a game and character for my shop"},
- {icon:"🧾",tK:"sug_hisaab",sK:"sug_hisaab_s",p:"Invoice banao, stock aur salary check karo",pEn:"Create an invoice, check stock and salary"},
- {icon:"🤝",tK:"sug_sales",sK:"sug_sales_s",p:"Hot leads kis ko call karun? Pipeline forecast dikhao",pEn:"Which hot leads should I call? Show pipeline forecast"},
- {icon:"🔬",tK:"sug_comp",sK:"sug_comp_s",p:"Mere competitors ka analysis karo — gaps kahan hain?",pEn:"Analyse my competitors — where are the gaps?"},
- {icon:"🎤",tK:"sug_voice",sK:"sug_voice_s",act:"mic"}];
+ {icon:"🎬",tK:"sug_video",p:"Mere business ke liye short video banao — script, voiceover aur subtitles ke saath",pEn:"Make a short video for my business — with script, voiceover and subtitles"},
+ {icon:"🖼️",tK:"sug_post",p:"Eid post banao aur Friday publish karo, leads ko follow up karo",pEn:"Make an Eid post and publish Friday, follow up the leads"},
+ {icon:"📣",tK:"sug_wa",p:"WhatsApp campaign bhejo opt-in customers ko",pEn:"Send a WhatsApp campaign to opt-in customers"},
+ {icon:"🧾",tK:"sug_hisaab",p:"Invoice banao, stock aur salary check karo",pEn:"Create an invoice, check stock and salary"},
+ {icon:"🤝",tK:"sug_sales",p:"Hot leads kis ko call karun? Pipeline forecast dikhao",pEn:"Which hot leads should I call? Show pipeline forecast"},
+ {icon:"🔬",tK:"sug_comp",p:"Mere competitors ka analysis karo — gaps kahan hain?",pEn:"Analyse my competitors — where are the gaps?"}];
 function welcomeHTML(){
- return '<div class="welcome"><div class="orb"><img src="/icon-branleash-192.png" alt=""></div>'+
- '<h1>'+esc(BranleashOne.t("welcome_h"))+'</h1>'+
- '<p>'+esc(T("welcome_p"))+'</p>'+
- '<div class="cards">'+SUGGEST.map(function(s,i){
-   return '<button class="scard" type="button" data-sug="'+i+'"><span class="ic">'+s.icon+'</span><b>'+esc(T(s.tK))+'</b><span>'+esc(T(s.sK))+'</span></button>'}).join("")+
- '</div></div>';}
+ return '<div class="welcome"><img src="/icon-branleash-192.png" alt="">'+
+ '<h1>'+esc(T("welcome_h"))+'</h1><p>'+esc(T("welcome_p"))+'</p>'+
+ '<div class="chips">'+SUGGEST.map(function(s,i){
+   return '<button class="chip" type="button" data-sug="'+i+'">'+s.icon+" "+esc(T(s.tK))+"</button>"}).join("")+
+ '<button class="chip" type="button" data-sug="mic">🎤 '+esc(T("sug_voice"))+"</button></div></div>";}
 function bubble(who,text,opts){
  opts=opts||{};
  var d=document.createElement("div");d.className="msg "+who;
- d.innerHTML='<div class="ava">'+(who==="user"?"You":"✨")+"</div>";
- var wrap=document.createElement("div");wrap.className="bwrap";
  var b=document.createElement("div");b.className="bubble";
  if(opts.img){var im=document.createElement("img");im.className="att";im.src=opts.img;im.alt="Attached photo";b.appendChild(im)}
- var body=document.createElement("div");body.innerHTML=who==="ai"?md(text):esc(text).replace(/\n/g,"<br>");
- b.appendChild(body);wrap.appendChild(b);
+ var body=document.createElement("div");
+ body.innerHTML=who==="ai"?md(text):esc(text).replace(/\n/g,"<br>");
+ b.appendChild(body);d.appendChild(b);
+ if(opts.engine){var en=document.createElement("div");en.className="engine";
+  en.textContent="— via "+opts.engine;d.appendChild(en)}
  var acts=document.createElement("div");acts.className="acts";
- function actBtn(label,title,fn){var x=document.createElement("button");x.type="button";x.textContent=label;x.title=title;x.onclick=fn;acts.appendChild(x);return x}
- actBtn(T("copy"),T("copy"),function(){if(navigator.clipboard&&navigator.clipboard.writeText)
-    navigator.clipboard.writeText(text).then(function(){$("status").textContent=T("copied")},
-    function(){$("status").textContent=T("copy_fail")});
-   else $("status").textContent=T("copy_fail")});
+ function actBtn(label,title,fn){var x=document.createElement("button");x.type="button";
+  x.textContent=label;x.title=title;x.setAttribute("aria-label",title);x.onclick=fn;acts.appendChild(x)}
+ actBtn("⧉ "+T("copy"),T("copy"),function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(text).then(function(){toast(T("copied"))},function(){toast(T("copy_fail"))});
+  else toast(T("copy_fail"))});
  if(who==="ai"){
-  actBtn(T("listen"),T("listen"),function(){speak(text,true)});
-  actBtn(T("retry"),T("retry"),function(){var c=cur();if(c){var u=c.msgs.filter(function(m){return m.who==="user"}).pop();
-    if(u)sendText(u.text,true)}});
-  actBtn("👍","Acha jawab",function(){try{var f=JSON.parse(localStorage.getItem("branleash_ai_feedback")||"[]");
+  actBtn("🔊 "+T("listen"),T("listen"),function(){speak(text,true)});
+  actBtn("↻ "+T("retry"),T("retry"),function(){var c=cur();
+   if(c){var u=c.msgs.filter(function(m){return m.who==="user"}).pop();if(u)sendText(u.text,true)}});
+  actBtn("👍","Good answer",function(){try{var f=JSON.parse(localStorage.getItem("branleash_ai_feedback")||"[]");
     f.push({t:Date.now(),up:1,text:text.slice(0,200)});localStorage.setItem("branleash_ai_feedback",JSON.stringify(f.slice(-50)))}catch(e){}
-   $("status").textContent=T("feedback_ok")});
+   toast(T("feedback_ok"))});
   actBtn("👎",T("improve"),function(){setInput(T("improve"))});
- }else{
-  actBtn(T("edit"),T("edit"),function(){setInput(text)});
- }
- wrap.appendChild(acts);d.appendChild(wrap);
- $("msgsIn").appendChild(d);scrollDown();
- return {bubble:b,body:body};}
-function scrollDown(){$("msgs").scrollTop=$("msgs").scrollHeight}
+ }else actBtn("✏️ "+T("edit"),T("edit"),function(){setInput(text)});
+ d.appendChild(acts);$("msgsIn").appendChild(d);wireCodeCopy(d);scrollDown(true);
+ return {bubble:b,body:body,wrap:d};}
+function nearBottom(){var m=$("msgs");return m.scrollHeight-m.scrollTop-m.clientHeight<160}
+function scrollDown(force){var m=$("msgs");if(force||nearBottom())m.scrollTop=m.scrollHeight;
+ $("scrollBtn").classList.toggle("show",!nearBottom())}
+$("msgs").addEventListener("scroll",function(){$("scrollBtn").classList.toggle("show",!nearBottom())});
+$("scrollBtn").onclick=function(){scrollDown(true)};
+function followUps(wrap){
+ var row=document.createElement("div");row.className="follow";
+ var items=curLang()==="roman-ur"
+  ?["Is ka plan banao","Aur detail batao","Urdu me samjhao"]
+  :["Make a plan for this","Explain in more detail","Explain in Urdu"];
+ items.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;
+  b.onclick=function(){sendText(t)};row.appendChild(b)});
+ wrap.appendChild(row);}
 function renderMsgs(){
  var c=cur();
  if(!c||!c.msgs.length){$("msgsIn").innerHTML=welcomeHTML();
-  Array.prototype.forEach.call($("msgsIn").querySelectorAll("[data-sug]"),function(b){
-   b.onclick=function(){var s=SUGGEST[+b.getAttribute("data-sug")];
-    if(s.act==="mic"){$("micBtn").click();return}sendText(pickP(s))}});
+  $("msgsIn").querySelectorAll("[data-sug]").forEach(function(b){
+   b.onclick=function(){var i=b.getAttribute("data-sug");
+    if(i==="mic"){$("micBtn").click();return}sendText(pickP(SUGGEST[+i]))}});
   return}
  $("msgsIn").innerHTML="";
  c.msgs.forEach(function(m){var txt=m.text;
   if(m.plan&&m.plan.chain)txt=T("plan_intro").replace("{apps}","**"+m.plan.chain.map(function(x){return x.app}).join(" → ")+"**");
-  var r=bubble(m.who,txt,{img:m.img});
-  if(m.plan)planCard(r.bubble,m.plan,m.prompt||m.text,true,m)});
- scrollDown();}
-function planCard(b,plan,prompt,restored,msgRef){
+  var r=bubble(m.who,txt,{img:m.img,engine:m.engine});
+  if(m.plan)planCard(r.bubble,m.plan,m.prompt||m.text,m)});
+ scrollDown(true);}
+function planCard(b,plan,prompt,msgRef){
  var chain=plan.chain&&plan.chain.length?plan.chain:[plan];
  chain.forEach(function(c,i){
   var p=document.createElement("div");p.className="plan";
   var a=BranleashOne.apps[c.app]||{icon:"⬢"};
-  var gate=T("gate_"+(c.approval||"none"));
   var lg=curLang(),ttl=lg==="roman-ur"?c.title:(c.titleEn||c.title);
   var stps=lg==="roman-ur"?(c.steps||[]):lg==="en"?(c.stepsEn||c.steps||[]):
     [T("gstep1").replace("{app}",c.app),T("gstep2"),T("gstep3")];
-  p.innerHTML="<b>"+esc(T("step"))+" "+(i+1)+"/"+chain.length+" · "+a.icon+" "+esc(ttl)+" — "+esc(c.app)+"</b><ol>"+
-   stps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol><small>"+esc(gate)+"</small>";
+  p.innerHTML='<div class="ph"><span class="stepno">'+(i+1)+"</span>"+a.icon+" "+esc(ttl)+
+   ' <span style="color:var(--muted);font-weight:650">· '+esc(c.app)+" · "+esc(T("step"))+" "+(i+1)+"/"+chain.length+"</span></div><ol>"+
+   stps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol><small>"+esc(T("gate_"+(c.approval||"none")))+"</small>";
   var row=document.createElement("div");row.className="row";
   var open=document.createElement("a");open.className="btn ghost";open.textContent=T("open")+" "+c.app+" ↗";
   open.href=BranleashOne.appUrl(c.app,c.page);open.target="_blank";open.rel="noopener";
   row.appendChild(open);p.appendChild(row);b.appendChild(p);});
- var row2=document.createElement("div");row2.className="row";row2.style.marginTop="10px";
+ var row2=document.createElement("div");row2.className="row";row2.style.marginTop="14px";
+ row2.style.display="flex";row2.style.gap="9px";row2.style.flexWrap="wrap";
  var ok=document.createElement("button");ok.className="btn";ok.type="button";
- ok.textContent=T("approve").replace("{apps}",chain.map(function(c){return c.app}).join(" → "));
+ ok.textContent="✓ "+T("approve").replace("{apps}",chain.map(function(c){return c.app}).join(" → "));
  var no=document.createElement("button");no.className="btn ghost";no.type="button";no.textContent=T("cancel");
- if(msgRef&&msgRef.approved){ok.disabled=true;ok.textContent=T("sent_hub");no.disabled=true}
+ if(msgRef&&msgRef.approved){ok.disabled=true;ok.textContent="✓ "+T("sent_hub");no.disabled=true}
  ok.onclick=async function(){if(msgRef&&msgRef.approved)return;ok.disabled=true;ok.textContent=T("sending");
   try{await BranleashOne.saveCommand(plan,prompt);
    if(msgRef){msgRef.approved=true;saveChats()}
-   ok.textContent=T("sent_hub");no.disabled=true;
+   ok.textContent="✓ "+T("sent_hub");no.disabled=true;
    addTask(chain.map(function(c){return curLang()==="roman-ur"?c.title:(c.titleEn||c.title)}).join(" → "),T("hub_wait"));
    var msg=T("done_msg").replace("{apps}",chain.map(function(c){return c.app}).join(", "));
    pushMsg("ai",msg);bubble("ai",msg);speak(msg);
   }catch(e){ok.disabled=false;ok.textContent=T("approve_retry");
-   var em=String(e.message||e);
-   if(/sign in/i.test(em))bubble("ai",T("signin_first"));
-   else bubble("ai","⚠️ "+em)}};
+   bubble("ai",/sign in/i.test(String(e.message||e))?T("signin_first"):"⚠️ "+String(e.message||e))}};
  no.onclick=function(){row2.remove();bubble("ai",T("cancelled"))};
- row2.appendChild(ok);row2.appendChild(no);b.appendChild(row2);scrollDown();}
+ row2.appendChild(ok);row2.appendChild(no);b.appendChild(row2);scrollDown(true);}
 function pushMsg(who,text,extra){
  var c=cur();
- if(!c){c={id:"c"+Date.now(),title:text.slice(0,60),msgs:[]};chats.unshift(c);curId=c.id}
- var m={who:who,text:text};if(extra)Object.assign(m,extra);if(m.img&&m.img.length>180000)delete m.img;
+ if(!c){c={id:"c"+Date.now(),title:text.slice(0,60),ts:Date.now(),msgs:[]};chats.unshift(c);curId=c.id}
+ c.ts=Date.now();
+ var m={who:who,text:text};if(extra)Object.assign(m,extra);
+ if(m.img&&m.img.length>180000)delete m.img;
  c.msgs.push(m);saveChats();renderConvs();return m;}
 /* ---------- voice ---------- */
 var speakOn=localStorage.getItem("branleash_ai_speak")==="1";
 function speakIcon(){$("speakBtn").textContent=speakOn?"🔈":"🔊";$("speakBtn").classList.toggle("on",speakOn)}
 speakIcon();
 $("speakBtn").onclick=function(){speakOn=!speakOn;localStorage.setItem("branleash_ai_speak",speakOn?"1":"0");
- speakIcon();$("status").textContent=speakOn?T("voice_on"):T("voice_off");
+ speakIcon();toast(speakOn?T("voice_on"):T("voice_off"));
  if(!speakOn&&window.speechSynthesis)speechSynthesis.cancel()};
 function speak(text,force){if((!speakOn&&!force)||!window.speechSynthesis)return;
- var u=new SpeechSynthesisUtterance(String(text).replace(/[*#`]/g,"").slice(0,500));
+ var u=new SpeechSynthesisUtterance(String(text).replace(/[*#`|>]/g,"").slice(0,500));
  var dl=BranleashOne.detectLang(text);
  var l=BranleashOne.langs.filter(function(x){return x.code===(dl==="en"?langSel.value:dl)})[0];
  u.lang=l?l.voice:"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}
+var recog=null;
 $("micBtn").onclick=function(){
+ if(recog){recog.stop();return}
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$("status").textContent=T("voice_na");return}
- var r=new SR();var lv=BranleashOne.langs.filter(function(x){return x.code===langSel.value})[0];
- r.lang=lv?lv.voice:"en-US";r.interimResults=true;
- $("micBtn").classList.add("on");$("status").textContent=T("listening");
- r.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+ if(!SR){toast(T("voice_na"));return}
+ recog=new SR();var lv=BranleashOne.langs.filter(function(x){return x.code===langSel.value})[0];
+ recog.lang=lv?lv.voice:"en-US";recog.interimResults=true;
+ $("micBtn").classList.add("on");$("micBtn").textContent="⏺";toast(T("listening"));
+ recog.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
   $("input").value=t;autoGrow();
-  if(e.results[e.results.length-1].isFinal){$("micBtn").classList.remove("on");sendText(t)}};
- r.onerror=function(){$("micBtn").classList.remove("on");$("status").textContent=T("voice_fail")};
- r.onend=function(){$("micBtn").classList.remove("on")};
- r.start();};
-/* ---------- attachments ---------- */
-var attachments=[]; /* {name,img?,text?} */
-$("fileInput").addEventListener("change",function(){
- Array.prototype.forEach.call(this.files,function(f){
-  if(f.type.indexOf("image/")===0){if(f.size>2000000){$("status").textContent=f.name+" bohat bari hai (photo 2MB tak)";return}
-   var rd=new FileReader();
-   rd.onload=function(){attachments.push({name:f.name,img:rd.result});renderAtts()};
+  if(e.results[e.results.length-1].isFinal){var done=t;recog=null;sendText(done)}};
+ recog.onerror=function(){$("micBtn").classList.remove("on");$("micBtn").textContent="🎤";recog=null;toast(T("voice_fail"))};
+ recog.onend=function(){$("micBtn").classList.remove("on");$("micBtn").textContent="🎤";recog=null};
+ recog.start();};
+/* ---------- attachments: click, drag-drop, paste ---------- */
+var attachments=[];
+function addFiles(files){
+ Array.prototype.forEach.call(files,function(f){
+  if(f.type.indexOf("image/")===0){
+   if(f.size>2000000){toast(f.name+" — photo 2MB tak");return}
+   var rd=new FileReader();rd.onload=function(){attachments.push({name:f.name,img:rd.result});renderAtts();autoGrow()};
    rd.readAsDataURL(f);}
   else if(f.size<300000){f.text().then(function(t){
-   attachments.push({name:f.name,text:t.slice(0,4000)});renderAtts()}).catch(function(){})}
-  else $("status").textContent=f.name+" bohat bari hai (300KB tak text file)";});
- this.value="";});
+   attachments.push({name:f.name,text:t.slice(0,4000)});renderAtts();autoGrow()}).catch(function(){toast(T("copy_fail"))})}
+  else toast(f.name+" — text file 300KB tak");});}
+$("fileInput").addEventListener("change",function(){addFiles(this.files);this.value=""});
+["dragenter","dragover"].forEach(function(ev){$("composerBox").addEventListener(ev,function(e){
+ e.preventDefault();$("composerBox").classList.add("drag")})});
+["dragleave","drop"].forEach(function(ev){$("composerBox").addEventListener(ev,function(e){
+ e.preventDefault();$("composerBox").classList.remove("drag");
+ if(ev==="drop"&&e.dataTransfer)addFiles(e.dataTransfer.files)})});
+$("input").addEventListener("paste",function(e){
+ var files=e.clipboardData&&e.clipboardData.files;
+ if(files&&files.length){e.preventDefault();addFiles(files)}});
 function renderAtts(){
- $("attRow").className="attrow"+(attachments.length?" show":"");
- $("attRow").innerHTML="";
+ $("attRow").className="attrow"+(attachments.length?" show":"");$("attRow").innerHTML="";
  attachments.forEach(function(a,i){
   var c=document.createElement("span");c.className="attchip";
-  c.innerHTML=(a.img?'<img src="'+a.img+'" alt="">':"📄")+" "+esc(a.name);
+  c.innerHTML=(a.img?'<img src="'+a.img+'" alt="">':"📄")+" "+esc(a.name)+
+   (a.img?' <small style="color:var(--muted)">preview</small>':"");
   var x=document.createElement("button");x.type="button";x.textContent="✕";x.title="Remove";
-  x.onclick=function(){attachments.splice(i,1);renderAtts()};
+  x.onclick=function(){attachments.splice(i,1);renderAtts();autoGrow()};
   c.appendChild(x);$("attRow").appendChild(c)});}
-/* ---------- send ---------- */
-var busy=false,streamTimer=null;
-function autoGrow(){var t=$("input");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,180)+"px";
- $("sendBtn").disabled=!t.value.trim()&&!attachments.length}
-$("input").addEventListener("input",autoGrow);
+/* ---------- send / stop / thinking ---------- */
+var busy=false,streamTimer=null,reqSeq=0,thinkTimer=null;
+function autoGrow(){var t=$("input");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,200)+"px";
+ if(!busy)$("sendBtn").disabled=!t.value.trim()&&!attachments.length}
+$("input").addEventListener("input",function(){autoGrow();saveDraft()});
 $("input").addEventListener("keydown",function(e){
  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendText($("input").value)}});
+function stopCurrent(){
+ reqSeq++;if(streamTimer)clearInterval(streamTimer);streamTimer=null;
+ if(thinkTimer)clearInterval(thinkTimer);thinkTimer=null;
+ var th=$("thinking");if(th)th.remove();
+ busy=false;$("sendBtn").textContent="↑";$("sendBtn").title="Send (Enter)";autoGrow();}
 $("sendBtn").onclick=function(){
- if(busy){if(streamTimer)clearInterval(streamTimer);busy=false;$("sendBtn").textContent="↑";
-  $("status").textContent="Stopped";return}
+ if(busy){stopCurrent();toast(T("stopped"));return}
  sendText($("input").value)};
 async function sendText(raw,isRetry){
- if(busy)return; /* double-submit guard */
- busy=true;
- var text=String(raw||"").trim();
- var atts=attachments.slice();
- if(!text&&!atts.length){busy=false;return}
+ if(busy)stopCurrent(); /* new message never dropped */
+ var text=String(raw||"").trim(),atts=attachments.slice();
+ if(!text&&!atts.length)return;
  if(!text)text=T("attach_prompt");
- $("input").value="";attachments=[];renderAtts();autoGrow();
+ $("input").value="";attachments=[];renderAtts();
+ try{localStorage.removeItem("branleash_ai_draft_"+(curId||"new"))}catch(e){}
  if(!cur()||!cur().msgs.length)$("msgsIn").innerHTML="";
  var img=atts.filter(function(a){return a.img})[0];
  if(!isRetry){pushMsg("user",text,img?{img:img.img}:null);bubble("user",text,{img:img?img.img:null})}
  var fileCtx=atts.filter(function(a){return a.text}).map(function(a){
   return "\n\n[Attached file: "+a.name+"]\n"+a.text}).join("");
- var chosen=$("target").value;
+ var chosen=targetApp;
  var plan=BranleashOne.plan(text,chosen||null);
  if(chosen&&!plan)plan={app:chosen,page:"dashboard.html",title:"Work in "+chosen,approval:"draft",
   chain:[{app:chosen,page:"dashboard.html",title:"Work in "+chosen,approval:"draft",
@@ -540,32 +664,37 @@ async function sendText(raw,isRetry){
    titleEn:"Work in "+chosen,stepsEn:["Open "+chosen,"Branleash AI command saves in its Hub","You approve before sending / spending"]}],
   language:BranleashOne.detectLang(text),needsApproval:true};
  if(plan){plan.language=langSel.value||plan.language;
-  var names=plan.chain.map(function(x){return x.app}).join(" → ");
-  var intro=T("plan_intro").replace("{apps}","**"+names+"**");
-  pushMsg("ai",intro,{plan:plan,prompt:text});
-  var r=bubble("ai",intro);planCard(r.bubble,plan,text,false,cur().msgs[cur().msgs.length-1]);
-  speak(intro.replace(/\*/g,""));busy=false;autoGrow();return}
- /* general question -> supporting AI (Groq via ai-draft) */
- busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;
+  var intro=T("plan_intro").replace("{apps}","**"+plan.chain.map(function(x){return x.app}).join(" → ")+"**");
+  var pm=pushMsg("ai",intro,{plan:plan,prompt:text});
+  var r=bubble("ai",intro);planCard(r.bubble,plan,text,pm);
+  speak(intro.replace(/\*/g,""));autoGrow();return}
+ busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;$("sendBtn").title="Stop";
+ var myReq=++reqSeq,t0=Date.now();
  var th=document.createElement("div");th.className="thinking";th.id="thinking";
- th.innerHTML='<div class="ava">✨</div><span>'+esc(modeObj().nameK?T(modeObj().nameK):modeObj().name)+' '+esc(T("thinking"))+'</span><span class="dots"><i></i><i></i><i></i></span>';
- $("msgsIn").appendChild(th);scrollDown();
+ th.innerHTML='<span class="orb"></span><span>'+esc(modeName(modeObj()))+" "+esc(T("thinking"))+
+  '</span><span class="elapsed"></span>';
+ $("msgsIn").appendChild(th);scrollDown(true);
+ thinkTimer=setInterval(function(){var el=th.querySelector(".elapsed");
+  if(el)el.textContent=Math.round((Date.now()-t0)/1000)+"s"},1000);
+ var hist=(cur()?cur().msgs.slice(0,-1):[]).filter(function(m){return !m.plan});
  var ans=null,sess=null;
  try{sess=await BranleashOne.session()}catch(e){}
- try{ans=await BranleashOne.askAI(modeObj().prefix+text+fileCtx,langSel.value)}catch(e){}
- th.remove();busy=false;$("sendBtn").textContent="↑";autoGrow();
- var reply=ans||(T("fallback")+(sess?T("fallback_fail"):T("fallback_guest"))+T("fallback_end"));
- pushMsg("ai",reply);
- var rr=bubble("ai","");
- /* streaming reveal, Muse style */
- var words=reply.split(/(?<=\s)/),i=0;busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;
+ try{ans=await BranleashOne.askAI(modeObj().prefix+text+fileCtx,langSel.value,hist)}catch(e){}
+ if(myReq!==reqSeq)return;
+ stopCurrent();
+ var reply=(ans&&ans.text)||(T("fallback")+(sess?T("fallback_fail"):T("fallback_guest"))+T("fallback_end"));
+ var engine=(ans&&ans.engine&&ans.engine!=="Branleash AI")?ans.engine:null;
+ pushMsg("ai",reply,engine?{engine:engine}:null);
+ var rr=bubble("ai","",{engine:engine});
+ var words=reply.split(/(?<=\s)/),i=0,step=Math.max(5,Math.ceil(words.length/40));
+ busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;
  streamTimer=setInterval(function(){
-  i+=3;rr.body.innerHTML=md(words.slice(0,i).join(""));scrollDown();
+  i+=step;rr.body.innerHTML=md(words.slice(0,i).join(""));scrollDown(false);
   if(i>=words.length){clearInterval(streamTimer);streamTimer=null;busy=false;
-   $("sendBtn").textContent="↑";autoGrow();speak(reply)}},24);}
+   $("sendBtn").textContent="↑";wireCodeCopy(rr.wrap);followUps(rr.wrap);autoGrow();speak(reply)}},16);}
 /* ---------- export / shortcuts / auth ---------- */
-$("exportBtn").onclick=function(){
- var c=cur();if(!c||!c.msgs.length){$("status").textContent=T("export_first");return}
+function exportChat(){
+ var c=cur();if(!c||!c.msgs.length){toast(T("export_first"));return}
  var mdText="# Branleash AI chat — "+new Date().toISOString().slice(0,10)+"\n\n"+c.msgs.map(function(m){
   var x=(m.who==="user"?"**You:** ":"**Branleash AI:** ")+m.text;
   if(m.plan&&m.plan.chain)x+="\n\nPlan: "+m.plan.chain.map(function(s,i){
@@ -573,18 +702,21 @@ $("exportBtn").onclick=function(){
   return x}).join("\n\n");
  var a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([mdText],{type:"text/markdown"}));
- a.download="branleash-ai-chat-"+new Date().toISOString().slice(0,10)+".md";a.click();URL.revokeObjectURL(a.href);};
+ a.download="branleash-ai-chat-"+new Date().toISOString().slice(0,10)+".md";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast("⬇ Exported");}
 document.addEventListener("keydown",function(e){
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
-  $("side").classList.add("open");$("scrim").classList.add("show");$("chatSearch").focus()}
+  $("shell").classList.remove("closed");$("chatSearch").focus()}
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="o"){e.preventDefault();newChat()}});
+$("authBtn").onclick=function(){location.href="/login.html"};
 BranleashOne.session().then(function(s){
- if(s&&s.user){$("liveLabel").dataset.on="1";$("liveLabel").textContent=T("connected5");
-  $("authLink").textContent=T("signed_in");$("authLink").href="#";
-  $("authLink").onclick=async function(e){e.preventDefault();var sb=await BranleashOne.client();
-   await sb.auth.signOut();location.href="/index.html";};
+ if(s&&s.user){
+  $("authBtn").textContent="✓ Signed in";$("authBtn").classList.remove("solid");
+  $("authBtn").onclick=openDrawer;
   $("profileName").textContent=(s.user.email||"Owner").split("@")[0];
-  $("profileName").removeAttribute("data-i18n");$("profileSub").removeAttribute("data-i18n");$("profileSub").textContent=T("one_account");
-  $("profileAva").textContent=(s.user.email||"B").charAt(0).toUpperCase()}}).catch(function(){});
-renderModes();renderTools();renderCaps();renderConvs();renderMsgs();renderTasks();autoGrow();
+  $("profileSub").textContent="One account — five softwares";
+  $("profileAva").textContent=(s.user.email||"B").charAt(0).toUpperCase();
+  renderProfileMenu(true,s.user.email);
+ }}).catch(function(){});
+applyStatic();renderModes();renderTools();renderTarget();renderConvs();renderMsgs();renderTasks();loadDraft();
 </script></body></html>
