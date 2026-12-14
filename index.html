@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Branleash One — Five Softwares, One Download, One Subscription</title>
 <meta name="description" content="SCMS, SCCMS, GADMS, BMS and CMS in one window, operated by Branleash AI. Business, On Your Command.">
+<meta name="theme-color" content="#0a7d4f">
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-branleash-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
@@ -9,23 +10,22 @@
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a href="/home.html">Softwares</a><a href="/ai.html">Branleash AI</a><a href="/subscription.html">One Subscription</a><a href="/knowledge.html">AI Knowledge</a><a href="/guide.html">Guide</a><a href="/login.html">Sign In</a></nav>
+<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/login.html">Sign In</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
-<span class="pill">One download · One account · One subscription</span>
-<h1>Five softwares. One window. One command.</h1>
+<span class="pill" data-i18n="hero_pill">One download · One account · One subscription</span>
+<h1 data-i18n="hero_h">Five softwares. One window. One command.</h1>
 <p>Download Branleash once, sign in once, and choose your software — marketing, content, game &amp; app, business management and customers. Or simply tell <b>Branleash AI</b> what to do, like chatting here, and approve before anything is sent or spent.</p>
-<p><button class="btn" id="installBtn" type="button">⬇ Download Branleash</button>
-<a class="btn ghost" href="/ai.html">✨ Talk to Branleash AI</a>
-<a class="btn ghost" href="/home.html">Open softwares</a></p>
+<p><a class="btn ghost" href="/ai.html" data-i18n="talk_ai">✨ Talk to Branleash AI</a>
+<a class="btn ghost" href="/home.html" data-i18n="open_soft">Open softwares</a></p>
 <p id="installMsg" role="status"></p>
 </section>
 
-<h2>Choose your software after login</h2>
+<h2 data-i18n="choose_h">Choose your software after login</h2>
 <div class="grid" id="apps"></div>
 
-<section class="panel"><h2>How it works</h2>
+<section class="panel"><h2 data-i18n="how_h">How it works</h2>
 <ol>
 <li><b>One click download</b> — install Branleash on desktop or mobile. No five separate downloads.</li>
 <li><b>One login</b> — same email / Google account and same business in every software.</li>
@@ -35,9 +35,9 @@
 <li><b>Your approval first</b> — sending and spending always show the full calculation and wait for your approval.</li>
 </ol></section>
 
-<section class="panel"><h2>Everything is linked</h2>
+<section class="panel"><h2 data-i18n="linked_h">Everything is linked</h2>
 <p class="muted">BMS product → SCCMS content → SCMS publish &amp; sell → CMS customers → BMS orders &amp; revenue. GADMS joins the same cycle for games &amp; apps: SCCMS makes graphics and trailers, SCMS launches them, CMS manages players and customers.</p>
-<p><a class="btn" href="/subscription.html">See the one-subscription pack</a></p></section>
+<p><a class="btn" href="/subscription.html" data-i18n="see_pack">See the one-subscription pack</a></p></section>
 </main>
 <footer class="footer">Branleash by HiFive Matrix · SCMS · SCCMS · GADMS · BMS · CMS</footer>
 <script src="/branleash-knowledge.js"></script>
@@ -48,8 +48,4 @@ Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
  var el=document.createElement("a");el.className="card";el.href="/home.html";
  el.innerHTML="<span class='ic'>"+a.icon+"</span><b>"+a.name+"</b><span>"+a.full+"</span><span class='badge free'>Free services inside</span>";
  g.appendChild(el);});
-document.getElementById("installBtn").onclick=async function(){
- var r=await BranleashOne.install();
- document.getElementById("installMsg").textContent = r==="accepted" ? "✅ Installed — Branleash is now on your device."
-  : "Use your browser menu: Install App / Add to Home Screen. One install gives you all five softwares + Branleash AI.";};
 </script></body></html>

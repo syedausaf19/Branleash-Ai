@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One Subscription — All Five Softwares | Branleash</title>
+<meta name="theme-color" content="#0a7d4f">
+<meta name="description" content="Branleash — five softwares, one window, one command. Business, On Your Command.">
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
 <link rel="stylesheet" href="/branleash-one.css"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a href="/home.html">Softwares</a><a href="/ai.html">Branleash AI</a><a class="on" href="/subscription.html">One Subscription</a><a href="/knowledge.html">AI Knowledge</a><a href="/guide.html">Guide</a><a href="/login.html">Sign In</a></nav>
+<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a class="on" href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/login.html">Sign In</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero"><span class="pill">One subscription · All five softwares</span>
-<h1>One pack. SCMS + SCCMS + GADMS + BMS + CMS.</h1>
+<h1 data-i18n="sub_h">One pack. SCMS + SCCMS + GADMS + BMS + CMS.</h1>
 <p>One download, one login, one subscription — every software opens. Branleash AI is a complementary service included with every software — no separate AI subscription. Prefer only one software? Subscribe to that one only and Branleash AI still comes with it; the other four stay locked, and free services remain free.</p>
 <p><label style="color:#fff">Billing
 <select id="cycle" style="width:auto"><option value="monthly">Monthly</option><option value="yearly">Yearly (discount shown before payment)</option></select></label></p>
@@ -19,7 +22,7 @@
 <div class="grid" id="plans"></div>
 <p id="msg" role="status" class="muted"></p>
 
-<section class="panel"><h2>What opens with what</h2>
+<section class="panel"><h2 data-i18n="what_opens">What opens with what</h2>
 <table><tr><th>You choose</th><th>Opens</th><th>Stays locked</th></tr>
 <tr><td><b>Pack subscription</b></td><td>All five softwares + complementary Branleash AI</td><td>Nothing in the pack</td></tr>
 <tr><td>One software subscription</td><td>That software + complementary Branleash AI</td><td>The other four paid features (free services still open)</td></tr>
@@ -38,7 +41,8 @@ var g=document.getElementById("plans");
 PLANS.forEach(function(p){
  var d=document.createElement("div");d.className="card";
  d.innerHTML="<span class='badge'>All 5 softwares</span><b>"+p.name+"</b><span>"+p.desc+"</span>"+
-  "<span>📣 SCMS · 🎬 SCCMS · 🎮 GADMS · 🏢 BMS · 🤝 CMS · ✨ Branleash AI</span>";
+  "<span>📣 SCMS · 🎬 SCCMS · 🎮 GADMS · 🏢 BMS · 🤝 CMS · ✨ Branleash AI</span>"+
+  "<span data-i18n=\"price_note\">"+BranleashOne.t("price_note")+"</span>";
  var b=document.createElement("button");b.className="btn";b.type="button";
  b.textContent="Start 14-day free trial — all five";
  b.onclick=function(){subscribe(p,b);};d.appendChild(b);g.appendChild(d);});
@@ -50,6 +54,13 @@ async function subscribe(plan,btn){
   var bid=await BranleashOne.businessId();
   if(!bid)throw new Error("Business profile nahi mila — pehle SCMS me sign up / KYC complete karein.");
   var sb=await BranleashOne.client();
+  var ex=await sb.from("branleash_pack_subscriptions").select("plan,status,expires_at").eq("business_id",bid).limit(1);
+  if(ex.data&&ex.data[0]){
+    if(ex.data[0].status==="active")throw new Error("Pack pehle se active hai — home se softwares kholein.");
+    if(ex.data[0].expires_at&&ex.data[0].expires_at>new Date().toISOString())
+      throw new Error("Trial pehle se chal raha hai — home se softwares kholein, trial dobara start nahi hota.");
+    throw new Error("Trial pehle use ho chuka hai — paid pack payment connection ke baad milega, free services ab bhi open hain.");
+  }
   var exp=new Date(Date.now()+14*864e5).toISOString();
   var r=await sb.from("branleash_pack_subscriptions")
     .upsert({business_id:bid,plan:plan.id,billing_cycle:document.getElementById("cycle").value,

@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Softwares — Branleash One</title>
+<meta name="theme-color" content="#0a7d4f">
+<meta name="description" content="Branleash — five softwares, one window, one command. Business, On Your Command.">
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
 <link rel="stylesheet" href="/branleash-one.css"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a class="on" href="/home.html">Softwares</a><a href="/ai.html">Branleash AI</a><a href="/subscription.html">One Subscription</a><a href="/knowledge.html">AI Knowledge</a><a href="/guide.html">Guide</a><a href="#" id="authLink">Sign In</a></nav>
+<nav class="nav"><a class="on" href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero"><span class="pill" id="planPill">Free services open</span>
-<h1 id="hello">Which software do you want to open?</h1>
+<h1 id="hello" data-i18n="my_h">Which software do you want to open?</h1>
 <p>Open any software and use its free services. Paid features open with the one pack subscription — or with that software's own subscription. Branleash AI is complementary with every software, so let it do the work on your command.</p>
-<p><a class="btn" href="/ai.html">✨ Command Branleash AI</a>
-<button class="btn ghost" id="installBtn" type="button">⬇ Install on this device</button></p>
+<p><a class="btn" href="/ai.html" data-i18n="command_ai">✨ Command Branleash AI</a></p>
 <p id="msg" role="status"></p></section>
 
 <div class="grid" id="apps"></div>
 
-<section class="panel"><h2>Free services — no subscription needed</h2>
+<section class="panel"><h2 data-i18n="free_h">Free services — no subscription needed</h2>
 <div id="freeList" class="muted"></div>
 <p class="muted">Sending messages, publishing and paid AI work always show the full calculation first and need your approval. Nothing is charged without it.</p>
 <p><a class="btn" href="/subscription.html">One subscription — all five softwares</a></p></section>
@@ -46,11 +48,7 @@ function render(acc){
    : acc.signedIn ? "Signed in · free services open · pack not active yet" : "Free services open · sign in for your business data";
  if(!acc.tablesReady && acc.signedIn) $("msg").textContent="Owner note: run branleash-ai-v2.sql in Supabase once so pack access can be read.";
 }
-BranleashOne.access().then(render);
-BranleashOne.session().then(function(s){
- if(s){$("authLink").textContent="Sign Out";$("hello").textContent="Welcome back — which software today?";
-  $("authLink").onclick=async function(e){e.preventDefault();var sb=await BranleashOne.client();await sb.auth.signOut();location.href="/index.html";};}
- else $("authLink").href="/login.html";});
-$("installBtn").onclick=async function(){var r=await BranleashOne.install();
- $("msg").textContent=r==="accepted"?"✅ Installed on this device.":"Browser menu → Install App / Add to Home Screen.";};
+render({pack:false,packPlan:null,apps:{},signedIn:false,tablesReady:true});
+BranleashOne.access().then(render).catch(function(){});
+BranleashOne.session().then(function(s){if(s)$("hello").removeAttribute("data-i18n"),$("hello").textContent="Welcome back — which software today?";});
 </script></body></html>

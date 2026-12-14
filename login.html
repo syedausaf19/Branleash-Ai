@@ -1,34 +1,44 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign In — Branleash One</title>
+<meta name="theme-color" content="#0a7d4f">
+<meta name="description" content="Branleash — five softwares, one window, one command. Business, On Your Command.">
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
 <link rel="stylesheet" href="/branleash-one.css"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a href="/home.html">Softwares</a><a href="/ai.html">Branleash AI</a><a href="/guide.html">Guide</a></nav>
+<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a href="/guide.html"><span data-i18n="guide">Guide</span></a></nav>
 </div></header>
 <main class="wrap" style="max-width:560px">
-<section class="panel"><h2>Sign in once</h2>
+<section class="panel"><h2 data-i18n="sign_h">Sign in once</h2>
 <p class="muted">Same email / Google account opens SCMS, SCCMS, GADMS, BMS, CMS and Branleash AI. New here? Create your account in SCMS first (free trial), then come back and sign in.</p>
-<label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@business.com">
-<label>Password</label><input id="pass" type="password" autocomplete="current-password">
-<p><button class="btn" id="loginBtn" type="button" style="width:100%;justify-content:center">Sign In</button></p>
-<p><button class="btn ghost" id="googleBtn" type="button" style="width:100%;justify-content:center">Continue with Google</button></p>
+<form id="loginForm">
+<label for="email" data-i18n="email">Email</label><input id="email" type="email" autocomplete="email" required placeholder="you@business.com">
+<label for="pass" data-i18n="password">Password</label><input id="pass" type="password" autocomplete="current-password" required>
+<p><button class="btn ghost" id="showPass" type="button">👁 Show password</button></p>
+<p><button class="btn" id="loginBtn" type="submit" style="width:100%;justify-content:center">🔐 Sign In</button></p>
+</form>
+<p><button class="btn ghost" id="googleBtn" type="button" style="width:100%;justify-content:center" data-i18n="google">Continue with Google</button></p>
 <p id="msg" role="status" class="muted"></p>
-<p class="muted">Forgot password? Use “Forgot password” in SCMS sign-in — same account everywhere.</p>
+<p class="muted">New here? <a href="https://marketing-outreach-lac.vercel.app/login.html">Create free account in SCMS</a> — same account opens all five softwares.<br>
+Forgot password? <a href="https://marketing-outreach-lac.vercel.app/reset-password.html">Reset it in SCMS</a> — same account everywhere.</p>
 </section></main>
 <script src="/branleash-knowledge.js"></script>
 <script src="/branleash-one.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 BranleashOne.session().then(function(s){if(s)location.href="/home.html";});
-$("loginBtn").onclick=async function(){
+$("showPass").onclick=function(){var p=$("pass");p.type=p.type==="password"?"text":"password";
+ $("showPass").textContent=p.type==="password"?"👁 Show password":"🙈 Hide password";};
+$("loginForm").addEventListener("submit",async function(e){e.preventDefault();
+ if($("loginBtn").disabled)return; $("loginBtn").disabled=true;
  $("msg").textContent="Signing in…";
  try{var sb=await BranleashOne.client();
   var r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});
   if(r.error)throw r.error; location.href="/home.html";
- }catch(e){$("msg").textContent="❌ "+(e.message||e);}};
+ }catch(e){$("msg").textContent="❌ "+(e.message||e);$("loginBtn").disabled=false;}});
 $("googleBtn").onclick=async function(){
  try{var sb=await BranleashOne.client();
   var r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/home.html"}});
