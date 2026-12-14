@@ -1,4 +1,4 @@
-# Branleash AI v4 — Start Here (14 Dec 2026)
+# Branleash AI v5 — Start Here (14 Dec 2026)
 
 One download, one login, one pack subscription — paanchon softwares
 (SCMS, SCCMS, GADMS, BMS, CMS) + Branleash AI, jo har software ke har
@@ -7,9 +7,9 @@ command par kaam karwata hai.
 
 **Branleash AI har software ke saath complementary service hai** — pack ho, sirf aik software ki subscription ho, trial ho ya free services: alag AI subscription nahi hai. AI unhi softwares par kaam karega jo customer ke liye open hain; locked paid features locked rahenge.
 
-## v4 — complementary Branleash AI (v3 interface ke oopar)
+## v5 — complementary Branleash AI (v3 interface ke oopar)
 - Subscription / home / guide / index par saaf likha hai: Branleash AI har software ke saath complementary, alag AI subscription nahi.
-- v3 upload karne ki zaroorat nahi — seedha ye v4 upload karo. SQL naya nahi.
+- v3 upload karne ki zaroorat nahi — seedha ye v5 upload karo. SQL naya nahi.
 
 ## v3 — full AI machine chat interface (Muse / ChatGPT style)
 - Left sidebar: New chat, chat search, softwares, recent chats
@@ -36,10 +36,13 @@ command par kaam karwata hai.
    Vercel address `/**` add karo (maslan `https://branleash.vercel.app/**`).
 5. Site khol kar Install karo, login karke Branleash AI test karo:
    "Eid post banao aur Friday publish karo, leads follow up karo".
-   "done" bolo — backend sw.js verify hoga (`branleash-ai-v4`).
+   "done" bolo — backend sw.js verify hoga (`branleash-ai-v5`).
 
 ## Rule
 AI naukar hai, malik nahi: sending / publishing / spending hamesha
 full calculation + customer approval ke baad. Jo connected nahi,
 wo Coming Soon — fake live kabhi nahi. Admin panel end me, alag
 Owner Panel me; is package me admin nahi hai.
+
+## v5 change (14 Dec 2026)
+Har page ke oopar right side saaf teen cheezein: 🌐 Language selector (15 languages, bakiyon softwares jaisa), ⬇ Download / Install button, 🔐 Sign In button. Language choice yaad rehti hai, Urdu/Arabic par RTL. SQL naya nahi — branleash-ai-v2.sql pehle run ho chuka ho to dobara nahi.

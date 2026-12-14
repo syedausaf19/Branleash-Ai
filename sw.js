@@ -1,5 +1,5 @@
-// Branleash One service worker v4: network-first, cache only offline fallback.
-const CACHE="branleash-ai-v4";
+// Branleash One service worker v5: network-first, cache only offline fallback.
+const CACHE="branleash-ai-v5";
 const CORE=["/","/index.html","/home.html","/ai.html","/login.html","/subscription.html","/guide.html","/knowledge.html","/branleash-knowledge.js","/branleash-one.css","/branleash-one.js","/manifest.json","/icon-branleash-192.png","/icon-branleash-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

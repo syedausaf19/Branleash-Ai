@@ -214,6 +214,92 @@ async function install() {
   return "manual";
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
+
+/* ===== v5: top actions har page par saaf — 🌐 Language (oopar, bakiyon jaisa),
+   ⬇ Download / Install, 🔐 Sign In. Pehle language neeche composer me chhupa tha. ===== */
+var BL_LABELS={
+ "en":{dl:"⬇ Download / Install",si:"🔐 Sign In",so:"✅ Signed in · Sign Out",inst:"✅ Installed",
+  manual:"Install ke liye: Chrome address bar ke right side install icon dabao, ya browser menu (⋮) → Install App / Add to Home Screen. Aik install = paanchon softwares + Branleash AI."},
+ "roman-ur":{dl:"⬇ Download / Install karo",si:"🔐 Sign In karo",so:"✅ Signed in · Sign Out",inst:"✅ Installed hai",
+  manual:"Install ke liye: Chrome address bar ke right side install icon dabao, ya browser menu (⋮) → Install App / Add to Home Screen. Aik install = paanchon softwares + Branleash AI."},
+ "ur":{dl:"⬇ ڈاؤن لوڈ / انسٹال",si:"🔐 سائن ان",so:"✅ سائن ان · سائن آؤٹ",inst:"✅ انسٹال ہو گیا",
+  manual:"انسٹال کے لیے براؤزر مینو (⋮) سے Install App / Add to Home Screen دبائیں۔"},
+ "ar":{dl:"⬇ تنزيل / تثبيت",si:"🔐 تسجيل الدخول",so:"✅ مسجل · خروج",inst:"✅ تم التثبيت",
+  manual:"للتثبيت: قائمة المتصفح (⋮) ← Install App / Add to Home Screen."},
+ "hi":{dl:"⬇ डाउनलोड / इंस्टॉल",si:"🔐 साइन इन",so:"✅ साइन इन · साइन आउट",inst:"✅ इंस्टॉल हो गया",
+  manual:"इंस्टॉल के लिए ब्राउज़र मेनू (⋮) से Install App / Add to Home Screen दबाएँ।"}};
+function blLabels(code){return BL_LABELS[code]||BL_LABELS.en}
+function blApplyLang(code){
+  try{localStorage.setItem("branleash_lang",code)}catch(e){}
+  var rtl=["ur","ar","fa","ps"].indexOf(code)>-1;
+  document.documentElement.lang=(code==="roman-ur"?"ur":code);
+  document.documentElement.dir=rtl?"rtl":"ltr";
+  var L=blLabels(code),dl=document.getElementById("blInstallTop"),si=document.getElementById("blSignTop");
+  if(dl&&!dl.disabled)dl.textContent=L.dl;
+  if(si&&!si.dataset.signed)si.textContent=L.si;
+  if(si&&si.dataset.signed)si.textContent=L.so;
+  var other=document.getElementById("langSel");
+  if(other&&other.value!==code)other.value=code;
+  var top=document.getElementById("blLangTop");
+  if(top&&top.value!==code)top.value=code;
+}
+function blToast(msg){
+  var t=document.getElementById("blToast");
+  if(!t){t=document.createElement("div");t.id="blToast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.textContent=msg;t.className="show";
+  clearTimeout(t._h);t._h=setTimeout(function(){t.className=""},7000);
+}
+function blTopActions(){
+  var host=document.querySelector(".topin")||document.querySelector(".topbar");
+  if(!host||document.getElementById("blTopActions"))return;
+  var st=document.createElement("style");
+  st.textContent=".bl-topactions{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex-wrap:wrap}"
+   +".bl-langwrap{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #0a7d4f;border-radius:999px;padding:5px 10px;background:#e7f3ec;font-weight:800}"
+   +".bl-langwrap select{border:0;background:transparent;font:inherit;font-weight:800;color:#0b2e21;cursor:pointer;width:auto;padding:2px;max-width:150px}"
+   +".bl-dl{background:#0a7d4f;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}"
+   +".bl-dl:disabled{opacity:.75;cursor:default}"
+   +".bl-si{background:#0b2e21;color:#fff!important;border-radius:999px;padding:10px 16px;font-weight:800;text-decoration:none;white-space:nowrap}"
+   +"#blToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0b2e21;color:#fff;padding:14px 18px;border-radius:14px;max-width:min(92vw,560px);line-height:1.5;opacity:0;pointer-events:none;transition:.25s;z-index:999;box-shadow:0 14px 40px rgba(0,0,0,.3)}"
+   +"#blToast.show{opacity:1;transform:translateX(-50%)}"
+   +"@media(max-width:820px){.bl-topactions{margin-inline-start:0}.bl-dl,.bl-si{padding:8px 12px;font-size:14px}}";
+  document.head.appendChild(st);
+  var cur="roman-ur";try{cur=localStorage.getItem("branleash_lang")||cur}catch(e){}
+  var wrap=document.createElement("div");wrap.className="bl-topactions";wrap.id="blTopActions";
+  var existing=document.getElementById("langSel"); /* ai.html: selector pehle se topbar me hai */
+  if(!existing){
+    var lab=document.createElement("label");lab.className="bl-langwrap";lab.title="Language / زبان";
+    lab.appendChild(document.createTextNode("🌐"));
+    var sel=document.createElement("select");sel.id="blLangTop";sel.setAttribute("aria-label","Language");
+    LANGS.forEach(function(l){var o=document.createElement("option");o.value=l.code;o.textContent=l.label;sel.appendChild(o)});
+    sel.value=cur;lab.appendChild(sel);wrap.appendChild(lab);
+  }
+  var dl=document.createElement("button");dl.type="button";dl.className="bl-dl";dl.id="blInstallTop";
+  dl.textContent=blLabels(cur).dl;wrap.appendChild(dl);
+  var si=document.createElement("a");si.className="bl-si";si.id="blSignTop";si.href="/login.html";
+  si.textContent=blLabels(cur).si;wrap.appendChild(si);
+  host.appendChild(wrap);
+  /* purane plain "Sign In" nav links chhupa do — ab oopar saaf button hai, duplication nahi */
+  Array.prototype.forEach.call(document.querySelectorAll(".topin .nav a"),function(a){
+    if(/sign in/i.test(a.textContent))a.style.display="none";});
+  var selTop=document.getElementById("blLangTop");
+  if(selTop)selTop.onchange=function(){blApplyLang(selTop.value)};
+  if(existing)existing.addEventListener("change",function(){blApplyLang(existing.value)});
+  blApplyLang(cur);
+  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+  if(standalone){dl.textContent=blLabels(cur).inst;dl.disabled=true}
+  dl.onclick=async function(){
+    var r=await install();
+    if(r==="accepted"){dl.textContent=blLabels(cur).inst;dl.disabled=true;blToast("✅ Installed — Branleash ab is device par hai. Desktop/home screen icon se kholo.")}
+    else blToast(blLabels(cur).manual);
+  };
+  session().then(function(s){
+    if(s&&s.user){si.dataset.signed="1";si.textContent=blLabels(cur).so;si.href="#";
+      si.onclick=async function(e){e.preventDefault();var sb=await client();await sb.auth.signOut();location.href="/index.html";};}
+  }).catch(function(){});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",blTopActions);
+else blTopActions();
+
 window.BranleashOne = { apps:APPS, appUrl:appUrl, client:client, session:session,
   businessId:businessId, access:access, route:route, plan:plan, detectLang:detectLang,
   langs:LANGS, knowledgeSummary:knowledgeSummary, saveCommand:saveCommand,
