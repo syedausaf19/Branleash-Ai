@@ -207,9 +207,9 @@ body.dark .plan{background:#10281c;border-color:#245c40}
 <div class="rhead"><div class="orb"><img src="/icon-branleash-192.png" alt="Branleash AI"></div>
 <h2>Branleash AI</h2><span class="live"><i></i><span id="liveLabel">5 softwares linked</span></span>
 <p style="color:var(--muted);font-size:13.5px;line-height:1.55;margin:8px 0 0" data-i18n="right_intro">I know every feature of every software.</p></div>
-<section><h4 data-i18n="connected_soft">Connected softwares</h4><div id="rightApps"></div></section>
+<section><h4 data-i18n="connected_soft">Your softwares</h4><div id="rightApps"></div></section>
 <section><h4 data-i18n="cap_h">AI capabilities</h4><div class="capgrid" id="capGrid"></div></section>
-<section><h4 data-i18n="aaj_kaam">Aaj ke kaam</h4><div id="taskList"></div></section>
+<section><h4 data-i18n="aaj_kaam">Today's work</h4><div id="taskList"></div></section>
 <section><h4 data-i18n="trust">Trust</h4>
 <div class="task">✅<div><b data-i18n="approval_first">Approval first</b><small data-i18n="approval_sub">After full calculation</small></div></div>
 <div class="task">🔒<div><b>Opt-in only</b><small data-i18n="optin_sub">No bulk DM</small></div></div>
@@ -230,10 +230,10 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 /* ---------- modes (model selector) ---------- */
 var MODES=[
  {id:"auto",icon:"⬢",name:"Branleash AI",subK:"mode_auto_sub",descK:"mode_auto_desc",prefix:""},
- {id:"operator",icon:"🕹️",nameK:"mode_op",subK:"mode_op_sub",descK:"mode_op_desc",prefix:"[Mode: Business Operator — exact software, page aur steps ke saath plan do] "},
- {id:"think",icon:"💡",nameK:"mode_think",subK:"mode_think_sub",descK:"mode_think_desc",prefix:"[Mode: Deep Think — pehle analysis, phir options, phir clear mashwara do] "},
- {id:"create",icon:"🎨",nameK:"mode_create",subK:"mode_create_sub",descK:"mode_create_desc",prefix:"[Mode: Creator — script/design/caption tayyar kar ke do] "},
- {id:"fast",icon:"⚡",nameK:"mode_fast",subK:"mode_fast_sub",descK:"mode_fast_desc",prefix:"[Mode: Fast — bohat short jawab do] "}];
+ {id:"operator",icon:"🕹️",nameK:"mode_op",subK:"mode_op_sub",descK:"mode_op_desc",prefix:"[Mode: Business Operator — give a plan with exact software, page and steps] "},
+ {id:"think",icon:"💡",nameK:"mode_think",subK:"mode_think_sub",descK:"mode_think_desc",prefix:"[Mode: Deep Think — analysis first, then options, then a clear recommendation] "},
+ {id:"create",icon:"🎨",nameK:"mode_create",subK:"mode_create_sub",descK:"mode_create_desc",prefix:"[Mode: Creator — prepare the script/design/caption] "},
+ {id:"fast",icon:"⚡",nameK:"mode_fast",subK:"mode_fast_sub",descK:"mode_fast_desc",prefix:"[Mode: Fast — very short answer] "}];
 var mode=localStorage.getItem("branleash_ai_mode")||"auto";
 function modeObj(){return MODES.filter(function(m){return m.id===mode})[0]||MODES[0]}
 function renderModes(){
@@ -245,7 +245,7 @@ function renderModes(){
   '<button type="button" data-mode="__engines"><span style="font-size:20px">🤖</span><span><b>'+esc(T("engines"))+'</b><small>'+esc(T("engines_desc"))+'</small></span></button>';
  Array.prototype.forEach.call($("modelMenu").querySelectorAll("[data-mode]"),function(b){
   b.onclick=function(){var id=b.getAttribute("data-mode");
-   if(id==="__engines"){closeMenus();setInput("Supporting AI engines se help le kar meri campaign ki script aur design banao");return}
+   if(id==="__engines"){closeMenus();setInput(T("engines_prompt"));return}
    mode=id;localStorage.setItem("branleash_ai_mode",mode);renderModes();closeMenus();
    $("status").textContent=modeObj().icon+" "+(modeObj().nameK?T(modeObj().nameK):modeObj().name)+" mode";};});
 }
@@ -520,10 +520,12 @@ $("sendBtn").onclick=function(){
   $("status").textContent="Stopped";return}
  sendText($("input").value)};
 async function sendText(raw,isRetry){
+ if(busy)return; /* double-submit guard */
+ busy=true;
  var text=String(raw||"").trim();
  var atts=attachments.slice();
- if(!text&&!atts.length)return;
- if(!text)text="Is file/photo ko dekh kar batao kya karna chahiye";
+ if(!text&&!atts.length){busy=false;return}
+ if(!text)text=T("attach_prompt");
  $("input").value="";attachments=[];renderAtts();autoGrow();
  if(!cur()||!cur().msgs.length)$("msgsIn").innerHTML="";
  var img=atts.filter(function(a){return a.img})[0];
@@ -534,7 +536,7 @@ async function sendText(raw,isRetry){
  var plan=BranleashOne.plan(text,chosen||null);
  if(chosen&&!plan)plan={app:chosen,page:"dashboard.html",title:"Work in "+chosen,approval:"draft",
   chain:[{app:chosen,page:"dashboard.html",title:"Work in "+chosen,approval:"draft",
-   steps:["Open "+chosen,"Branleash AI command is ke Hub me save hoga","Sending / spending se pehle tum approve karoge"],
+   steps:["Open "+chosen,"Branleash AI command saves in its Hub","You approve before sending / spending"],
    titleEn:"Work in "+chosen,stepsEn:["Open "+chosen,"Branleash AI command saves in its Hub","You approve before sending / spending"]}],
   language:BranleashOne.detectLang(text),needsApproval:true};
  if(plan){plan.language=langSel.value||plan.language;
@@ -542,7 +544,7 @@ async function sendText(raw,isRetry){
   var intro=T("plan_intro").replace("{apps}","**"+names+"**");
   pushMsg("ai",intro,{plan:plan,prompt:text});
   var r=bubble("ai",intro);planCard(r.bubble,plan,text,false,cur().msgs[cur().msgs.length-1]);
-  speak(intro.replace(/\*/g,""));return}
+  speak(intro.replace(/\*/g,""));busy=false;autoGrow();return}
  /* general question -> supporting AI (Groq via ai-draft) */
  busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;
  var th=document.createElement("div");th.className="thinking";th.id="thinking";

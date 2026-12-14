@@ -24,9 +24,7 @@ var APPS = {
            links:{dashboard:"/dashboard.html",customers:"/customers.html",deals:"/deals.html",segments:"/segments.html",automation:"/automation.html",tickets:"/tickets.html"} }
 };
 function appUrl(k, page) {
-  var base = APPS[k].url;
-  try { var o = localStorage.getItem("branleash_url_" + k);
-    if (o && /^https:\/\/[a-z0-9.-]+\.vercel\.app$/i.test(o)) base = o; } catch (e) {}
+  var base = APPS[k].url; /* locked official domains only — no stored override */
   if(page && /\.html$/.test(page)) return base.replace(/\/$/,"")+"/"+page;
   return base.replace(/\/$/, "") + (page && APPS[k].links[page] ? APPS[k].links[page] : "/dashboard.html");
 }
@@ -38,7 +36,7 @@ function client() {
     s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
     s.onload = function () { res(window.supabase.createClient(SB_URL, SB_KEY)); };
     s.onerror = rej; document.head.appendChild(s);
-    setTimeout(function(){ rej(new Error("Connection slow hai — dobara try karein")); }, 12000);
+    setTimeout(function(){ rej(new Error(typeof blT==="function"?blT("conn_slow"):"Connection slow — please try again.")); }, 12000);
   });
   return sbPromise;
 }
@@ -148,7 +146,7 @@ function plan(text, forcedApp){
       var dupIntent=kb.intents.some(function(it){return it[0]===app&&it[1]===pg[0]});
       if(!dupIntent && title.length>8 && t.indexOf(" "+title+" ")>-1)
         scored.push({app:app,page:pg[0],title:"Open "+pg[1]+" in "+app,approval:"none",
-          steps:["Open "+app+" → "+pg[1],"Wahan kaam karo, main guide kar dunga"],score:title.length});
+          steps:["Open "+app+" → "+pg[1],"Do the work there — I will guide you step by step"],stepsEn:["Open "+app+" → "+pg[1],"Do the work there — I will guide you step by step"],titleEn:"Open "+pg[1]+" in "+app,score:title.length});
     });
   });
   if(t.indexOf(" play store ")>-1||t.indexOf(" app store ")>-1)
@@ -182,7 +180,7 @@ function knowledgeSummary(){
 }
 async function saveCommand(planObj, prompt) {
   var sb = await client(); var bid = await businessId();
-  if (!bid) throw new Error("Sign in first — same Branleash account for all five softwares.");
+  if (!bid) throw new Error(blT("signin_first_save"));
   var chain = planObj.chain && planObj.chain.length ? planObj.chain : [planObj];
   var base = { business_id:bid, prompt:prompt, target_app:planObj.app, action:planObj.title,
               status:"waiting_approval",
@@ -195,7 +193,7 @@ async function saveCommand(planObj, prompt) {
   if (r.error) { /* v2 SQL not run yet — save with v1 columns */
     r = await sb.from("branleash_ai_commands").insert(base).select().single();
   }
-  if (r.error) throw new Error("Kaam save nahi ho saka — sign in check karke dobara try karein.");
+  if (r.error) throw new Error(blT("save_fail"));
   for (var i=0;i<chain.length;i++){
     var c=chain[i];
     var h = await sb.from("branleash_handoffs").insert({
@@ -241,15 +239,15 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").cat
    ⬇ Download / Install, 🔐 Sign In. Pehle language neeche composer me chhupa tha. ===== */
 var BL_LABELS={
  "en":{dl:"⬇ Download / Install",si:"🔐 Sign In",so:"✅ Signed in · Sign Out",inst:"✅ Installed",
-  manual:"Install ke liye: Chrome address bar ke right side install icon dabao, ya browser menu (⋮) → Install App / Add to Home Screen. Aik install = paanchon softwares + Branleash AI."},
+  manual:"To install: tap the install icon at the right of Chrome's address bar, or browser menu (⋮) → Install App / Add to Home Screen. One install = all five softwares + Branleash AI.",done:"✅ Installed — Branleash is now on this device. Open it from the desktop / home-screen icon."},
  "roman-ur":{dl:"⬇ Download / Install karo",si:"🔐 Sign In karo",so:"✅ Signed in · Sign Out",inst:"✅ Installed hai",
-  manual:"Install ke liye: Chrome address bar ke right side install icon dabao, ya browser menu (⋮) → Install App / Add to Home Screen. Aik install = paanchon softwares + Branleash AI."},
+  manual:"Install ke liye: Chrome address bar ke right side install icon dabao, ya browser menu (⋮) → Install App / Add to Home Screen. Aik install = paanchon softwares + Branleash AI.",done:"✅ Installed — Branleash ab is device par hai. Desktop / home-screen icon se kholo."},
  "ur":{dl:"⬇ ڈاؤن لوڈ / انسٹال",si:"🔐 سائن ان",so:"✅ سائن ان · سائن آؤٹ",inst:"✅ انسٹال ہو گیا",
-  manual:"انسٹال کے لیے براؤزر مینو (⋮) سے Install App / Add to Home Screen دبائیں۔"},
+  manual:"انسٹال کے لیے براؤزر مینو (⋮) سے Install App / Add to Home Screen دبائیں۔",done:"✅ انسٹال ہو گیا — Branleash اب اس ڈیوائس پر ہے۔"},
  "ar":{dl:"⬇ تنزيل / تثبيت",si:"🔐 تسجيل الدخول",so:"✅ مسجل · خروج",inst:"✅ تم التثبيت",
-  manual:"للتثبيت: قائمة المتصفح (⋮) ← Install App / Add to Home Screen."},
+  manual:"للتثبيت: قائمة المتصفح (⋮) ← Install App / Add to Home Screen.",done:"✅ تم التثبيت — Branleash الآن على هذا الجهاز."},
  "hi":{dl:"⬇ डाउनलोड / इंस्टॉल",si:"🔐 साइन इन",so:"✅ साइन इन · साइन आउट",inst:"✅ इंस्टॉल हो गया",
-  manual:"इंस्टॉल के लिए ब्राउज़र मेनू (⋮) से Install App / Add to Home Screen दबाएँ।"}};
+  manual:"इंस्टॉल के लिए ब्राउज़र मेनू (⋮) से Install App / Add to Home Screen दबाएँ।",done:"✅ इंस्टॉल हो गया — Branleash अब इस डिवाइस पर है।"}};
 /* v6 i18n: main UI har page par selected language me (en/roman-ur/ur/ar/hi
    full dictionary; baaki 10 languages me AI jawab/voice usi language me,
    interface labels English fallback — honest, fake claim nahi). */
@@ -275,6 +273,141 @@ Object.assign(BL_I18N["roman-ur"],{guide_lang:"Language: oopar right side 🌐 s
 Object.assign(BL_I18N.ur,{guide_lang:"زبان: اوپر دائیں 🌐 سے اپنی زبان چنیں — ہر صفحے پر وہی جگہ۔",guide_ai:"Branleash AI کو پانچوں سافٹ ویئر کی ہر خصوصیت آتی ہے۔ کسی بھی زبان میں کمانڈ دیں۔ بھیجنے/خرچ سے پہلے مکمل حساب اور آپ کی منظوری — AI خادم ہے، مالک نہیں۔",know_p:"پانچوں سافٹ ویئر کے تمام صفحات اور خصوصیات نیچے ہیں۔ خصوصیت پر کلک کریں یا Branleash AI کو کمانڈ دیں۔",know_search:"خصوصیت تلاش کریں",price_note:"قیمت: مالک مقرر کرتا ہے — ادائیگی سے پہلے مکمل حساب۔ ٹرائل مفت ہے۔",hero_pill:"ایک ڈاؤن لوڈ · ایک اکاؤنٹ · ایک سبسکرپشن"});
 Object.assign(BL_I18N.ar,{guide_lang:"اللغة: اختر لغتك من 🌐 أعلى اليمين — في نفس المكان بكل صفحة.",guide_ai:"يعرف Branleash AI كل ميزة في البرامج الخمسة. أعطِ أمراً بأي لغة. حساب كامل وموافقتك قبل الإرسال/الإنفاق — الذكاء خادم لا سيد.",know_p:"كل صفحات وميزات البرامج الخمسة بالأسفل. اضغط ميزة أو أعطِ أمراً لـ Branleash AI.",know_search:"ابحث عن ميزة",price_note:"السعر: يحدده المالك — حساب كامل قبل الدفع. التجربة مجانية.",hero_pill:"تنزيل واحد · حساب واحد · اشتراك واحد"});
 Object.assign(BL_I18N.hi,{guide_lang:"भाषा: ऊपर दाएँ 🌐 से अपनी भाषा चुनें — हर पेज पर वही जगह।",guide_ai:"Branleash AI को पाँचों सॉफ़्टवेयर की हर सुविधा आती है। किसी भी भाषा में कमांड दें। भेजने/खर्च से पहले पूरा हिसाब और आपकी मंज़ूरी — AI सेवक है, मालिक नहीं।",know_p:"पाँचों सॉफ़्टवेयर के सभी पेज और सुविधाएँ नीचे हैं। सुविधा पर क्लिक करें या Branleash AI को कमांड दें।",know_search:"सुविधा खोजें",price_note:"कीमत: मालिक तय करता है — भुगतान से पहले पूरा हिसाब। ट्रायल मुफ़्त है।",hero_pill:"एक डाउनलोड · एक खाता · एक सब्सक्रिप्शन"});
+
+/* ===== v7: account yahin banta hai (Google / email), reset bhi yahin.
+   "Connected" ka fake dawa hata — signed-in/linked hi sach hai. ===== */
+Object.assign(BL_I18N.en,{connected_soft:"Your softwares",connected5:"Signed in · 5 softwares linked",
+login_sub:"Your own Branleash account — sign in or create it right here. The same account opens SCMS, SCCMS, GADMS, BMS, CMS and Branleash AI.",
+comp_note:"Branleash AI is a complementary service included with every software — pack, single subscription, trial or free services. There is no separate AI subscription, and locked paid features stay locked until subscribed.",
+or_divider:"or with email",tab_signin:"Sign In",tab_create:"Create Account",name_label:"Your name",business_label:"Business name (optional)",
+confirm_pass:"Confirm password",pass_hint:"At least 8 characters.",create_btn:"Create my account",forgot:"Forgot password?",
+reset_h:"Reset your password",reset_sub:"Enter your account email — we will email you a secure reset link. You set the new password right here.",
+reset_send:"Email me a reset link",reset_sent:"✅ If an account exists for that email, a reset link is on its way. Open it and set your new password here.",
+new_pass:"New password",set_pass:"Set new password",pass_set:"✅ Password updated — taking you to your softwares…",
+verify_email:"✅ Account created. Please open the verification email we sent, confirm your email, then sign in here.",
+account_ready:"✅ Account ready — taking you to your softwares…",
+kyc_note:"After sign-up, complete your business profile (KYC) once when you first open any software — the same business then works everywhere. Free services and Branleash AI are open right away.",
+signing_in:"Signing in…",creating:"Creating your account…",sending_reset:"Sending reset link…",google_wait:"Opening Google…",
+show_pass:"👁 Show password",hide_pass:"🙈 Hide password",back_signin:"← Back to Sign In",
+err_pass_match:"Passwords do not match.",err_pass_short:"Password must be at least 8 characters.",
+err_email_first:"Enter your email first.",err_invalid:"Email or password is incorrect. New here? Create your account above — or continue with Google.",
+err_unconfirmed:"Please confirm your email first — open the verification email we sent, then sign in.",
+err_exists:"This email already has an account. Sign in instead, or use Forgot password.",
+err_rate:"Too many attempts — please wait a minute and try again.",
+fallback_note:"Interface labels stay in English for this language for now; Branleash AI replies and voice use your selected language.",
+conn_slow:"Connection slow — please try again.",save_fail:"Could not save — check you are signed in and try again.",
+signin_first_save:"Sign in first — same Branleash account for all five softwares.",
+guide_dl:"Download once: use the “⬇ Download / Install” button at the top and install the app. You do not download five separate apps.",
+guide_signin:"Sign in once, right here in Branleash: Continue with Google, or create your account with email on the Sign In page. The same account and business work in every software; a software may ask you to sign in the first time you open it.",
+guide_ai_h:"Branleash AI — expert in every feature",know_pill:"Branleash AI knowledge",know_cmd:"✨ Command Branleash AI",
+know_empty:"Nothing found — ask Branleash AI.",know_footer:"Branleash by HiFive Matrix · Sending / spending always needs your approval",
+welcome_back:"Welcome back — which software today?",pack_active:"Pack subscription active",all_five_open:"all five open",
+signed_free:"Signed in · free services open · pack not active yet",free_signin:"Free services open · sign in for your business data",
+subscribed_open:"● Subscribed — open",free_open:"Free services open",paid_locked:"🔒 Paid features locked",always_here:"● Always here",
+ai_card_sub:"Chat and command any software — like talking to Muse or ChatGPT.",
+sub_starting:"Starting your pack trial…",trial_btn:"Start 14-day free trial — all five",
+sub_no_business:"Business profile not found yet — open any software once and complete your business profile (KYC), then start the trial here.",
+sub_active:"Your pack is already active — open your softwares from Home.",
+sub_trial_running:"Your trial is already running — open your softwares from Home. A trial cannot be restarted.",
+sub_trial_used:"Your trial has already been used — the paid pack opens when payment connects; free services stay open.",
+sub_trial_ok:"trial active — all five softwares open for 14 days. No card charged.",
+sub_fail:"Could not start the trial — please try again in a moment.",
+attach_prompt:"Look at this file/photo and tell me what to do",engines_prompt:"Use supporting AI engines to help make my campaign script and design"});
+Object.assign(BL_I18N["roman-ur"],{connected_soft:"Tumharay softwares",connected5:"Signed in · 5 softwares linked",
+login_sub:"Apna Branleash account — yahin sign in karo ya yahin naya banao. Wahi account SCMS, SCCMS, GADMS, BMS, CMS aur Branleash AI kholta hai.",
+comp_note:"Branleash AI har software ke saath complementary service hai — pack, sirf aik software, trial ya free services. Alag AI subscription nahi hai, aur locked paid features subscribe karne tak locked rahenge.",
+or_divider:"ya email se",tab_signin:"Sign In",tab_create:"Account Banao",name_label:"Tumhara naam",business_label:"Business ka naam (optional)",
+confirm_pass:"Password dobara likho",pass_hint:"Kam se kam 8 characters.",create_btn:"Mera account banao",forgot:"Password bhool gaye?",
+reset_h:"Password reset karo",reset_sub:"Account wali email likho — secure reset link email kar denge. Naya password yahin set karoge.",
+reset_send:"Reset link email karo",reset_sent:"✅ Agar is email par account hai to reset link bhej diya gaya hai. Usay kholo aur naya password yahin set karo.",
+new_pass:"Naya password",set_pass:"Naya password set karo",pass_set:"✅ Password update ho gaya — softwares par le ja rahay hain…",
+verify_email:"✅ Account ban gaya. Verification email khol kar email confirm karo, phir yahin sign in karo.",
+account_ready:"✅ Account tayyar — softwares par le ja rahay hain…",
+kyc_note:"Sign-up ke baad, pehli dafa koi bhi software kholo to business profile (KYC) aik dafa complete kar lo — wahi business har jagah chalega. Free services aur Branleash AI foran open hain.",
+signing_in:"Sign in ho raha hai…",creating:"Account ban raha hai…",sending_reset:"Reset link bhej rahay hain…",google_wait:"Google khul raha hai…",
+show_pass:"👁 Password dikhao",hide_pass:"🙈 Password chhupao",back_signin:"← Sign In par wapas",
+err_pass_match:"Dono passwords aik jaisay nahi hain.",err_pass_short:"Password kam se kam 8 characters ka ho.",
+err_email_first:"Pehle apni email likho.",err_invalid:"Email ya password ghalat hai. Naye ho? Oopar account banao — ya Google se continue karo.",
+err_unconfirmed:"Pehle email confirm karo — verification email kholo, phir sign in karo.",
+err_exists:"Is email par pehle se account hai. Sign in karo, ya Forgot password use karo.",
+err_rate:"Bohat zyada attempts — aik minute ruk kar dobara try karo.",
+fallback_note:"Is language me interface labels abhi English rahenge; Branleash AI ke jawab aur voice tumhari selected language me hongay.",
+conn_slow:"Connection slow hai — dobara try karo.",save_fail:"Save nahi ho saka — sign in check karke dobara try karo.",
+signin_first_save:"Pehle sign in karo — paanchon softwares ke liye wahi Branleash account hai.",
+guide_dl:"Aik dafa download karo: oopar “⬇ Download / Install” button se app install karo. Paanch alag apps download nahi karni.",
+guide_signin:"Aik dafa yahin Branleash me sign in karo: Google se continue karo, ya Sign In page par email se account banao. Wahi account aur business har software me chalega; pehli dafa software kholo to wo sign in maang sakta hai.",
+guide_ai_h:"Branleash AI — har feature ka ustad",know_pill:"Branleash AI ki PHD",know_cmd:"✨ Branleash AI ko command do",
+know_empty:"Kuch nahi mila — Branleash AI se poochho.",know_footer:"Branleash by HiFive Matrix · Bhejna / kharch hamesha tumhari approval se",
+welcome_back:"Welcome back — aaj konsa software?",pack_active:"Pack subscription active hai",all_five_open:"paanchon open hain",
+signed_free:"Signed in · free services open · pack abhi active nahi",free_signin:"Free services open · business data ke liye sign in karo",
+subscribed_open:"● Subscribed — open hai",free_open:"Free services open",paid_locked:"🔒 Paid features locked",always_here:"● Hamesha yahan hai",
+ai_card_sub:"Kisi bhi software ko chat/voice se command do — Muse ya ChatGPT se baat ki tarah.",
+sub_starting:"Pack trial start ho raha hai…",trial_btn:"14-day free trial start karo — paanchon",
+sub_no_business:"Business profile abhi nahi mila — koi bhi software aik dafa khol kar business profile (KYC) complete karo, phir yahan trial start karo.",
+sub_active:"Pack pehle se active hai — Home se softwares kholo.",
+sub_trial_running:"Trial pehle se chal raha hai — Home se softwares kholo, trial dobara start nahi hota.",
+sub_trial_used:"Trial pehle use ho chuka hai — paid pack payment connect honay par milega, free services ab bhi open hain.",
+sub_trial_ok:"trial active — paanchon softwares 14 din open hain. Card charge nahi hua.",
+sub_fail:"Trial start nahi ho saka — thodi dair baad dobara try karo.",
+attach_prompt:"Is file/photo ko dekh kar batao kya karna chahiye",engines_prompt:"Supporting AI engines se help le kar meri campaign ki script aur design banao"});
+Object.assign(BL_I18N.ur,{connected_soft:"آپ کے سافٹ ویئر",connected5:"سائن ان · 5 سافٹ ویئر منسلک",
+login_sub:"آپ کا اپنا Branleash اکاؤنٹ — یہیں سائن ان کریں یا یہیں نیا بنائیں۔ یہی اکاؤنٹ SCMS، SCCMS، GADMS، BMS، CMS اور Branleash AI کھولتا ہے۔",
+comp_note:"Branleash AI ہر سافٹ ویئر کے ساتھ اضافی سروس ہے — پیک، ایک سافٹ ویئر، ٹرائل یا مفت سروسز۔ الگ AI سبسکرپشن نہیں، اور لاک شدہ پیڈ فیچرز سبسکرائب کرنے تک لاک رہیں گے۔",
+or_divider:"یا ای میل سے",tab_signin:"سائن ان",tab_create:"اکاؤنٹ بنائیں",name_label:"آپ کا نام",business_label:"کاروبار کا نام (اختیاری)",
+confirm_pass:"پاس ورڈ دوبارہ لکھیں",pass_hint:"کم از کم 8 حروف۔",create_btn:"میرا اکاؤنٹ بنائیں",forgot:"پاس ورڈ بھول گئے؟",
+reset_h:"پاس ورڈ ری سیٹ کریں",reset_sub:"اکاؤنٹ والی ای میل لکھیں — محفوظ ری سیٹ لنک ای میل کر دیں گے۔ نیا پاس ورڈ یہیں مقرر کریں گے۔",
+reset_send:"ری سیٹ لنک ای میل کریں",reset_sent:"✅ اگر اس ای میل پر اکاؤنٹ ہے تو ری سیٹ لنک بھیج دیا گیا ہے۔",
+new_pass:"نیا پاس ورڈ",set_pass:"نیا پاس ورڈ مقرر کریں",pass_set:"✅ پاس ورڈ اپ ڈیٹ ہو گیا…",
+verify_email:"✅ اکاؤنٹ بن گیا۔ تصدیقی ای میل کھول کر ای میل کنفرم کریں، پھر یہیں سائن ان کریں۔",
+account_ready:"✅ اکاؤنٹ تیار ہے…",kyc_note:"سائن اپ کے بعد پہلی بار کوئی بھی سافٹ ویئر کھولیں تو کاروباری پروفائل (KYC) ایک بار مکمل کریں۔ مفت سروسز اور Branleash AI فوراً کھلی ہیں۔",
+signing_in:"سائن ان ہو رہا ہے…",creating:"اکاؤنٹ بن رہا ہے…",sending_reset:"ری سیٹ لنک بھیج رہے ہیں…",google_wait:"گوگل کھل رہا ہے…",
+show_pass:"👁 پاس ورڈ دکھائیں",hide_pass:"🙈 پاس ورڈ چھپائیں",back_signin:"← سائن ان پر واپس",
+err_pass_match:"دونوں پاس ورڈ ایک جیسے نہیں۔",err_pass_short:"پاس ورڈ کم از کم 8 حروف کا ہو۔",err_email_first:"پہلے ای میل لکھیں۔",
+err_invalid:"ای میل یا پاس ورڈ غلط ہے۔ نئے ہیں؟ اوپر اکاؤنٹ بنائیں — یا گوگل سے جاری رکھیں۔",
+err_unconfirmed:"پہلے ای میل کنفرم کریں، پھر سائن ان کریں۔",err_exists:"اس ای میل پر پہلے سے اکاؤنٹ ہے۔ سائن ان کریں یا پاس ورڈ بھول گئے استعمال کریں۔",
+err_rate:"بہت زیادہ کوششیں — ایک منٹ بعد دوبارہ کوشش کریں۔",
+conn_slow:"کنکشن سست ہے — دوبارہ کوشش کریں۔",save_fail:"محفوظ نہیں ہو سکا — سائن ان چیک کر کے دوبارہ کوشش کریں۔",
+signin_first_save:"پہلے سائن ان کریں — پانچوں سافٹ ویئر کے لیے یہی Branleash اکاؤنٹ ہے۔"});
+Object.assign(BL_I18N.ar,{connected_soft:"برامجك",connected5:"مسجل الدخول · 5 برامج مرتبطة",
+login_sub:"حسابك الخاص في Branleash — سجل الدخول أو أنشئه هنا مباشرة. الحساب نفسه يفتح SCMS وSCCMS وGADMS وBMS وCMS وBranleash AI.",
+comp_note:"Branleash AI خدمة تكميلية مع كل برنامج — الحزمة أو برنامج واحد أو التجربة أو الخدمات المجانية. لا اشتراك منفصل للذكاء الاصطناعي، والميزات المدفوعة المقفلة تبقى مقفلة حتى الاشتراك.",
+or_divider:"أو بالبريد الإلكتروني",tab_signin:"تسجيل الدخول",tab_create:"إنشاء حساب",name_label:"اسمك",business_label:"اسم النشاط التجاري (اختياري)",
+confirm_pass:"تأكيد كلمة المرور",pass_hint:"8 أحرف على الأقل.",create_btn:"إنشاء حسابي",forgot:"نسيت كلمة المرور؟",
+reset_h:"إعادة تعيين كلمة المرور",reset_sub:"أدخل بريد حسابك — سنرسل رابط إعادة تعيين آمنًا. ستعين كلمة المرور الجديدة هنا.",
+reset_send:"أرسل رابط إعادة التعيين",reset_sent:"✅ إذا كان هناك حساب لهذا البريد، فالرابط في طريقه إليك.",
+new_pass:"كلمة مرور جديدة",set_pass:"تعيين كلمة المرور",pass_set:"✅ تم تحديث كلمة المرور…",
+verify_email:"✅ تم إنشاء الحساب. افتح رسالة التحقق وأكد بريدك، ثم سجل الدخول هنا.",
+account_ready:"✅ الحساب جاهز…",kyc_note:"بعد التسجيل، أكمل ملف نشاطك التجاري (KYC) مرة واحدة عند أول فتح لأي برنامج. الخدمات المجانية وBranleash AI مفتوحة فورًا.",
+signing_in:"جارٍ تسجيل الدخول…",creating:"جارٍ إنشاء حسابك…",sending_reset:"جارٍ إرسال الرابط…",google_wait:"جارٍ فتح Google…",
+show_pass:"👁 إظهار كلمة المرور",hide_pass:"🙈 إخفاء كلمة المرور",back_signin:"← عودة لتسجيل الدخول",
+err_pass_match:"كلمتا المرور غير متطابقتين.",err_pass_short:"يجب أن تكون كلمة المرور 8 أحرف على الأقل.",err_email_first:"أدخل بريدك أولًا.",
+err_invalid:"البريد أو كلمة المرور غير صحيحة. جديد هنا؟ أنشئ حسابك أعلاه — أو تابع عبر Google.",
+err_unconfirmed:"أكد بريدك أولًا، ثم سجل الدخول.",err_exists:"هذا البريد لديه حساب بالفعل. سجل الدخول أو استخدم نسيت كلمة المرور.",
+err_rate:"محاولات كثيرة — انتظر دقيقة وحاول مجددًا.",
+conn_slow:"الاتصال بطيء — حاول مجددًا.",save_fail:"تعذر الحفظ — تحقق من تسجيل الدخول وحاول مجددًا.",
+signin_first_save:"سجل الدخول أولًا — حساب Branleash نفسه للبرامج الخمسة."});
+Object.assign(BL_I18N.hi,{connected_soft:"आपके सॉफ़्टवेयर",connected5:"साइन इन · 5 सॉफ़्टवेयर जुड़े",
+login_sub:"आपका अपना Branleash खाता — यहीं साइन इन करें या यहीं नया बनाएं। वही खाता SCMS, SCCMS, GADMS, BMS, CMS और Branleash AI खोलता है।",
+comp_note:"Branleash AI हर सॉफ़्टवेयर के साथ पूरक सेवा है — पैक, एक सॉफ़्टवेयर, ट्रायल या मुफ़्त सेवाएं। अलग AI सदस्यता नहीं है, और लॉक किए गए पेड फ़ीचर सदस्यता तक लॉक रहेंगे।",
+or_divider:"या ईमेल से",tab_signin:"साइन इन",tab_create:"खाता बनाएं",name_label:"आपका नाम",business_label:"व्यवसाय का नाम (वैकल्पिक)",
+confirm_pass:"पासवर्ड फिर से लिखें",pass_hint:"कम से कम 8 अक्षर।",create_btn:"मेरा खाता बनाएं",forgot:"पासवर्ड भूल गए?",
+reset_h:"पासवर्ड रीसेट करें",reset_sub:"खाते वाला ईमेल लिखें — सुरक्षित रीसेट लिंक ईमेल करेंगे। नया पासवर्ड यहीं तय करेंगे।",
+reset_send:"रीसेट लिंक ईमेल करें",reset_sent:"✅ अगर इस ईमेल पर खाता है तो रीसेट लिंक भेज दिया गया है।",
+new_pass:"नया पासवर्ड",set_pass:"नया पासवर्ड तय करें",pass_set:"✅ पासवर्ड अपडेट हो गया…",
+verify_email:"✅ खाता बन गया। सत्यापन ईमेल खोलकर ईमेल की पुष्टि करें, फिर यहीं साइन इन करें।",
+account_ready:"✅ खाता तैयार है…",kyc_note:"साइन-अप के बाद, पहली बार कोई भी सॉफ़्टवेयर खोलने पर व्यवसाय प्रोफ़ाइल (KYC) एक बार पूरा करें। मुफ़्त सेवाएं और Branleash AI तुरंत खुली हैं।",
+signing_in:"साइन इन हो रहा है…",creating:"खाता बन रहा है…",sending_reset:"रीसेट लिंक भेज रहे हैं…",google_wait:"Google खुल रहा है…",
+show_pass:"👁 पासवर्ड दिखाएं",hide_pass:"🙈 पासवर्ड छिपाएं",back_signin:"← साइन इन पर वापस",
+err_pass_match:"दोनों पासवर्ड एक जैसे नहीं हैं।",err_pass_short:"पासवर्ड कम से कम 8 अक्षरों का हो।",err_email_first:"पहले ईमेल लिखें।",
+err_invalid:"ईमेल या पासवर्ड गलत है। नए हैं? ऊपर खाता बनाएं — या Google से जारी रखें।",
+err_unconfirmed:"पहले ईमेल की पुष्टि करें, फिर साइन इन करें।",err_exists:"इस ईमेल पर पहले से खाता है। साइन इन करें या पासवर्ड भूल गए का उपयोग करें।",
+err_rate:"बहुत अधिक प्रयास — एक मिनट बाद फिर कोशिश करें।",
+conn_slow:"कनेक्शन धीमा है — फिर कोशिश करें।",save_fail:"सहेज नहीं सके — साइन इन जांचकर फिर कोशिश करें।",
+signin_first_save:"पहले साइन इन करें — पांचों सॉफ़्टवेयर के लिए वही Branleash खाता है।"});
+
+Object.assign(BL_I18N.ur,{attach_prompt:"اس فائل/تصویر کو دیکھ کر بتائیں کیا کرنا چاہیے",engines_prompt:"سپورٹنگ AI انجنز کی مدد سے میری مہم کی اسکرپٹ اور ڈیزائن بنائیں",fallback_note:"اس زبان میں انٹرفیس لیبل فی الحال انگریزی رہیں گے؛ Branleash AI کے جوابات اور آواز آپ کی منتخب زبان میں ہوں گے۔"});
+Object.assign(BL_I18N.ar,{attach_prompt:"انظر إلى هذا الملف/الصورة وأخبرني ماذا أفعل",engines_prompt:"استخدم محركات الذكاء الاصطناعي الداعمة لصنع نص وتصميم حملتي",fallback_note:"ستبقى تسميات الواجهة بالإنجليزية لهذه اللغة حاليًا؛ ردود Branleash AI والصوت بلغتك المختارة."});
+Object.assign(BL_I18N.hi,{attach_prompt:"इस फ़ाइल/फ़ोटो को देखकर बताएं क्या करना चाहिए",engines_prompt:"सहायक AI इंजनों से मेरे अभियान की स्क्रिप्ट और डिज़ाइन बनाएं",fallback_note:"इस भाषा में इंटरफ़ेस लेबल अभी अंग्रेज़ी रहेंगे; Branleash AI के जवाब और आवाज़ आपकी चुनी भाषा में होंगे।"});
 function blT(key){var code="en";try{code=localStorage.getItem("branleash_lang")||"en"}catch(e){}
   var d=BL_I18N[code]||BL_I18N.en; return d[key]||BL_I18N.en[key]||key;}
 function blApplyI18n(){
@@ -284,7 +417,8 @@ function blApplyI18n(){
     el.placeholder=blT(el.getAttribute("data-i18n-ph"));});
 }
 function blLabels(code){return BL_LABELS[code]||BL_LABELS.en}
-function blApplyLang(code){
+function blApplyLang(code,fromUser){
+  if(!LANGS.some(function(l){return l.code===code}))code="en";
   try{localStorage.setItem("branleash_lang",code)}catch(e){}
   var rtl=["ur","ar","fa","ps"].indexOf(code)>-1;
   document.documentElement.lang=(code==="roman-ur"?"ur":code);
@@ -298,6 +432,8 @@ function blApplyLang(code){
   var top=document.getElementById("blLangTop");
   if(top&&top.value!==code)top.value=code;
   blApplyI18n();
+  try{document.dispatchEvent(new CustomEvent("branleash-lang",{detail:code}))}catch(e){}
+  if(fromUser&&!BL_I18N[code])blToast(blT("fallback_note"));
 }
 function blToast(msg){
   var t=document.getElementById("blToast");
@@ -332,20 +468,21 @@ function blTopActions(){
   var dl=document.createElement("button");dl.type="button";dl.className="bl-dl";dl.id="blInstallTop";
   dl.textContent=blLabels(cur).dl;wrap.appendChild(dl);
   var si=document.createElement("a");si.className="bl-si";si.id="blSignTop";si.href="/login.html";
-  si.textContent=blLabels(cur).si;wrap.appendChild(si);
+  si.textContent=blLabels(cur).si;
+  if(!/\/login\.html$/.test(location.pathname))wrap.appendChild(si); /* login page par duplicate button nahi */
   host.appendChild(wrap);
   /* purane plain "Sign In" nav links chhupa do — ab oopar saaf button hai, duplication nahi */
   Array.prototype.forEach.call(document.querySelectorAll(".topin .nav a"),function(a){
     if(/sign in/i.test(a.textContent))a.style.display="none";});
   var selTop=document.getElementById("blLangTop");
-  if(selTop)selTop.onchange=function(){blApplyLang(selTop.value)};
-  if(existing)existing.addEventListener("change",function(){blApplyLang(existing.value)});
+  if(selTop)selTop.onchange=function(){blApplyLang(selTop.value,true)};
+  if(existing)existing.addEventListener("change",function(){blApplyLang(existing.value,true)});
   blApplyLang(cur);
   var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
   if(standalone){dl.textContent=blLabels(cur).inst;dl.disabled=true}
   dl.onclick=async function(){
     var r=await install();
-    if(r==="accepted"){dl.textContent=blLabels(cur).inst;dl.disabled=true;blToast("✅ Installed — Branleash ab is device par hai. Desktop/home screen icon se kholo.")}
+    if(r==="accepted"){dl.textContent=blLabels(cur).inst;dl.disabled=true;blToast(blLabels(localStorage.getItem("branleash_lang")||"en").done||blLabels("en").done)}
     else blToast(blLabels(cur).manual);
   };
   session().then(function(s){

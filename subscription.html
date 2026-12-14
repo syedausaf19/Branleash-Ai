@@ -44,35 +44,37 @@ PLANS.forEach(function(p){
   "<span>📣 SCMS · 🎬 SCCMS · 🎮 GADMS · 🏢 BMS · 🤝 CMS · ✨ Branleash AI</span>"+
   "<span data-i18n=\"price_note\">"+BranleashOne.t("price_note")+"</span>";
  var b=document.createElement("button");b.className="btn";b.type="button";
- b.textContent="Start 14-day free trial — all five";
+ b.textContent=BranleashOne.t("trial_btn");b.className+=" trialBtn";
  b.onclick=function(){subscribe(p,b);};d.appendChild(b);g.appendChild(d);});
 async function subscribe(plan,btn){
- var msg=document.getElementById("msg");btn.disabled=true;msg.textContent="Starting your pack trial…";
+ var msg=document.getElementById("msg");
+ Array.prototype.forEach.call(document.querySelectorAll(".trialBtn"),function(x){x.disabled=true});
+ msg.textContent=BranleashOne.t("sub_starting");
  try{
   var s=await BranleashOne.session();
-  if(!s){location.href="/login.html";return;}
+  if(!s){location.href="/login.html?next=/subscription.html";return;}
   var bid=await BranleashOne.businessId();
-  if(!bid)throw new Error("Business profile nahi mila — pehle SCMS me sign up / KYC complete karein.");
+  if(!bid)throw new Error(BranleashOne.t("sub_no_business"));
   var sb=await BranleashOne.client();
   var ex=await sb.from("branleash_pack_subscriptions").select("plan,status,expires_at").eq("business_id",bid).limit(1);
   if(ex.data&&ex.data[0]){
-    if(ex.data[0].status==="active")throw new Error("Pack pehle se active hai — home se softwares kholein.");
+    if(ex.data[0].status==="active")throw new Error(BranleashOne.t("sub_active"));
     if(ex.data[0].expires_at&&ex.data[0].expires_at>new Date().toISOString())
-      throw new Error("Trial pehle se chal raha hai — home se softwares kholein, trial dobara start nahi hota.");
-    throw new Error("Trial pehle use ho chuka hai — paid pack payment connection ke baad milega, free services ab bhi open hain.");
+      throw new Error(BranleashOne.t("sub_trial_running"));
+    throw new Error(BranleashOne.t("sub_trial_used"));
   }
   var exp=new Date(Date.now()+14*864e5).toISOString();
   var r=await sb.from("branleash_pack_subscriptions")
     .upsert({business_id:bid,plan:plan.id,billing_cycle:document.getElementById("cycle").value,
              status:"trial",expires_at:exp},{onConflict:"business_id"});
-  if(r.error)throw new Error(r.error.message+" — run branleash-ai-v2.sql in Supabase once.");
+  if(r.error)throw new Error(BranleashOne.t("sub_fail"));
   /* Existing lock system reads per-software rows: a pack trial opens all five. */
   var rows=Object.keys(BranleashOne.apps).map(function(k){
     return {business_id:bid,app:k,plan:plan.id,status:"trial",expires_at:exp};});
   var q=await sb.from("software_subscriptions").upsert(rows,{onConflict:"business_id,app"});
-  if(q.error)throw new Error(q.error.message+" — run branleash-link-subscription-v1.sql in Supabase once.");
-  msg.textContent="✅ "+plan.name+" trial active — all five softwares open for 14 days. No card charged.";
+  if(q.error)throw new Error(BranleashOne.t("sub_fail"));
+  msg.textContent="✅ "+plan.name+" "+BranleashOne.t("sub_trial_ok");
   setTimeout(function(){location.href="/home.html";},900);
- }catch(e){msg.textContent="❌ "+(e.message||e);btn.disabled=false;}
+ }catch(e){msg.textContent="❌ "+(e.message||e);Array.prototype.forEach.call(document.querySelectorAll(".trialBtn"),function(x){x.disabled=false});}
 }
 </script></body></html>

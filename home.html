@@ -36,19 +36,21 @@ function render(acc){
   var open=acc.apps[k];
   var el=document.createElement("a");el.className="card";el.href=BranleashOne.appUrl(k,"dashboard");
   el.innerHTML="<span class='ic'>"+a.icon+"</span><b>"+a.name+"</b><span>"+a.full+"</span>"+
-   (open?"<span class='badge'>● Subscribed — open</span>":"<span class='badge free'>Free services open</span><span class='badge lock'>🔒 Paid features locked</span>")+
+   (open?"<span class='badge'>"+BranleashOne.t("subscribed_open")+"</span>":"<span class='badge free'>"+BranleashOne.t("free_open")+"</span><span class='badge lock'>"+BranleashOne.t("paid_locked")+"</span>")+
    "<span>"+a.free.join(" · ")+"</span>";
   g.appendChild(el);});
  var ai=document.createElement("a");ai.className="card";ai.href="/ai.html";
- ai.innerHTML="<span class='ic'>✨</span><b>Branleash AI</b><span>Chat and command any software — like talking to Muse or ChatGPT.</span><span class='badge'>● Always here</span>";
+ ai.innerHTML="<span class='ic'>✨</span><b>Branleash AI</b><span>"+BranleashOne.t("ai_card_sub")+"</span><span class='badge'>"+BranleashOne.t("always_here")+"</span>";
  g.appendChild(ai);
  $("freeList").innerHTML=Object.keys(BranleashOne.apps).map(function(k){
    return "<p><b>"+k+":</b> "+BranleashOne.apps[k].free.join(", ")+"</p>";}).join("");
- $("planPill").textContent = acc.pack ? ("Pack subscription active"+(acc.packPlan?" — "+acc.packPlan:"")+" · all five open")
-   : acc.signedIn ? "Signed in · free services open · pack not active yet" : "Free services open · sign in for your business data";
- if(!acc.tablesReady && acc.signedIn) $("msg").textContent="Owner note: run branleash-ai-v2.sql in Supabase once so pack access can be read.";
+ $("planPill").textContent = acc.pack ? (BranleashOne.t("pack_active")+(acc.packPlan?" — "+acc.packPlan:"")+" · "+BranleashOne.t("all_five_open"))
+   : acc.signedIn ? BranleashOne.t("signed_free") : BranleashOne.t("free_signin");
+ window.__lastAcc=acc;
 }
 render({pack:false,packPlan:null,apps:{},signedIn:false,tablesReady:true});
 BranleashOne.access().then(render).catch(function(){});
-BranleashOne.session().then(function(s){if(s)$("hello").removeAttribute("data-i18n"),$("hello").textContent="Welcome back — which software today?";});
+BranleashOne.session().then(function(s){if(s){$("hello").removeAttribute("data-i18n");$("hello").textContent=BranleashOne.t("welcome_back");}});
+document.addEventListener("branleash-lang",function(){if(window.__lastAcc)render(window.__lastAcc);
+ if(!$("hello").hasAttribute("data-i18n"))$("hello").textContent=BranleashOne.t("welcome_back");});
 </script></body></html>

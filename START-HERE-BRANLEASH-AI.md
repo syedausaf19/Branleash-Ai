@@ -1,4 +1,29 @@
-# Branleash AI v6 — Start Here (14 Dec 2026)
+# Branleash AI v7 — Start Here (14 Dec 2026)
+
+## v7 — account yahin banta hai (customer complaint fix)
+- Sign-in page par ab sab se pehle **Continue with Google** hai — customer
+  apni Gmail se yahin login karega, naya ho to account khud ban jayega.
+- Email se **Create Account bhi yahin** hai (naam, business, password +
+  strength bar, verification email), aur **Forgot password / reset bhi
+  yahin** — SCMS jaane ka koi message nahi raha.
+- Branleash AI complementary hai har software ke saath (pack / single /
+  trial / free) — alag AI subscription nahi, locked paid locked rahega.
+  Ye copy login page par saaf likhi hai.
+- English mode me Roman Urdu leak band (install message, errors, guide,
+  knowledge, subscription); Roman sirf Roman Urdu select karne par.
+  Baaki 10 languages me interface English fallback hai aur select karne
+  par ye sach bata diya jata hai; AI jawab/voice selected language me.
+- "Connected — 5 softwares" fake label hata: ab "Signed in · 5 softwares
+  linked" / "Your softwares" — jo sach hai wahi.
+- SQL naya nahi. `branleash-ai-v6.sql` (trial guard) agar abhi tak run
+  nahi hua to Supabase SQL Editor me aik dafa Run kar do.
+- **Zaroori check (owner):** Supabase → Authentication → URL Configuration
+  → Redirect URLs me `https://branleash-ai.vercel.app/**` lazmi ho, warna
+  Google login / email verification / password reset wapas nahi aayega.
+  Ye check abhi confirm nahi — upload ke baad Google se login test karo.
+- Upload: GitHub repo `Branleash-Ai` → saari files flat → Commit.
+  Vercel project `branleash-ai` khud deploy karega. Verify: sw.js me
+  `branleash-ai-v7`.
 
 One download, one login, one pack subscription — paanchon softwares
 (SCMS, SCCMS, GADMS, BMS, CMS) + Branleash AI, jo har software ke har
@@ -29,14 +54,14 @@ command par kaam karwata hai.
 ## Upload order
 1. SQL naya nahi hai — `branleash-ai-v2.sql` pehle run ho chuka ho to
    dobara zaroorat nahi (na ho to Supabase SQL Editor me aik dafa Run).
-2. GitHub repo `branleash` → is zip ki saari files flat upload → Commit.
-3. Vercel team `locmedic` → project `branleash` deploy (pehle se ho to
+2. GitHub repo `Branleash-Ai` → is zip ki saari files flat upload → Commit.
+3. Vercel team `locmedic` → project `branleash-ai` deploy (pehle se ho to
    upload par khud deploy ho jayega).
 4. Supabase → Authentication → URL Configuration → Redirect URLs me
-   Vercel address `/**` add karo (maslan `https://branleash.vercel.app/**`).
+   Vercel address `/**` add karo (maslan `https://branleash-ai.vercel.app/**`).
 5. Site khol kar Install karo, login karke Branleash AI test karo:
    "Eid post banao aur Friday publish karo, leads follow up karo".
-   "done" bolo — backend sw.js verify hoga (`branleash-ai-v6`).
+   "done" bolo — backend sw.js verify hoga (`branleash-ai-v7`).
 
 ## Rule
 AI naukar hai, malik nahi: sending / publishing / spending hamesha

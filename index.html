@@ -16,7 +16,7 @@
 <section class="hero">
 <span class="pill" data-i18n="hero_pill">One download · One account · One subscription</span>
 <h1 data-i18n="hero_h">Five softwares. One window. One command.</h1>
-<p>Download Branleash once, sign in once, and choose your software — marketing, content, game &amp; app, business management and customers. Or simply tell <b>Branleash AI</b> what to do, like chatting here, and approve before anything is sent or spent.</p>
+<p data-i18n="hero_p">Download Branleash once, sign in once, and choose your software — marketing, content, game &amp; app, business management and customers. Or simply tell <b>Branleash AI</b> what to do, like chatting here, and approve before anything is sent or spent.</p>
 <p><a class="btn ghost" href="/ai.html" data-i18n="talk_ai">✨ Talk to Branleash AI</a>
 <a class="btn ghost" href="/home.html" data-i18n="open_soft">Open softwares</a></p>
 <p id="installMsg" role="status"></p>
@@ -46,6 +46,6 @@
 var g=document.getElementById("apps");
 Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
  var el=document.createElement("a");el.className="card";el.href="/home.html";
- el.innerHTML="<span class='ic'>"+a.icon+"</span><b>"+a.name+"</b><span>"+a.full+"</span><span class='badge free'>Free services inside</span>";
+ el.innerHTML="<span class='ic'>"+a.icon+"</span><b>"+a.name+"</b><span>"+a.full+"</span><span class='badge free'>"+BranleashOne.t("free_inside")+"</span>";
  g.appendChild(el);});
 </script></body></html>

@@ -35,7 +35,7 @@ kar ke credibility, phir launch par customer trust.
 
 ## Files
 
-- `finalize-branleash-ai-v2.zip` — 19 flat files, naya repo **`branleash`**
+- `finalize-branleash-ai-v2.zip` — 19 flat files, repo **`Branleash-Ai`**
   (index, login, home chooser, ai chat, subscription pack, guide,
   manifest/sw/icons — one download PWA).
 - `branleash-ai-v2.sql` — pack subscriptions + AI commands tables, RLS
@@ -48,11 +48,11 @@ kar ke credibility, phir launch par customer trust.
    Run, phir SCMS v127 / SCCMS v33 (do hisso me) / GADMS v12 / BMS v9 /
    CMS v9 upload (ye paanchon live verify ho chuke hain) + BMS/CMS Vercel deploy. Purane v125/v126 waghera SKIP.
 2. Supabase SQL Editor me `branleash-ai-v2.sql` Run (aik dafa).
-3. GitHub naya private repo `branleash` → zip files flat upload → Commit.
+3. GitHub repo `Branleash-Ai` → zip files flat upload → Commit.
 4. Vercel team `locmedic` → Import `branleash` → project naam chota
    `branleash` → Deploy.
 5. Supabase → Authentication → URL Configuration → Redirect URLs me
-   `https://branleash.vercel.app/**` add (agar Vercel address alag aaye
+   `https://branleash-ai.vercel.app/**` add (agar Vercel address alag aaye
    to wahi address). Site URL waisa hi rehne dein.
 6. Site khol kar **Download/Install** karein, login kar ke chooser +
    Branleash AI test karein. "done" kahein — backend sw.js verify hoga
