@@ -13,7 +13,7 @@ record Create/Publish/Report, status sach (Draft ready / Waiting your
 approval / Handed to SCMS; Published sirf asal confirmation par —
 default kabhi nahi), locked = explain only + Subscribe, handoff band.
 Duplicate Install/Sign In khatam (aik set).
-Performance: sw.js branleash-ai-v13 — HTML network-first, static
+Performance: sw.js branleash-ai-v14 — HTML network-first, static
 stale-while-revalidate, preconnect supabase+cdn, FB SDK lazy click par,
 knowledge file sirf ai/knowledge pages par. Contrast behtar, theme
 har page, English UI. SQL naya nahi. 24 flat files.

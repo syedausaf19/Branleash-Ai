@@ -64,9 +64,10 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <p class="muted" id="mcpMsg" role="status"></p>
 <ol class="muted" style="line-height:1.7">
 <li>Generate your own <b>brl_live_</b> API key below, on this page. Never share your key in chat or with anyone.</li>
-<li>In Claude: Settings → Connectors → Add custom connector → paste the MCP URL above → add header <b>Authorization: Bearer</b> with your key.</li>
+<li>In Claude: Settings → Connectors → Add custom connector → paste the MCP URL above → add extra header <b>x-api-key</b> and paste your full key as its value (57 characters, starts with brl_live_).</li>
 <li>Ask Claude to read your softwares or draft work; approve inside Branleash before anything is sent or spent.</li>
 <li>Revoke the key anytime below to disconnect instantly.</li>
+<li><b>Changing your key?</b> Delete the old connector in your AI app and add it again with the new key — disconnect/reconnect keeps the old key. After generating, do not press Generate again, or this key is revoked.</li>
 </ol>
 <h3 style="margin:18px 0 4px">🔑 Your API key — generate here in Branleash AI</h3>
 <p class="muted">Only the key's hash is saved on the server; the full key is shown once, with a copy button. Generating a new key revokes the old one. Revoke here anytime. Spending and sending always need your own approval — no key can do that alone.</p>
@@ -427,6 +428,7 @@ $("apiKeyGen").onclick=async function(){
  if($("permCampaigns").checked)perms.push("create campaigns");
  if($("permApprove").checked)perms.push("approve plans");
  if(!perms.length){say("Choose at least one permission for the key.");return}
+ if(!confirm("Generate a new key? Your old key stops working immediately, and any AI connector using it must be deleted and added again with the new key."))return;
  var bytes=new Uint8Array(24);crypto.getRandomValues(bytes);
  var key="brl_live_"+Array.prototype.map.call(bytes,function(b){return b.toString(16).padStart(2,"0")}).join("");
  var rec={hash:await sha256(key),prefix:key.slice(0,16),created:new Date().toISOString(),permissions:perms};
@@ -434,10 +436,12 @@ $("apiKeyGen").onclick=async function(){
   await sb.from("api_keys").update({revoked:true}).eq("business_id",c.bid).eq("revoked",false);
   var r=await sb.from("api_keys").insert([{business_id:c.bid,key_hash:rec.hash,prefix:rec.prefix,permissions:perms}]);
   if(r.error)throw r.error;
+  var v=await sb.from("api_keys").select("key_hash,revoked").eq("key_hash",rec.hash).maybeSingle();
+  if(v.error||!v.data||v.data.revoked)throw new Error("verify failed");
  }catch(e){say("Key could not be saved on the server, so it was not created. Please try again in a moment.");return}
  try{localStorage.setItem("lm_api_key",JSON.stringify(rec))}catch(e){}
  $("apiKeyValue").textContent=key;$("apiKeyBox").style.display="block";apiKeyStatus();
- say("✅ API key generated here in Branleash AI and saved securely. Copy it now — it will not be shown again.")};
+ say("✅ API key generated and verified on the server. Copy the full 57-character key now, delete any old connector in your AI app, and add it again with this key. Do not press Generate again.")};
 $("apiKeyCopy").onclick=function(){
  var v=$("apiKeyValue").textContent;
  if(navigator.clipboard)navigator.clipboard.writeText(v);

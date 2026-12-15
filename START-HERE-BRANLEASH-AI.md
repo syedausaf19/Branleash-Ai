@@ -41,7 +41,7 @@
 - Halki text ka contrast behtar, theme har page, English UI me mixing
   nahi. SQL naya nahi.
 - Upload: GitHub repo `Branleash-Ai` → saari files flat → Commit.
-  Verify: sw.js me `branleash-ai-v13`, phir Integrations khol kar har
+  Verify: sw.js me `branleash-ai-v14`, phir Integrations khol kar har
   Connect yahin test karo (SCMS page nahi khulna chahiye), API key
   Generate yahin, ai.html me Reports + aik command approve karke work
   record dekho, "done" bolo.
@@ -76,7 +76,7 @@
 - Search filter, dark/light, language selector (en/roman/ur/ar/hi headings,
   baaki English fallback), mobile layout. SQL naya nahi.
 - Upload: GitHub repo `Branleash-Ai` → saari files flat → Commit.
-  Verify: sw.js me `branleash-ai-v13`, phir site par Integrations khol kar
+  Verify: sw.js me `branleash-ai-v14`, phir site par Integrations khol kar
   Connect buttons + Copy URL test karo, "done" bolo.
 
 ## v8 — account yahin banta hai (customer complaint fix)
@@ -102,7 +102,7 @@
   Ye check abhi confirm nahi — upload ke baad Google se login test karo.
 - Upload: GitHub repo `Branleash-Ai` → saari files flat → Commit.
   Vercel project `branleash-ai` khud deploy karega. Verify: sw.js me
-  `branleash-ai-v13`.
+  `branleash-ai-v14`.
 
 One download, one login, one pack subscription — paanchon softwares
 (SCMS, SCCMS, GADMS, BMS, CMS) + Branleash AI, jo har software ke har
@@ -140,7 +140,7 @@ command par kaam karwata hai.
    Vercel address `/**` add karo (maslan `https://branleash-ai.vercel.app/**`).
 5. Site khol kar Install karo, login karke Branleash AI test karo:
    "Eid post banao aur Friday publish karo, leads follow up karo".
-   "done" bolo — backend sw.js verify hoga (`branleash-ai-v13`).
+   "done" bolo — backend sw.js verify hoga (`branleash-ai-v14`).
 
 ## Rule
 AI naukar hai, malik nahi: sending / publishing / spending hamesha
@@ -168,4 +168,4 @@ drawer (permanent panel khatam), composer drag-drop/paste-image/target
 chip, markdown headings/tables/code-copy/safe links, thinking elapsed,
 scroll-to-bottom, toast, offline banner, draft autosave, dark auto.
 Chat engine v8 wala hi (integrated AI first, Groq fallback, instant local).
-SQL naya nahi. Verify sw.js `branleash-ai-v13`.
+SQL naya nahi. Verify sw.js `branleash-ai-v14`.
