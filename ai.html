@@ -170,6 +170,11 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 .stage{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
 .stage .n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:12.5px}
 .stage small{color:var(--muted);display:block}.stage .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.billpop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}.billcard{background:var(--card);color:var(--ink,#111);border-radius:18px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.3)}.billcard h3{margin:0 0 6px}.billrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.billrow b{text-align:right}.apprcard{border:1px solid var(--green);border-radius:15px;padding:14px;margin-bottom:12px;background:var(--card)}
+.apprcard h5{margin:0 0 4px;font-size:15px}.apprcard .meta{color:var(--muted);font-size:13px;line-height:1.55}
+.calcbox{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.7;margin-top:9px}
+.calcbox b{float:right}.warnline{color:#b45309;font-weight:700;font-size:13px;margin-top:8px;line-height:1.55}
+body.dark .warnline{color:#fcd34d}
 .draftbox{background:var(--soft);border-radius:12px;padding:11px 13px;white-space:pre-wrap;font-size:13.5px;line-height:1.55;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
@@ -230,7 +235,7 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 <button class="cbtn" id="micBtn" type="button" aria-label="Voice command" title="Voice command">🎤</button>
 <button class="send" id="sendBtn" type="button" aria-label="Send" title="Send (Enter)">↑</button>
 </div></div>
-<p class="note" id="note">Branleash AI is your servant, not your master — nothing is sent, published or spent without your approval after full calculation.</p>
+<p class="note" id="note">One command, one flow — approval only twice: the total bill at the start (paid work only), and content + payment together at the end. Free work runs straight, no popup.</p>
 </div>
 </main>
 </div>
@@ -243,9 +248,9 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 <h4>Your softwares</h4><div id="drawerApps"></div>
 <h4>Today's work</h4><div id="taskList"></div>
 <h4>Trust</h4>
-<div class="task">✅<div><b>Approval first</b><small>Full calculation before sending / spending</small></div></div>
+<div class="task">✅<div><b>Approval only twice</b><small>Total bill at start (paid only) · content + payment at end</small></div></div>
 <div class="task">🔒<div><b>Opt-in only</b><small>No bulk DM, ever</small></div></div>
-<div class="task">🌐<div><b>15 languages</b><small>Chat + voice, RTL included</small></div></div>
+<div class="task">🌐<div><b>15 languages</b><small>Interface + chat + voice, RTL included. Command in any other language — reply in that language, interface stays in yours.</small></div></div>
 <div style="margin-top:18px;display:flex;gap:9px;flex-wrap:wrap">
 <a class="btn ghost" href="/home.html">All softwares</a>
 <a class="btn ghost" href="/integrations.html">🔌 Integrations</a>
@@ -255,8 +260,12 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 <aside class="drawer" id="workDrawer" aria-label="Work pipeline and reports">
 <div style="display:flex;align-items:flex-start;gap:10px">
 <div><h3>📊 Work pipeline &amp; Reports</h3>
-<p class="sub">Creator → worker → executor. Every approved command becomes a work record here: <b>1 Create</b> (Branleash AI prepares the draft/plan; SCCMS tools hand off only if subscribed), <b>2 Publish</b> (channel plan handed to SCMS; approval + full calculation first; a channel that is not live stays Coming Soon — never a fake publish), <b>3 Report</b> (what was made, where it goes, result, and cost — actual cost is shown only when really known).</p></div>
+<p class="sub">Creator → worker → executor, one flow. Approval only twice: <b>total bill popup at the start</b> (paid services only — free work runs straight) and <b>content + payment approval together at the end</b>. Draft, design, plan and handoff steps in between need no approval. A channel that is not live stays Coming Soon — never a fake publish.</p></div>
 <button class="iconbtn" id="workClose" type="button" aria-label="Close" style="margin-left:auto">✕</button></div>
+<h4>🏁 Final approval — content + payment, one place</h4>
+<p class="sub">Work your connected AI (Claude / ChatGPT) prepared appears here for the one end approval: check the content and the total bill together, approve once. Sending still happens only on a live channel — never fake.</p>
+<div id="approvalList"><div class="task">⏳<div><b>Loading approvals…</b></div></div></div>
+<button class="btn ghost" type="button" id="approvalRefresh">↻ Refresh approvals</button>
 <h4>Your work records</h4><div id="workList"></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
@@ -573,36 +582,101 @@ function planCard(b,plan,prompt,msgRef){
   open.href=BranleashOne.appUrl(c.app,c.page);open.target="_blank";open.rel="noopener";open.dataset.app=c.app;open.className="btn ghost plan-open";
   row.appendChild(open);p.appendChild(row);b.appendChild(p);});
  var lockNote=document.createElement("div");lockNote.className="plan";lockNote.style.display="none";b.appendChild(lockNote);
+ /* v16 one-command flow: approval only twice.
+    Paid work -> total bill popup at start, Approve = proceed.
+    Free work -> no popup, runs straight. Middle steps: no approval.
+    End: content + payment approval together in Work & Reports. */
+ var paidSteps=chain.filter(function(c){return ["send","spend","publish"].indexOf(c.approval)>-1});
  var row2=document.createElement("div");row2.className="row";row2.style.marginTop="14px";
- row2.style.display="flex";row2.style.gap="9px";row2.style.flexWrap="wrap";
- var ok=document.createElement("button");ok.className="btn";ok.type="button";
- ok.textContent="✓ "+T("approve").replace("{apps}",chain.map(function(c){return c.app}).join(" → "));
- var no=document.createElement("button");no.className="btn ghost";no.type="button";no.textContent=T("cancel");
- if(msgRef&&msgRef.approved){ok.disabled=true;ok.textContent="✓ "+T("sent_hub");no.disabled=true}
- ok.onclick=async function(){if(msgRef&&msgRef.approved)return;ok.disabled=true;ok.textContent=T("sending");
-  try{await BranleashOne.saveCommand(plan,prompt);
+ row2.style.display="flex";row2.style.gap="9px";row2.style.flexWrap="wrap";row2.style.alignItems="center";
+ var flow=document.createElement("span");flow.style.fontWeight="700";row2.appendChild(flow);
+ b.appendChild(row2);scrollDown(true);
+ function proceed(){
+  if(msgRef&&(msgRef.approved||msgRef.flowStarted))return;
+  if(msgRef){msgRef.flowStarted=true;saveChats()}
+  flow.textContent="⏳ Kaam flow me hai — draft, design aur handoff bina rukay…";
+  BranleashOne.saveCommand(plan,prompt).then(function(){
    if(msgRef){msgRef.approved=true;saveChats()}
-   ok.textContent="✓ "+T("sent_hub");no.disabled=true;
+   flow.textContent="✅ "+T("sent_hub")+" — end me content + payment approval aik hi jagah (Work & Reports).";
    addTask(chain.map(function(c){return curLang()==="roman-ur"?c.title:(c.titleEn||c.title)}).join(" → "),T("hub_wait"));
    createWorkRecord(plan,prompt,chain);
-   var msg=T("done_msg").replace("{apps}",chain.map(function(c){return c.app}).join(", "));
+   var msg="Kaam shuru ho gaya hai — beech ke steps bina approval chalenge. Khatam par content aur total bill aik saath Work & Reports me approve karna hoga.";
    pushMsg("ai",msg);bubble("ai",msg);speak(msg);
-  }catch(e){ok.disabled=false;ok.textContent=T("approve_retry");
-   bubble("ai",/^LOCKED:/.test(String(e.message||e))?("🔒 "+String(e.message).slice(7)+" — subscription needed to operate. I can explain it, but operation is locked. Subscribe from One subscription pack."):/sign in/i.test(String(e.message||e))?T("signin_first"):"⚠️ "+String(e.message||e))}};
- no.onclick=function(){row2.remove();bubble("ai",T("cancelled"))};
- row2.appendChild(ok);row2.appendChild(no);b.appendChild(row2);scrollDown(true);
+  }).catch(function(e){
+   if(msgRef){msgRef.flowStarted=false;saveChats()}
+   flow.textContent="";
+   bubble("ai",/^LOCKED:/.test(String(e.message||e))?("🔒 "+String(e.message).slice(7)+" — subscription needed to operate. I can explain it, but operation is locked. Subscribe from One subscription pack."):/sign in/i.test(String(e.message||e))?T("signin_first"):"⚠️ "+String(e.message||e));
+   showStart();});
+ }
+ function showStart(){
+  row2.querySelectorAll("button").forEach(function(x){x.remove()});
+  if(msgRef&&msgRef.approved){flow.textContent="✅ "+T("sent_hub");return}
+  if(!paidSteps.length){flow.textContent="🆓 Free kaam — bina bill popup seedha chal raha hai…";proceed();return}
+  flow.textContent="🧾 Paid service hai — pehle total bill dekho, phir kaam proceed hoga.";
+  var billBtn=document.createElement("button");billBtn.className="btn";billBtn.type="button";
+  billBtn.textContent="🧾 Total bill dekho";
+  billBtn.onclick=function(){showBillPopup(chain,paidSteps,proceed)};
+  row2.appendChild(billBtn);
+ }
  getAccess().then(function(acc){
-  if(!acc||!acc.signedIn)return;
-  var locked=chain.map(function(c){return c.app}).filter(function(a,i,arr){return BranleashOne.apps[a]&&!acc.apps[a]&&arr.indexOf(a)===i});
-  if(!locked.length)return;
-  ok.disabled=true;ok.textContent="🔒 "+locked.join(", ")+" — subscription needed";
-  b.querySelectorAll(".plan-open").forEach(function(a){
-   if(locked.indexOf(a.dataset.app)>-1){a.href="/subscription.html";a.removeAttribute("target");
-    a.textContent="🔒 "+a.dataset.app+" — Subscribe to operate";}});
-  lockNote.style.display="block";
-  lockNote.innerHTML="<b>🔒 "+esc(locked.join(", "))+"</b> — I can explain this software, its guide and pricing, but I can operate only the software you are subscribed to. Subscribe to unlock operation. "+
-   '<a class="btn" href="/subscription.html">Subscribe</a>';
- });}
+  if(acc&&acc.signedIn){
+   var locked=chain.map(function(c){return c.app}).filter(function(a,i,arr){return BranleashOne.apps[a]&&!acc.apps[a]&&arr.indexOf(a)===i});
+   if(locked.length){
+    flow.textContent="🔒 "+locked.join(", ")+" — subscription needed to operate";
+    b.querySelectorAll(".plan-open").forEach(function(a){
+     if(locked.indexOf(a.dataset.app)>-1){a.href="/subscription.html";a.removeAttribute("target");
+      a.textContent="🔒 "+a.dataset.app+" — Subscribe to operate";}});
+    lockNote.style.display="block";
+    lockNote.innerHTML="<b>🔒 "+esc(locked.join(", "))+"</b> — I can explain this software, its guide and pricing, but I can operate only the software you are subscribed to. Subscribe to unlock operation. "+
+     '<a class="btn" href="/subscription.html">Subscribe</a>';
+    return;
+   }
+  }
+  showStart();
+ });
+}
+async function showBillPopup(chain,paidSteps,onApprove){
+ var pop=document.createElement("div");pop.className="billpop";
+ pop.innerHTML='<div class="billcard"><h3>🧾 Total bill — paid services</h3>'+
+  '<p class="sub">Ye is command ki poori calculation hai. Approve karte hi kaam aik flow me proceed hoga — beech me koi approval nahi. End me content + payment approval aik saath hoga, aur approved total se zyada charge nahi hoga.</p>'+
+  '<div class="billrows">⏳ Calculation ho rahi hai…</div>'+
+  '<div class="row" style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">'+
+  '<button class="btn" type="button" data-bill-ok disabled>✅ Approve bill — kaam proceed karo</button>'+
+  '<button class="btn ghost" type="button" data-bill-no>Cancel</button></div></div>';
+ document.body.appendChild(pop);
+ pop.querySelector("[data-bill-no]").onclick=function(){pop.remove()};
+ pop.addEventListener("click",function(e){if(e.target===pop)pop.remove()});
+ var wallet=null,fit=null,waRate=0.06;
+ try{
+  var sb=await BranleashOne.client();var bid=await BranleashOne.businessId();
+  if(bid){
+   var br=await sb.from("businesses").select("wallet_balance,billing_mode").eq("id",bid).maybeSingle();
+   if(br.data){wallet=parseFloat(br.data.wallet_balance)||0;if(br.data.billing_mode==="free")waRate=0}
+   var kr=await sb.from("contacts").select("phone").eq("business_id",bid).eq("opt_in",true).limit(10000);
+   fit=(kr.data||[]).filter(function(c){return !!c.phone}).length;
+   var sr=await sb.from("settings").select("*").eq("key","whatsapp_rate_usd").maybeSingle();
+   if(sr.data&&parseFloat(sr.data.value))waRate=parseFloat(sr.data.value);
+  }
+ }catch(e){}
+ var total=0,rows="";
+ chain.forEach(function(c){
+  var paid=["send","spend","publish"].indexOf(c.approval)>-1;
+  var amt=null,label;
+  if(!paid){label="Free — included"}
+  else if(c.approval==="send"&&fit!=null){amt=fit*waRate;label=fit+" opt-in × "+money(waRate)+" = "+money(amt)+" (estimate)"}
+  else if(c.approval==="publish"){label="Channel publish — rate end bill me, approved total se zyada nahi"}
+  else{label="Credits — rate owner-set, exact end bill me, approved total se zyada nahi"}
+  if(amt!=null)total+=amt;
+  rows+='<div class="billrow"><span>'+esc(c.app)+" — "+esc(c.titleEn||c.title)+'</span><b>'+esc(label)+"</b></div>";
+ });
+ rows+='<div class="billrow"><span><b>Estimated total (known charges)</b></span><b>'+money(total)+"</b></div>";
+ if(wallet!=null)rows+='<div class="billrow"><span>👛 Wallet</span><b>'+money(wallet)+'</b></div>'+
+  '<div class="billrow"><span>👛 Wallet after (estimate)</span><b>'+money(wallet-total)+"</b></div>";
+ rows+='<p class="sub" style="margin-top:10px">Payment abhi nahi katega. End me content dekh kar content + payment aik saath approve karoge — tabhi charge hoga, wo bhi sirf jab kaam asal me chale (live channel par).</p>';
+ pop.querySelector(".billrows").innerHTML=rows;
+ var ok=pop.querySelector("[data-bill-ok]");ok.disabled=false;
+ ok.onclick=function(){pop.remove();onApprove()};
+}
 /* ---------- v13 work pipeline + reports (creator/worker/executor) ---------- */
 function workRecords(){try{return JSON.parse(localStorage.getItem("branleash_ai_work")||"[]")}catch(e){return[]}}
 function saveWork(r){try{localStorage.setItem("branleash_ai_work",JSON.stringify(r.slice(0,50)))}catch(e){}}
@@ -611,17 +685,112 @@ function createWorkRecord(plan,prompt,chain){
  var titles=chain.map(function(c){return c.titleEn||c.title});
  var draft="Draft prepared by Branleash AI for: \u201C"+String(prompt||"").slice(0,220)+"\u201D\n"+
   "Plan: "+chain.map(function(c,i){return (i+1)+") "+c.app+" — "+(c.titleEn||c.title)}).join("  ")+"\n"+
-  "Next: finish the design/content in SCCMS if subscribed, then publish through SCMS after your approval and the full calculation.";
+  "Next: design/content aur handoff aik flow me — beech me approval nahi. End me content + payment approval aik saath.";
  var rec={id:"w"+Date.now(),ts:Date.now(),prompt:String(prompt||"").slice(0,400),apps:apps,titles:titles,
   draft:draft,status:apps.indexOf("SCMS")>-1?"Handed to SCMS":"Draft ready",
-  publish:apps.indexOf("SCMS")>-1?"Waiting your approval":"Waiting your approval",
+  publish:"End approval: content + payment aik saath (Work & Reports)",
   result:"Not published yet — no publish confirmation received.",
-  cost:"Estimate shown in SCMS before approval; actual cost unknown until it really runs."};
+  cost:"Total bill start me approve hua; payment end approval par, sirf asal run par."};
  var r=workRecords();r.unshift(rec);saveWork(r);renderWork();
  toast("📊 Work record created — see Work & Reports");}
+
+/* ---------- v15 server approvals: MCP drafts (ai_approvals) ---------- */
+var apprCache={};
+function money(n){return "$"+(Math.round((+n||0)*100)/100).toFixed(2)}
+function srcLabel(src){return src==="mcp"?"Your connected AI via MCP (e.g. Claude / ChatGPT)":(src||"Your AI")}
+async function loadServerApprovals(){
+ var box=$("approvalList");if(!box)return;
+ box.innerHTML='<div class="task">⏳<div><b>Loading approvals…</b></div></div>';
+ try{
+  var sb=await BranleashOne.client();
+  var sess=await BranleashOne.session();
+  if(!sess){box.innerHTML='<div class="task">🔐<div><b>Sign in to see approvals</b><small>Your AI drafts wait here after sign-in — one account, same business.</small></div></div>';return}
+  var bid=await BranleashOne.businessId();
+  if(!bid){box.innerHTML='<div class="task">⚠️<div><b>Business not found</b><small>Complete your business profile first, then refresh.</small></div></div>';return}
+  var r=await sb.from("ai_approvals").select("*").eq("business_id",bid).eq("status","pending").order("created_at",{ascending:false}).limit(20);
+  if(r.error)throw r.error;
+  var list=r.data||[];
+  if(!list.length){box.innerHTML='<div class="task">✅<div><b>No approvals waiting</b><small>When your connected AI makes a draft, it will appear here for your approval.</small></div></div>';return}
+  /* campaigns + business wallet + opt-in contacts + rates (SCMS calculation pattern) */
+  var refIds=list.map(function(a){return a.ref_id}).filter(Boolean);
+  var camps={};
+  if(refIds.length){var cr=await sb.from("campaigns").select("*").in("id",refIds);(cr.data||[]).forEach(function(c){camps[c.id]=c})}
+  var biz=null;try{var br=await sb.from("businesses").select("*").eq("id",bid).maybeSingle();biz=br.data}catch(e){}
+  var contacts=[];try{var kr=await sb.from("contacts").select("phone,email,opt_in").eq("business_id",bid).eq("opt_in",true).limit(10000);contacts=kr.data||[]}catch(e){}
+  var rates={whatsapp:0.06,sms:0.01,email:0.002,messenger:0},countryRates={},costRates={},markup=0;
+  try{var sr=await sb.from("settings").select("*").in("key",["whatsapp_rate_usd","sms_rate_usd","email_rate_usd","country_rates","cost_rates","markup_percent"]);
+   (sr.data||[]).forEach(function(x){
+    if(x.key==="whatsapp_rate_usd")rates.whatsapp=parseFloat(x.value)||rates.whatsapp;
+    if(x.key==="sms_rate_usd")rates.sms=parseFloat(x.value)||rates.sms;
+    if(x.key==="email_rate_usd")rates.email=parseFloat(x.value)||rates.email;
+    if(x.key==="country_rates"){try{countryRates=JSON.parse(x.value)||{}}catch(e){}}
+    if(x.key==="cost_rates"){try{costRates=JSON.parse(x.value)||{}}catch(e){}}
+    if(x.key==="markup_percent")markup=parseFloat(x.value)||0;});}catch(e){}
+  function effRate(ch,country){
+   var cc=costRates[country]||{},cd=costRates["default"]||{};
+   var cost=cc[ch]!=null?parseFloat(cc[ch]):(cd[ch]!=null?parseFloat(cd[ch]):null);
+   if(cost!=null&&!isNaN(cost))return Math.round(cost*(1+markup/100)*1000000)/1000000;
+   var c=countryRates[country]||{};if(c[ch]!=null)return parseFloat(c[ch])||0;
+   var d=countryRates["default"]||{};if(d[ch]!=null)return parseFloat(d[ch])||0;
+   return rates[ch]||0;}
+  apprCache={};
+  box.innerHTML="";
+  list.forEach(function(a){
+   var camp=a.ref_id?camps[a.ref_id]:null;
+   var ch=camp?String(camp.channel||"whatsapp").toLowerCase():"";
+   var fit=contacts.filter(function(c){return ch==="email"?!!c.email:!!c.phone}).length;
+   var rate=camp?(biz&&biz.billing_mode==="free"?0:effRate(ch,camp.destination_country||"default")):0;
+   var total=camp?fit*rate:(parseFloat(a.amount_usd)||0);
+   var wallet=biz?(parseFloat(biz.wallet_balance)||0):null;
+   apprCache[a.id]={a:a,camp:camp,fit:fit,rate:rate,total:total,wallet:wallet,bid:bid};
+   var when=a.created_at?new Date(a.created_at).toLocaleString():"";
+   var liveNote=ch==="whatsapp"?"⚠️ WhatsApp customer sending is not live yet (Meta business verification pending) — ye end approval content + payment ki hai, lekin sending tabhi hogi jab channel live hoga. Abhi kuch send ya charge nahi hoga."
+     :"⚠️ Ye end approval hai — content + payment aik saath. Sending sirf live channel par hogi; channel live na ho to kuch send ya charge nahi hoga.";
+   var calc=camp?('<div class="calcbox">📣 Channel <b>'+esc(ch.toUpperCase())+(camp.destination_country?" → "+esc(camp.destination_country):"")+'</b><br>✅ Opt-in contacts fit <b>'+fit+'</b><br>💲 Rate per message <b>'+money(rate)+'</b><br>🧮 Estimated total <b>'+money(total)+'</b>'+(wallet!=null?'<br>👛 Wallet <b>'+money(wallet)+'</b><br>👛 Wallet after (estimate) <b>'+money(wallet-total)+'</b>':"")+'</div>')
+     :(a.amount_usd?'<div class="calcbox">💲 Amount requested <b>'+money(a.amount_usd)+'</b>'+(wallet!=null?'<br>👛 Wallet <b>'+money(wallet)+'</b>':"")+'</div>':"");
+   var d=document.createElement("div");d.className="apprcard";
+   d.innerHTML='<h5>⏳ '+esc(a.title||"Approval request")+'</h5>'+
+    '<div class="meta">🤖 Command by: <b>'+esc(srcLabel(a.source))+'</b>'+(when?" · "+esc(when):"")+' · Status: <b>Pending your approval</b></div>'+
+    (camp?'<div class="draftbox">'+esc(camp.message_text||a.detail||"")+'</div>':(a.detail?'<div class="draftbox">'+esc(a.detail)+'</div>':""))+
+    calc+'<div class="warnline">'+liveNote+'</div>'+
+    '<div class="stage"><div><div class="row">'+
+    '<button class="btn" type="button" data-appr-ok="'+a.id+'">✅ Approve content + payment</button>'+
+    '<button class="btn ghost" type="button" data-appr-no="'+a.id+'">✕ Reject</button>'+
+    (camp?'<a class="btn ghost" target="_blank" rel="noopener" href="'+BranleashOne.appUrl("SCMS","campaigns.html")+'">Open SCMS campaign ↗</a>':"")+
+    '</div></div></div>';
+   box.appendChild(d);});
+  box.querySelectorAll("[data-appr-ok]").forEach(function(b){b.onclick=function(){decideServerApproval(b.getAttribute("data-appr-ok"),true,b)}});
+  box.querySelectorAll("[data-appr-no]").forEach(function(b){b.onclick=function(){decideServerApproval(b.getAttribute("data-appr-no"),false,b)}});
+ }catch(e){
+  box.innerHTML='<div class="task">⚠️<div><b>Approvals could not load</b><small>'+esc(e.message||e)+' — if this stays, the owner must run branleash-ai-v15-approvals.sql once in Supabase SQL Editor.</small></div></div>';}
+}
+async function decideServerApproval(id,ok,btn){
+ var rec=apprCache[id];if(!rec)return;
+/* v16: yehi end approval hai (content + payment aik saath) — doosra confirm popup nahi. */
+ btn.disabled=true;btn.textContent="⏳ Saving…";
+ try{
+  var sb=await BranleashOne.client();
+  var r=await sb.from("ai_approvals").update({status:ok?"approved":"rejected",decided_at:new Date().toISOString()})
+    .eq("id",id).eq("business_id",rec.bid).eq("status","pending").select("id,status");
+  if(r.error)throw r.error;
+  if(!r.data||!r.data.length)throw new Error("Already decided or not found — refresh approvals.");
+  /* local work record so Report shows it too; campaign stays draft in SCMS */
+  var wr=workRecords();wr.unshift({id:"a"+Date.now(),ts:Date.now(),
+   prompt:rec.a.title||"AI approval",apps:rec.camp?["SCMS"]:[],
+   titles:[rec.a.title||"AI approval"],
+   draft:(rec.camp?(rec.camp.message_text||""):(rec.a.detail||"")),
+   status:ok?"Approved by you":"Rejected by you",
+   publish:ok?"Content + payment approved — sending sirf live channel par":"Rejected — nothing sent",
+   result:ok?"Not sent yet — no publish confirmation received.":"Rejected by you. Nothing sent, nothing spent.",
+   cost:"Estimate "+money(rec.total)+"; actual cost unknown until it really runs in SCMS."});
+  saveWork(wr);renderWork();
+  toast(ok?"✅ Approved — draft saved, nothing sent":"✕ Rejected — nothing sent");
+  loadServerApprovals();
+ }catch(e){btn.disabled=false;btn.textContent=ok?"✅ Approve content + payment":"✕ Reject";toast("⚠️ "+(e.message||e))}
+}
 function renderWork(){
  var list=$("workList");if(!list)return;var recs=workRecords();
- if(!recs.length){list.innerHTML='<div class="task">📊<div><b>No work records yet</b><small>Give a command and approve its plan — Create → Publish → Report will appear here with honest status.</small></div></div>';return}
+ if(!recs.length){list.innerHTML='<div class="task">📊<div><b>No work records yet</b><small>Command do — free kaam seedha, paid kaam total bill popup ke baad aik flow me. Create → Publish → Report yahan sach status ke saath aayega.</small></div></div>';return}
  getAccess().then(function(acc){
   list.innerHTML="";
   recs.forEach(function(rec){
@@ -636,7 +805,7 @@ function renderWork(){
     '<div class="draftbox">'+esc(rec.draft)+'</div><div class="row">'+createBtn+
     '<button class="btn ghost" type="button" data-copy="'+rec.id+'">Copy draft</button></div></div></div>'+
     '<div class="stage"><span class="n">2</span><div><b>Publish — '+esc(rec.publish)+'</b>'+
-    '<small>Channel plan goes through SCMS. Full calculation + your approval first. A channel that is not connected/live stays Coming Soon — this record never claims Published without real confirmation.</small>'+
+    '<small>Channel plan SCMS se jayega. Approval sirf do jagah: total bill start me (paid only), content + payment end me aik saath. Channel live na ho to Coming Soon — ye record kabhi jhoota Published nahi kehta.</small>'+
     '<div class="row">'+pubBtn+'</div></div></div>'+
     '<div class="stage"><span class="n">3</span><div><b>Report</b><small>Made: draft + plan above. Goes to: '+esc(rec.apps.join(", "))+
     '. Result: '+esc(rec.result)+' Cost: '+esc(rec.cost)+'</small>'+
@@ -648,10 +817,10 @@ function renderWork(){
   list.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
    saveWork(workRecords().filter(function(x){return x.id!==b.getAttribute("data-del")}));renderWork()}});
  });}
-function openWork(){renderWork();$("workDrawer").classList.add("open");$("scrim").classList.add("show")}
+function openWork(){renderWork();loadServerApprovals();$("workDrawer").classList.add("open");$("scrim").classList.add("show")}
 function closeWork(){$("workDrawer").classList.remove("open");
  if($("shell").classList.contains("closed"))$("scrim").classList.remove("show")}
-$("workBtn").onclick=openWork;$("workBtnTop").onclick=openWork;$("workClose").onclick=closeWork;
+$("approvalRefresh").onclick=loadServerApprovals;$("workBtn").onclick=openWork;$("workBtnTop").onclick=openWork;$("workClose").onclick=closeWork;
 function pushMsg(who,text,extra){
  var c=cur();
  if(!c){c={id:"c"+Date.now(),title:text.slice(0,60),ts:Date.now(),msgs:[]};chats.unshift(c);curId=c.id}

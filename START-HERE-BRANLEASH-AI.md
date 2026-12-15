@@ -169,3 +169,6 @@ chip, markdown headings/tables/code-copy/safe links, thinking elapsed,
 scroll-to-bottom, toast, offline banner, draft autosave, dark auto.
 Chat engine v8 wala hi (integrated AI first, Groq fallback, instant local).
 SQL naya nahi. Verify sw.js `branleash-ai-v14`.
+
+## v15 (15 Dec 2026)
+Work & Reports now shows server approvals (ai_approvals) — MCP drafts from your connected AI appear as approval cards with calculation, Approve/Reject. Approving does not send; final sending in SCMS with live channel + full calculation + final send approval. SQL only if approvals do not load: branleash-ai-v15-approvals.sql
