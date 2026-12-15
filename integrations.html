@@ -3,9 +3,30 @@
 <title>Integrations — Connect Once, Works in Every Software | Branleash</title>
 <meta name="theme-color" content="#0a7d4f">
 <meta name="description" content="Integrate once in Branleash AI — your AI engines and channels work automatically in SCMS, SCCMS, GADMS, BMS and CMS. One account, one business.">
+<link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css"></head>
+<link rel="stylesheet" href="/branleash-one.css">
+<style>
+.int-status{font-size:13px;font-weight:650;color:var(--muted);line-height:1.45}
+.int-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.btn.danger{background:#fff;color:#b3261e;border:1px solid #e3b3b0}
+body.dark .btn.danger{background:var(--card);color:#ff9d97;border-color:#6b3431}
+.badge.ok{background:#e7f3ec;color:#0a7d4f}
+body.dark .badge.ok{background:#173d2c;color:#7ee2b8}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;align-items:center;justify-content:center;padding:18px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal h2{margin:0 0 8px;font-size:21px}.modal .muted{font-size:14.5px}
+.modal .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.modal label.check{display:flex;gap:9px;align-items:flex-start;font-weight:600;margin:9px 0}
+.modal label.check input{width:auto;margin-top:3px}
+#intMsg{position:sticky;bottom:14px;background:#0b2e21;color:#fff;border-radius:14px;padding:13px 17px;font-weight:650;line-height:1.5;display:none;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:60}
+body.dark #intMsg{background:#e7f3ec;color:#0b2e21}
+code.keybox{display:block;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;margin:10px 0}
+label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{width:auto}
+</style></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
@@ -14,79 +35,65 @@
 <main class="wrap">
 <section class="hero"><span class="pill" data-i18n="int_pill">🔌 One window · Connect once</span>
 <h1 data-i18n="int_h">Integrate once here — works automatically in SCMS, SCCMS, GADMS, BMS, CMS (one account, one business).</h1>
-<p>Connect your AI engines and channels one time in Branleash AI, and every software you have open can use them — no connecting again inside each software. Locked software paid features stay locked. Branleash AI is complementary, no separate subscription. Tokens encrypted on server, never in browser. Disconnect anytime. Sending/spending needs your approval.</p>
-<p><a class="btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">🔌 Open Integrations (same account)</a>
-<a class="btn ghost" href="/ai.html">✨ Command Branleash AI</a></p>
+<p>Connect your AI engines and channels one time right here in Branleash AI, and every software you have open can use them — no connecting again inside each software, and no other page opens. Locked software paid features stay locked. Branleash AI is complementary, no separate subscription. Tokens encrypted on server, never in browser. Disconnect anytime. Sending/spending needs your approval.</p>
+<p><a class="btn ghost" href="/ai.html">✨ Command Branleash AI</a></p>
 <p id="acctStatus" role="status">Checking your sign-in…</p></section>
-
 <section class="panel"><h2 data-i18n="int_how_h">How one-window integration works</h2>
 <ol class="muted" style="line-height:1.7">
 <li><b>Sign in once</b> — the same account and business is used in Branleash AI and all five softwares.</li>
-<li><b>Connect once</b> — tap Connect on any card below. It opens the Integrations centre for your account; sign in with the platform / paste your own AI key there, one time.</li>
+<li><b>Connect once, here</b> — tap Connect on any card below. AI keys are pasted in a window on this page; channels open the platform's own sign-in popup. You stay on this page.</li>
 <li><b>Works everywhere automatically</b> — SCMS, SCCMS, GADMS, BMS and CMS read the same connection. Nothing to re-connect per software.</li>
-<li><b>Your control</b> — disconnect anytime from the same place. Sending, publishing and spending always show the full calculation and wait for your approval.</li>
+<li><b>Your control</b> — disconnect anytime from the same card. Sending, publishing and spending always show the full calculation and wait for your approval.</li>
 </ol>
 <p class="muted"><b>Bought only one software?</b> You can also connect inside that single software — it is the same account and the same connection, so whichever window you use, it is done once and never duplicated.</p>
 <label for="intSearch" data-i18n="int_search">Search an integration</label>
 <input id="intSearch" type="search" placeholder="e.g. WhatsApp, ChatGPT, TikTok, email…">
 <p class="muted" id="intCount" role="status"></p></section>
-
 <section class="panel"><h2 data-i18n="int_ai_h">🤖 AI engines</h2>
-<p class="muted">Branleash AI is your built-in champion and is Live. Your own AI keys are supporting engines — connect once, and Branleash AI calls them for you in every software. Keys stay encrypted on the server and never reach the browser.</p>
-<div class="int-grid">
-<div class="int-card" data-name="branleash ai (groq)"><span class="int-ic" aria-hidden="true">✨</span><b>Branleash AI (Groq)</b><span class="int-desc">Your built-in champion AI. Works in every software on your command — no key needed.</span><span class="badge">● Live — built in</span></div>
-<div class="int-card" data-name="chatgpt"><span class="int-ic" aria-hidden="true">🟢</span><b>ChatGPT</b><span class="int-desc">Connect your own OpenAI key once; Branleash AI calls it as a supporting engine.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="gemini"><span class="int-ic" aria-hidden="true">🔷</span><b>Gemini</b><span class="int-desc">Connect your own Google Gemini key once; used as a supporting engine.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="claude"><span class="int-ic" aria-hidden="true">🟠</span><b>Claude</b><span class="int-desc">Connect your own Anthropic key once; used as a supporting engine.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="perplexity"><span class="int-ic" aria-hidden="true">🔎</span><b>Perplexity</b><span class="int-desc">Connect your own Perplexity key once for research-style answers.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="mistral"><span class="int-ic" aria-hidden="true">🟣</span><b>Mistral</b><span class="int-desc">Connect your own Mistral key once; used as a supporting engine.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="z.ai"><span class="int-ic" aria-hidden="true">⚡</span><b>Z.ai</b><span class="int-desc">Connect your own Z.ai key once; used as a supporting engine.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="deepseek"><span class="int-ic" aria-hidden="true">🐋</span><b>DeepSeek</b><span class="int-desc">Connect your own DeepSeek key once; used as a supporting engine.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="grok"><span class="int-ic" aria-hidden="true">✖️</span><b>Grok</b><span class="int-desc">Connect your own xAI Grok key once; used as a supporting engine.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="copilot"><span class="int-ic" aria-hidden="true">🪟</span><b>Copilot</b><span class="int-desc">Microsoft Copilot has no public connection for this yet.</span><span class="badge lock">Coming Soon</span></div>
-</div></section>
-
+<p class="muted">Branleash AI is your built-in champion and is Live. Your own AI keys are supporting engines — connect once here, and Branleash AI calls them for you in every software. Keys stay encrypted on the server and never reach the browser after saving.</p>
+<div class="int-grid" id="aiGrid"></div></section>
 <section class="panel"><h2 data-i18n="int_ch_h">📣 Channels</h2>
-<p class="muted">Connect your own business accounts once; SCMS publishes and messages from them, SCCMS content flows to them, and CMS/BMS follow-ups use the same channels. Opt-in only, no bulk DM, warm-up limits respected. Anything not connected yet is honestly labelled Coming Soon — never shown as live.</p>
-<div class="int-grid">
-<div class="int-card" data-name="whatsapp"><span class="int-ic" aria-hidden="true">💬</span><b>WhatsApp</b><span class="int-desc">Customer messaging and campaigns, opt-in only. Live customer sending opens after company registration and Meta business verification — the status inside SCMS always shows the truth.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="facebook"><span class="int-ic" aria-hidden="true">📘</span><b>Facebook</b><span class="int-desc">Page posts, planner and inbox replies from your own Page.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="instagram"><span class="int-ic" aria-hidden="true">📸</span><b>Instagram</b><span class="int-desc">Posts, reels and replies from your own professional account.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="youtube"><span class="int-ic" aria-hidden="true">▶️</span><b>YouTube</b><span class="int-desc">Upload and schedule videos on your own channel.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="email / gmail"><span class="int-ic" aria-hidden="true">✉️</span><b>Email / Gmail</b><span class="int-desc">Send from your own mailbox; reports and follow-ups included.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="tiktok"><span class="int-ic" aria-hidden="true">🎵</span><b>TikTok</b><span class="int-desc">Publish content to your own TikTok account.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="linkedin"><span class="int-ic" aria-hidden="true">💼</span><b>LinkedIn</b><span class="int-desc">Company page posting and lead follow-up. No bulk DM — platform rules.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="pinterest"><span class="int-ic" aria-hidden="true">📌</span><b>Pinterest</b><span class="int-desc">Pins and boards for your products and content.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="telegram"><span class="int-ic" aria-hidden="true">✈️</span><b>Telegram</b><span class="int-desc">Channel broadcast to members who joined.</span><span class="badge lock">Coming Soon</span></div>
-<div class="int-card" data-name="sms"><span class="int-ic" aria-hidden="true">📱</span><b>SMS</b><span class="int-desc">Per-country aggregator routing with prepaid wallet and full calculation first.</span><span class="badge lock">Coming Soon</span></div>
-<div class="int-card" data-name="x"><span class="int-ic" aria-hidden="true">𝕏</span><b>X</b><span class="int-desc">Posting to your X account (paid API connection phase).</span><span class="badge lock">Coming Soon</span></div>
-<div class="int-card" data-name="threads"><span class="int-ic" aria-hidden="true">🧵</span><b>Threads</b><span class="int-desc">Posting to your Threads profile.</span><span class="badge lock">Coming Soon</span></div>
-<div class="int-card" data-name="snapchat"><span class="int-ic" aria-hidden="true">👻</span><b>Snapchat</b><span class="int-desc">Snapchat business connection.</span><span class="badge lock">Coming Soon</span></div>
-<div class="int-card" data-name="discord"><span class="int-ic" aria-hidden="true">🎮</span><b>Discord</b><span class="int-desc">Server announcements to your own community.</span><span class="badge lock">Coming Soon</span></div>
-<div class="int-card" data-name="line"><span class="int-ic" aria-hidden="true">🟩</span><b>LINE</b><span class="int-desc">Messaging for LINE regions, opt-in only.</span><span class="badge lock">Coming Soon</span></div>
-</div></section>
-
+<p class="muted">Connect your own business accounts once, here; SCMS publishes and messages from them, SCCMS content flows to them, and CMS/BMS follow-ups use the same channels. Opt-in only, no bulk DM, warm-up limits respected. Anything not connected yet is honestly labelled Coming Soon — never shown as live.</p>
+<div class="int-grid" id="chGrid"></div></section>
 <section class="panel"><h2>🔗 MCP / API — command Branleash from Claude or ChatGPT</h2>
-<p class="muted"><b>Honest status: deploy pending.</b> The Branleash MCP server code is ready; connection opens after it is deployed. Until then this card is preparation only — nothing here is live yet.</p>
+<p class="muted"><b>Honest status: deploy pending.</b> The Branleash MCP server code is ready; connection opens after it is deployed. You can already generate your API key below, right here in Branleash AI — preparation only until deployment, nothing here is live yet.</p>
 <p class="muted">When deployed, you can add Branleash as a custom connector in Claude (or ChatGPT where your plan allows custom connectors) and command your softwares from there. MCP tools are <b>read / draft / approval only</b> — there is no sending or spending tool; anything that sends or spends still needs your approval inside Branleash.</p>
 <label for="mcpUrl">MCP server URL</label>
 <div class="int-copyrow"><input id="mcpUrl" type="text" readonly value="https://knobvpnvbvdgogkmldby.supabase.co/functions/v1/branleash-mcp">
 <button class="btn" id="mcpCopy" type="button">Copy URL</button></div>
 <p class="muted" id="mcpMsg" role="status"></p>
 <ol class="muted" style="line-height:1.7">
-<li>Generate your own <b>brl_live_</b> API key in SCMS → Integrations. Never share your key in chat or with anyone.</li>
+<li>Generate your own <b>brl_live_</b> API key below, on this page. Never share your key in chat or with anyone.</li>
 <li>In Claude: Settings → Connectors → Add custom connector → paste the MCP URL above → add header <b>Authorization: Bearer</b> with your key.</li>
 <li>Ask Claude to read your softwares or draft work; approve inside Branleash before anything is sent or spent.</li>
-<li>Revoke the key anytime in SCMS → Integrations to disconnect instantly.</li>
+<li>Revoke the key anytime below to disconnect instantly.</li>
 </ol>
-<p><a class="btn ghost" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Open SCMS Integrations for your API key</a></p></section>
-
+<h3 style="margin:18px 0 4px">🔑 Your API key — generate here in Branleash AI</h3>
+<p class="muted">Only the key's hash is saved on the server; the full key is shown once, with a copy button. Generating a new key revokes the old one. Revoke here anytime. Spending and sending always need your own approval — no key can do that alone.</p>
+<label class="check"><input type="checkbox" id="permReports" checked> View reports</label>
+<label class="check"><input type="checkbox" id="permContacts" checked> Manage contacts</label>
+<label class="check"><input type="checkbox" id="permTeam" checked> Manage team</label>
+<label class="check"><input type="checkbox" id="permCampaigns" checked> Create campaigns</label>
+<label class="check"><input type="checkbox" id="permApprove"> Approve plans</label>
+<div class="int-row"><button class="btn int-btn" id="apiKeyGen" type="button">🔑 Generate API key</button>
+<button class="btn danger int-btn" id="apiKeyRevoke" type="button">🚫 Revoke key</button></div>
+<div id="apiKeyBox" style="display:none">
+<p class="muted"><b>Copy your key now — it is shown only once.</b> Keep it secret, like a password. Never share it in chat or email.</p>
+<code class="keybox" id="apiKeyValue"></code>
+<button class="btn int-btn" id="apiKeyCopy" type="button">📋 Copy key</button></div>
+<p class="muted" id="apiKeyStatus" role="status"></p></section>
 <section class="panel"><h2 data-i18n="int_more_h">🗂️ Folder, cloud backup &amp; optional tools</h2>
 <div class="int-grid">
-<div class="int-card" data-name="folder cloud backup storage"><span class="int-ic" aria-hidden="true">🗂️</span><b>Folder &amp; cloud backup</b><span class="int-desc">Your content stays on your own device/folder by default — SCCMS exports there and SCMS publishes from there. Optional cloud backup is your choice and your storage cost, shown with full calculation and approval first. If a device is lost without backup, its content is lost with it.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
-<div class="int-card" data-name="ghl gohighlevel highlevel optional crm"><span class="int-ic" aria-hidden="true">🧩</span><b>GoHighLevel (optional)</b><span class="int-desc">Optional marketing integration only, for businesses that already use it. Your core system stays Branleash. Patient records, consultation notes and prescriptions never go to GoHighLevel.</span><a class="btn int-btn" href="https://marketing-outreach-lac.vercel.app/integrations.html" target="_blank" rel="noopener">Connect</a><span class="int-note">Opens SCMS Integrations — same account, same business</span></div>
+<div class="int-card" data-name="folder cloud backup storage"><span class="int-ic" aria-hidden="true">🗂️</span><b>Folder &amp; cloud backup</b><span class="int-desc">Your content stays on your own device/folder by default — SCCMS exports there and SCMS publishes from there. Optional cloud backup is your choice and your storage cost, shown with full calculation and approval first. If a device is lost without backup, its content is lost with it.</span><span class="int-status" id="folderStatus">No folder chosen on this device yet.</span><div class="int-row"><button class="btn int-btn" id="folderBtn" type="button">Choose folder</button><button class="btn ghost int-btn" id="cloudBtn" type="button">Cloud backup options</button></div></div>
+<div class="int-card" data-name="ghl gohighlevel highlevel optional crm"><span class="int-ic" aria-hidden="true">🧩</span><b>GoHighLevel (optional)</b><span class="int-desc">Optional marketing integration only, for businesses that already use it. Your core system stays Branleash. Patient records, consultation notes and prescriptions never go to GoHighLevel.</span><span class="badge lock" id="ghlBadge">Coming Soon / On Demand</span><span class="int-status" id="ghlStatus">Not connected. Request the connection here; it is completed with you in the connection phase.</span><div class="int-row"><button class="btn int-btn" id="ghlBtn" type="button">Request connection</button></div></div>
 </div></section>
-
+<section class="panel"><h2>👑 Branleash AI is the head — one update, every software</h2>
+<ul class="muted" style="line-height:1.7">
+<li><b>Branleash AI is the head of all five softwares</b> (SCMS, SCCMS, GADMS, BMS, CMS) — creator, worker and executor on your command.</li>
+<li><b>Shared things live here, once:</b> the Guide, these Integrations, your account, language, theme and Branleash AI itself. When a shared thing is updated in Branleash AI, it is updated for every software automatically — no separate update inside each software.</li>
+<li><b>Each software keeps only its own offered services</b> — SCMS sending, SCCMS content tools, GADMS game/app tools, BMS business modules, CMS customer work.</li>
+<li><b>Backend access stays with the owner/admin</b> in the separate Owner Panel. No admin panel lives inside any public software, and customers never see backend controls.</li>
+</ul></section>
 <section class="panel"><h2 data-i18n="int_trust_h">🔒 Trust rules — always</h2>
 <ul class="muted" style="line-height:1.7">
 <li>Tokens and API keys are encrypted on the server, never stored in your browser and never shown in links.</li>
@@ -96,34 +103,361 @@
 <li>Not connected = Coming Soon. We never show a fake “Connected”.</li>
 </ul>
 <p><a class="btn" href="/home.html">Open my softwares</a> <a class="btn ghost" href="/guide.html">Read the guide</a></p></section>
+<div id="intMsg" role="status"></div>
 </main>
 <footer class="footer">Branleash by HiFive Matrix · SCMS · SCCMS · GADMS · BMS · CMS</footer>
-<script src="/branleash-knowledge.js"></script>
+<div class="modal-bg" id="aiKeyModal" role="dialog" aria-modal="true" aria-labelledby="aiKeyTitle">
+<div class="modal"><h2 id="aiKeyTitle">Connect AI</h2>
+<p class="muted">Paste your own key. It is tested and saved encrypted on the server — never stored in this browser, never shown again, and cleared from this box after saving. Never share your key in chat.</p>
+<p class="muted">Get a key: <a id="aiKeyLink" href="#" target="_blank" rel="noopener">provider key page</a></p>
+<label for="aiKeyInput">Your API key</label>
+<input id="aiKeyInput" type="password" autocomplete="off" placeholder="Paste key here">
+<p class="muted" id="aiKeyMsg" role="status"></p>
+<div class="row"><button class="btn" id="aiKeyTest" type="button">Test</button>
+<button class="btn" id="aiKeySave" type="button">Save</button>
+<button class="btn ghost" id="aiKeyClose" type="button">Close</button></div></div></div>
+<div class="modal-bg" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+<div class="modal"><h2 id="infoTitle">Info</h2><div id="infoBody"></div>
+<div class="row" id="infoActions"></div>
+<div class="row"><button class="btn ghost" id="infoClose" type="button">Close</button></div></div></div>
 <script src="/branleash-one.js"></script>
 <script>
+"use strict";
 var $=function(id){return document.getElementById(id)};
-function acctMsg(){
- BranleashOne.session().then(function(s){
-  if(!s){$("acctStatus").innerHTML="You are not signed in yet. <a href='/login.html?next=/integrations.html' style='color:#fff;font-weight:800'>Sign in once</a> — then every Connect below uses your one account and business.";return;}
-  BranleashOne.businessId().then(function(bid){
-   $("acctStatus").textContent=bid?"✅ Signed in — one account, one business. Connections you make here work automatically in every software you have open."
-    :"✅ Signed in. Finish your business setup in any software once, then connections here work in all of them.";
-  }).catch(function(){$("acctStatus").textContent="✅ Signed in — one account, one business.";});
- }).catch(function(){$("acctStatus").textContent="Sign in once — then every Connect below uses your one account and business.";});
-}
-acctMsg();
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var msgTimer=null;
+function say(t){var m=$("intMsg");m.textContent=t;m.style.display="block";clearTimeout(msgTimer);
+ msgTimer=setTimeout(function(){m.style.display="none"},9000);m.scrollIntoView({block:"nearest",behavior:"smooth"})}
+var AI=[
+ {p:"openai",n:"ChatGPT",ic:"🟢",d:"Connect your own OpenAI key once; Branleash AI calls it as a supporting engine.",url:"https://platform.openai.com/api-keys"},
+ {p:"gemini",n:"Gemini",ic:"🔷",d:"Connect your own Google Gemini key once; used as a supporting engine.",url:"https://aistudio.google.com/apikey"},
+ {p:"anthropic",n:"Claude",ic:"🟠",d:"Connect your own Anthropic key once; used as a supporting engine.",url:"https://console.anthropic.com/settings/keys"},
+ {p:"perplexity",n:"Perplexity",ic:"🔎",d:"Connect your own Perplexity key once for research-style answers.",url:"https://www.perplexity.ai/settings/api"},
+ {p:"mistral",n:"Mistral",ic:"🟣",d:"Connect your own Mistral key once; used as a supporting engine.",url:"https://console.mistral.ai/api-keys"},
+ {p:"zai",n:"Z.ai",ic:"⚡",d:"Connect your own Z.ai key once; used as a supporting engine.",url:"https://open.bigmodel.cn/usercenter/apikeys"},
+ {p:"deepseek",n:"DeepSeek",ic:"🐋",d:"Connect your own DeepSeek key once; used as a supporting engine.",url:"https://platform.deepseek.com/api_keys"},
+ {p:"xai",n:"Grok",ic:"✖️",d:"Connect your own xAI Grok key once; used as a supporting engine.",url:"https://console.x.ai/"}];
+var CH=[
+ {c:"whatsapp",kind:"meta",n:"WhatsApp",ic:"💬",d:"Customer messaging and campaigns, opt-in only. Live customer sending opens after company registration and Meta business verification."},
+ {c:"facebook",kind:"meta",n:"Facebook",ic:"📘",d:"Page posts, planner and inbox replies from your own Page. Live customer messages open after Meta App Review."},
+ {c:"instagram",kind:"meta",n:"Instagram",ic:"📸",d:"Posts, reels and replies from your own professional account linked to your Facebook Page."},
+ {c:"youtube",kind:"oauth",n:"YouTube",ic:"▶️",d:"Upload and schedule videos on your own channel."},
+ {c:"email",kind:"oauth",n:"Email / Gmail",ic:"✉️",d:"Send from your own mailbox; reports and follow-ups included."},
+ {c:"tiktok",kind:"oauth",n:"TikTok",ic:"🎵",d:"Publish content to your own TikTok account. Direct posting opens after TikTok production review."},
+ {c:"linkedin",kind:"oauth",n:"LinkedIn",ic:"💼",d:"Company page posting and lead follow-up. No bulk DM — platform rules."},
+ {c:"pinterest",kind:"oauth",n:"Pinterest",ic:"📌",d:"Pins and boards for your products and content."}];
+var SOON=[
+ {n:"Copilot",ic:"🪟",d:"Microsoft Copilot has no public connection for this yet.",grid:"aiGrid"},
+ {n:"Telegram",ic:"✈️",d:"Channel broadcast to members who joined.",grid:"chGrid"},
+ {n:"SMS",ic:"📱",d:"Per-country aggregator routing with prepaid wallet and full calculation first.",grid:"chGrid"},
+ {n:"X",ic:"𝕏",d:"Posting to your X account (paid API connection phase).",grid:"chGrid"},
+ {n:"Threads",ic:"🧵",d:"Posting to your Threads profile.",grid:"chGrid"},
+ {n:"Snapchat",ic:"👻",d:"Snapchat business connection.",grid:"chGrid"},
+ {n:"Discord",ic:"🎮",d:"Server announcements to your own community.",grid:"chGrid"},
+ {n:"LINE",ic:"🟩",d:"Messaging for LINE regions, opt-in only.",grid:"chGrid"}];
+function cardHTML(id,ic,n,d){
+ return '<div class="int-card" data-name="'+esc(n.toLowerCase())+'" id="card-'+id+'"><span class="int-ic" aria-hidden="true">'+ic+'</span><b>'+esc(n)+'</b>'+
+ '<span class="int-desc">'+esc(d)+'</span><span class="badge" id="badge-'+id+'">Not connected</span>'+
+ '<span class="int-status" id="status-'+id+'"></span>'+
+ '<div class="int-row"><button class="btn int-btn" id="btn-'+id+'" type="button">Connect</button>'+
+ '<button class="btn danger int-btn" id="disc-'+id+'" type="button" style="display:none">Disconnect</button></div>'+
+ '<span class="int-note">Connects here on this page — same account, same business, works in every software.</span></div>'}
+$("aiGrid").innerHTML='<div class="int-card" data-name="branleash ai (groq)"><span class="int-ic" aria-hidden="true">✨</span><b>Branleash AI (Groq)</b><span class="int-desc">Your built-in champion AI. Works in every software on your command — no key needed.</span><span class="badge ok">● Live — built in</span></div>'+
+ AI.map(function(a){return cardHTML("ai-"+a.p,a.ic,a.n,a.d)}).join("");
+$("chGrid").innerHTML=CH.map(function(a){return cardHTML("ch-"+a.c,a.ic,a.n,a.d)}).join("");
+SOON.forEach(function(s){var d=document.createElement("div");d.className="int-card";d.setAttribute("data-name",s.n.toLowerCase());
+ d.innerHTML='<span class="int-ic" aria-hidden="true">'+s.ic+'</span><b>'+esc(s.n)+'</b><span class="int-desc">'+esc(s.d)+'</span><span class="badge lock">Coming Soon</span>';
+ $(s.grid).appendChild(d)});
+function setState(id,connected,statusText,badgeText){
+ var b=$("badge-"+id),btn=$("btn-"+id),disc=$("disc-"+id),st=$("status-"+id);
+ if(b){b.textContent=badgeText||(connected?"● Connected":"Not connected");b.className="badge"+(connected?" ok":"")}
+ if(btn)btn.style.display=connected?"none":"";
+ if(disc)disc.style.display=connected?"":"none";
+ if(st)st.textContent=statusText||""}
+var ctxP=null;
+function ctx(){if(!ctxP)ctxP=(async function(){
+ var s=await BranleashOne.session().catch(function(){return null});
+ var bid=s?await BranleashOne.businessId().catch(function(){return null}):null;
+ return {session:s,bid:bid};})();return ctxP}
+async function requireCtx(){
+ var c=await ctx();
+ if(!c.session){say("Sign in first — one account for all five softwares. Taking you to sign in…");
+  setTimeout(function(){location.href="/login.html?next=/integrations.html"},700);return null}
+ if(!c.bid){say("Finish your business setup once in any software, then connect here — one business for every software.");return null}
+ return c}
+async function edge(fn,payload){
+ var c=await requireCtx();if(!c)return null;
+ var res=await fetch(BranleashOne.sbUrl+"/functions/v1/"+fn,{method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+c.session.access_token,"apikey":BranleashOne.sbKey},
+  body:JSON.stringify(Object.assign({business_id:c.bid},payload))});
+ var out=await res.json().catch(function(){return{}});
+ if(!res.ok)throw new Error(out.error||("Connection failed ("+res.status+")"));
+ return out}
+async function acctMsg(){
+ var c=await ctx();
+ if(!c.session){$("acctStatus").innerHTML="You are not signed in yet. <a href='/login.html?next=/integrations.html' style='color:#fff;font-weight:800'>Sign in once</a> — then every Connect below works right here, on this page.";return}
+ $("acctStatus").textContent=c.bid?"✅ Signed in — one account, one business. Connections you make here work automatically in every software you have open."
+  :"✅ Signed in. Finish your business setup in any software once, then connections here work in all of them.";
+ if(c.bid)loadStatuses()}
+async function loadStatuses(){
+ var jobs=[
+  edge("ai-provider-key",{action:"status"}).then(function(out){
+   var saved={};(out.providers||[]).forEach(function(r){if(r&&r.provider)saved[r.provider]=r});
+   AI.forEach(function(a){var r=saved[a.p];
+    setState("ai-"+a.p,!!r,r?("Connected"+(r.key_prefix?" ("+r.key_prefix+"…)":"")):"")})}),
+  edge("oauth-connect",{action:"status"}).then(function(out){
+   var by={};(out.connections||[]).forEach(function(x){by[x.channel]=x});
+   CH.filter(function(a){return a.kind==="oauth"}).forEach(function(a){var x=by[a.c];
+    setState("ch-"+a.c,!!x,x?(x.display_name||"Connected"):"")})}),
+  edge("meta-connect",{action:"status"}).then(function(out){
+   var by={};(out.connections||[]).forEach(function(x){by[x.channel]=x});
+   var wa=by.whatsapp,ms=by.messenger,ig=by.instagram;
+   setState("ch-whatsapp",!!wa&&wa.status==="connected",
+    wa?((wa.display_name?wa.display_name+" ":"")+(wa.display_number||"")).trim():"",
+    wa&&wa.status==="needs_pin"?"PIN needed":null);
+   if(wa&&wa.status==="needs_pin"){$("btn-ch-whatsapp").style.display="";$("disc-ch-whatsapp").style.display=""}
+   setState("ch-facebook",!!ms,ms?(ms.display_name||""):"");
+   setState("ch-instagram",!!ig,ig?(ig.display_name||""):"")})];
+ var r=await Promise.allSettled(jobs);
+ if(r.some(function(x){return x.status==="rejected"}))
+  say("Some connection statuses could not load just now. Connect buttons still work here — try again in a moment.")}
+var curProvider=null;
+function openAiKey(a){curProvider=a;$("aiKeyTitle").textContent="Connect "+a.n;
+ $("aiKeyLink").href=a.url;$("aiKeyLink").textContent=a.n+" key page";
+ $("aiKeyInput").value="";$("aiKeyMsg").textContent="";
+ $("aiKeyModal").classList.add("open");$("aiKeyInput").focus()}
+function closeAiKey(){$("aiKeyInput").value="";$("aiKeyModal").classList.remove("open")}
+$("aiKeyClose").onclick=closeAiKey;
+$("aiKeyTest").onclick=async function(){
+ var k=$("aiKeyInput").value.trim();if(!k){$("aiKeyMsg").textContent="Paste your key first.";return}
+ $("aiKeyMsg").textContent="Testing…";
+ try{var out=await edge("ai-provider-key",{action:"test",provider:curProvider.p,key:k});
+  if(out)$("aiKeyMsg").textContent=out.ok?"✅ Connection works. Now tap Save.":"❌ Connection failed. Check the key and try again.";
+ }catch(e){$("aiKeyMsg").textContent="❌ "+e.message}};
+$("aiKeySave").onclick=async function(){
+ var k=$("aiKeyInput").value.trim();if(!k){$("aiKeyMsg").textContent="Paste your key first.";return}
+ $("aiKeyMsg").textContent="Saving…";
+ try{var out=await edge("ai-provider-key",{action:"save",provider:curProvider.p,key:k});
+  if(!out)return;$("aiKeyInput").value="";closeAiKey();
+  say("✅ "+curProvider.n+" connected. Key saved encrypted on the server — it is never shown again.");
+  loadStatuses();
+ }catch(e){$("aiKeyMsg").textContent="❌ "+e.message}};
+AI.forEach(function(a){
+ $("btn-ai-"+a.p).onclick=async function(){if(await requireCtx())openAiKey(a)};
+ $("disc-ai-"+a.p).onclick=async function(){
+  if(!confirm("Disconnect "+a.n+"? Branleash AI will stop calling it in every software."))return;
+  try{await edge("ai-provider-key",{action:"disconnect",provider:a.p});say(a.n+" disconnected.");loadStatuses()}
+  catch(e){say("❌ "+e.message)}}});
+var oauthPopup=null;
+async function connectOAuth(a){
+ try{say("Connecting "+a.n+"…");
+  var out=await edge("oauth-connect",{action:"start",channel:a.c});if(!out)return;
+  if(out.review_pending)say("Review pending — "+a.n+" connect opens for everyone after the platform approves our app. Nothing is fake-connected.");
+  if(!out.auth_url){if(!out.review_pending)say(a.n+" connection is being set up. Please try again soon.");return}
+  oauthPopup=window.open(out.auth_url,"branleash_oauth","width=560,height=680");
+  if(!oauthPopup){say("Please allow popups for this site, then tap Connect again.");return}
+  say("Finish "+a.n+" sign-in in the popup — this page stays open and updates itself.");
+ }catch(e){say("❌ "+e.message)}}
+window.addEventListener("message",function(ev){
+ if(ev.origin!=="https://knobvpnvbvdgogkmldby.supabase.co")return;
+ var d=ev.data||{};if(d.type!=="BRANLEASH_OAUTH")return;
+ if(oauthPopup){try{oauthPopup.close()}catch(e){}oauthPopup=null}
+ if(d.ok){say("✅ "+(d.channel||"Channel")+" connected — works in every software now.");loadStatuses()}
+ else say("❌ "+(d.error||"Connection failed. Please try again."))});
+(function(){try{var q=new URLSearchParams(location.search),o=q.get("oauth");if(!o)return;
+ var ch=q.get("channel")||"Channel";
+ if(o==="ok")say("✅ "+ch+" connected.");else say("❌ "+(q.get("msg")||"Connection failed. Please try again."));
+ q.delete("oauth");q.delete("channel");q.delete("msg");var rest=q.toString();
+ history.replaceState(null,"",location.pathname+(rest?"?"+rest:""));}catch(e){}})();
+var metaCfg=null,fbReady=null,waSession={};
+async function metaConfig(){
+ if(metaCfg)return metaCfg;
+ var sb=await BranleashOne.client();
+ var r=await sb.from("settings").select("key,value").in("key",["meta_app_id","meta_config_id"]);
+ var m={};(r.data||[]).forEach(function(x){m[x.key]=(x.value||"").trim()});
+ metaCfg={appId:m.meta_app_id||"",configId:m.meta_config_id||""};return metaCfg}
+function loadFbSdk(appId){
+ if(fbReady)return fbReady;
+ fbReady=new Promise(function(resolve,reject){
+  window.fbAsyncInit=function(){FB.init({appId:appId,autoLogAppEvents:true,xfbml:false,version:"v22.0"});resolve()};
+  var sc=document.createElement("script");sc.src="https://connect.facebook.net/en_US/sdk.js";
+  sc.async=true;sc.defer=true;sc.crossOrigin="anonymous";
+  sc.onerror=function(){reject(new Error("Facebook SDK could not load. Check your connection and try again."))};
+  document.head.appendChild(sc)});return fbReady}
+window.addEventListener("message",function(ev){
+ if(ev.origin!=="https://www.facebook.com"&&ev.origin!=="https://web.facebook.com")return;
+ try{var d=typeof ev.data==="string"?JSON.parse(ev.data):ev.data;
+  if(d&&d.type==="WA_EMBEDDED_SIGNUP"&&d.data)
+   waSession={waba_id:d.data.waba_id||"",phone_number_id:d.data.phone_number_id||""};
+ }catch(e){}});
+async function connectWhatsApp(){
+ try{var cfg=await metaConfig();
+  if(!cfg.appId||!cfg.configId){say("WhatsApp connection is being set up by the owner (Meta configuration pending). Please try again soon.");return}
+  say("Opening Meta Embedded Signup…");await loadFbSdk(cfg.appId);waSession={};
+  FB.login(function(response){(async function(){
+   try{var code=response&&response.authResponse&&response.authResponse.code;
+    if(!code){say("WhatsApp signup was cancelled or not completed.");return}
+    for(var i=0;i<20&&!waSession.waba_id;i++)await new Promise(function(r){setTimeout(r,250)});
+    if(!waSession.waba_id||!waSession.phone_number_id){say("Meta did not return your WhatsApp account details. Please tap Connect again.");return}
+    say("Connecting your WhatsApp number…");
+    var out=await edge("meta-connect",{action:"connect_whatsapp",code:code,waba_id:waSession.waba_id,phone_number_id:waSession.phone_number_id});
+    if(out&&out.needs_pin){var pin=prompt("Set a 6-digit PIN for your WhatsApp number (you will need it if you reconnect):");
+     if(pin)out=await edge("meta-connect",{action:"register_phone",pin:pin})}
+    say("✅ WhatsApp connected"+(out&&out.display_number?": "+out.display_number:"")+". Real customer sending opens after Meta business verification and App Review.");
+    loadStatuses();
+   }catch(e){say("❌ "+e.message)}})();
+  },{config_id:cfg.configId,response_type:"code",override_default_response_type:true,extras:{setup:{},sessionInfoVersion:"3"}});
+ }catch(e){say("❌ "+e.message)}}
+async function connectMetaPages(){
+ try{var cfg=await metaConfig();
+  if(!cfg.appId){say("Facebook/Instagram connection is being set up by the owner (Meta configuration pending). Please try again soon.");return}
+  say("Opening Facebook login…");await loadFbSdk(cfg.appId);
+  FB.login(function(response){(async function(){
+   try{var code=response&&response.authResponse&&response.authResponse.code;
+    if(!code){say("Facebook login was cancelled or not completed.");return}
+    say("Connecting your Facebook Page…");
+    var out=await edge("meta-connect",{action:"connect_meta_pages",code:code});
+    say("✅ Connected: "+((out&&out.page_name)||"Facebook Page")+
+     (out&&out.instagram?" + Instagram "+out.instagram:" (no Instagram account linked to this Page)")+
+     ". Live customer messages open after Meta App Review.");
+    loadStatuses();
+   }catch(e){say("❌ "+e.message)}})();
+  },{config_id:cfg.configId||undefined,response_type:"code",override_default_response_type:true,
+    scope:"pages_show_list,pages_messaging,pages_manage_metadata,instagram_basic,instagram_manage_messages,business_management"});
+ }catch(e){say("❌ "+e.message)}}
+CH.forEach(function(a){
+ $("btn-ch-"+a.c).onclick=async function(){
+  if(!(await requireCtx()))return;
+  if(a.c==="whatsapp")connectWhatsApp();
+  else if(a.kind==="meta")connectMetaPages();
+  else connectOAuth(a)};
+ $("disc-ch-"+a.c).onclick=async function(){
+  if(!confirm("Disconnect "+a.n+"? Campaigns will stop sending from it in every software."))return;
+  try{
+   if(a.kind==="meta")await edge("meta-connect",{action:"disconnect",channel:a.c==="facebook"?"messenger":a.c});
+   else await edge("oauth-connect",{action:"disconnect",channel:a.c});
+   say(a.n+" disconnected.");loadStatuses();
+  }catch(e){say("❌ "+e.message)}}});
+function openInfo(title,html,actions){
+ $("infoTitle").textContent=title;$("infoBody").innerHTML=html;
+ var box=$("infoActions");box.innerHTML="";
+ (actions||[]).forEach(function(a){var b=document.createElement("button");
+  b.className="btn"+(a.ghost?" ghost":"");b.type="button";b.textContent=a.label;b.onclick=a.fn;box.appendChild(b)});
+ $("infoModal").classList.add("open")}
+function closeInfo(){$("infoModal").classList.remove("open")}
+$("infoClose").onclick=closeInfo;
+document.querySelectorAll(".modal-bg").forEach(function(m){
+ m.addEventListener("click",function(e){if(e.target===m){m.classList.remove("open");$("aiKeyInput").value=""}})});
+function folderStatus(){
+ var n="";try{n=localStorage.getItem("branleash_folder_name")||""}catch(e){}
+ $("folderStatus").textContent=n?("📁 Folder on this device: "+n+" — SCCMS exports here, SCMS publishes from here.")
+  :"No folder chosen on this device yet."}
+folderStatus();
+$("folderBtn").onclick=async function(){
+ if(!window.showDirectoryPicker){
+  openInfo("Folder on this device",
+   '<p class="muted">This browser does not support choosing a folder directly. Use Chrome or Edge on desktop to pick your content folder here. Your content still stays on your own device/folder by default — SCCMS exports there and SCMS publishes from there.</p>'+
+   '<p class="muted">Optional cloud backup is your choice and your storage cost, shown with full calculation and approval first. If a device is lost without backup, its content is lost with it.</p>');
+  return}
+ try{var h=await window.showDirectoryPicker();
+  try{localStorage.setItem("branleash_folder_name",h.name)}catch(e){}
+  folderStatus();say("📁 Folder chosen: "+h.name+". Content stays on your device by default.");
+ }catch(e){if(e&&e.name!=="AbortError")say("Folder was not chosen. You can try again anytime.")}};
+$("cloudBtn").onclick=function(){
+ openInfo("Cloud backup — optional, your choice",
+  '<p class="muted">By default your content stays on your own device/folder. Cloud backup is <b>optional</b>: your choice, your storage cost, and the full calculation is shown for your approval before anything is charged or uploaded.</p>'+
+  '<p class="muted">Automated cloud backup is in the connection phase (Coming Soon). Save your choice now and we will connect it with you — no charge today.</p>'+
+  '<p class="muted">If a device is lost without backup, its content is lost with it.</p>',
+  [{label:"Save: cloud backup when available",fn:async function(){
+     var c=await requireCtx();if(!c)return;
+     try{var sb=await BranleashOne.client();
+      var r=await sb.from("cloud_backup_settings").upsert(
+       [{business_id:c.bid,mode:"cloud",frequency:"weekly",understood_local_risk:true,updated_at:new Date().toISOString()}],
+       {onConflict:"business_id"});
+      if(r.error)throw r.error;
+      try{localStorage.setItem("branleash_cloud_backup",JSON.stringify({mode:"cloud",saved_at:new Date().toISOString()}))}catch(e){}
+      closeInfo();say("Cloud backup choice saved. No charge — calculation and approval come first when it connects.");
+     }catch(e){say("Could not save just now. Please try again in a moment.")}}},
+   {label:"Keep device folder only",ghost:true,fn:function(){closeInfo();
+     say("Kept on your device folder. You can add cloud backup anytime.")}}])};
+function ghlStatus(){
+ var g=null;try{g=JSON.parse(localStorage.getItem("branleash_ghl_request")||"null")}catch(e){}
+ if(g){$("ghlBadge").textContent="Requested — connection phase";
+  $("ghlStatus").textContent="Connection requested"+(g.sub_account_name?(" for "+g.sub_account_name):"")+". Not connected yet — we complete it with you in the connection phase."}}
+ghlStatus();
+$("ghlBtn").onclick=async function(){
+ if(!(await requireCtx()))return;
+ openInfo("GoHighLevel — optional",
+  '<p class="muted">Branleash works fully without GoHighLevel. Connect it only if you already use it, for optional marketing sync (opt-in contacts, tags, pipeline, appointments, campaign results).</p>'+
+  '<p class="muted"><b>Patient records, consultation notes and prescriptions never go to GoHighLevel.</b> Sending and spending still need your approval first. Opt-in only, always.</p>'+
+  '<p class="muted">Status: <b>Coming Soon / On Demand</b> — request the connection below. No password or API key is asked here, and nothing is fake-connected.</p>'+
+  '<label for="ghlName">Your GHL sub-account name</label><input id="ghlName" type="text" placeholder="e.g. My Clinic Marketing">'+
+  '<label class="check"><input type="checkbox" id="ghlApprove"> I approve this GHL connection request.</label>',
+  [{label:"Request GHL connection",fn:async function(){
+     if(!$("ghlApprove").checked){say("Please tick the approval box first.");return}
+     var c=await requireCtx();if(!c)return;
+     var payload={sub_account_name:$("ghlName").value.trim(),direction:"branleash-to-ghl",approved:true,saved_at:new Date().toISOString()};
+     try{var sb=await BranleashOne.client();
+      var r=await sb.from("integration_requests").insert([{business_id:c.bid,kind:"ghl",payload:payload,status:"requested"}]);
+      if(r.error)throw r.error;
+      try{localStorage.setItem("branleash_ghl_request",JSON.stringify(payload))}catch(e){}
+      closeInfo();ghlStatus();
+      say("GHL request saved. We will connect it with you in the connection phase.");
+     }catch(e){say("Could not save the request just now. Please try again in a moment.")}}}])};
 $("mcpCopy").onclick=function(){
  var v=$("mcpUrl").value;
- function done(){$("mcpMsg").textContent="✅ MCP URL copied. Connection opens after deployment (deploy pending).";}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done).catch(function(){$("mcpUrl").select();document.execCommand("copy");done();});}
- else{$("mcpUrl").select();document.execCommand("copy");done();}
-};
+ function done(){$("mcpMsg").textContent="✅ MCP URL copied. Connection opens after deployment (deploy pending)."}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done).catch(function(){$("mcpUrl").select();document.execCommand("copy");done()});
+ else{$("mcpUrl").select();document.execCommand("copy");done()}};
+function apiKeyStatus(){
+ var rec=null;try{rec=JSON.parse(localStorage.getItem("lm_api_key")||"null")}catch(e){}
+ $("apiKeyStatus").textContent=rec&&rec.prefix
+  ?"✅ Active key: "+rec.prefix+"… created "+new Date(rec.created).toLocaleString()+" · Permissions: "+(rec.permissions||[]).join(", ")+" · hash saved on server."
+  :"No API key yet. Generate one above, here in Branleash AI, when you are ready to connect your AI."}
+apiKeyStatus();
+async function sha256(t){
+ var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+ return Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("")}
+$("apiKeyGen").onclick=async function(){
+ var c=await requireCtx();if(!c)return;
+ var perms=[];
+ if($("permReports").checked)perms.push("view reports");
+ if($("permContacts").checked)perms.push("manage contacts");
+ if($("permTeam").checked)perms.push("manage team");
+ if($("permCampaigns").checked)perms.push("create campaigns");
+ if($("permApprove").checked)perms.push("approve plans");
+ if(!perms.length){say("Choose at least one permission for the key.");return}
+ var bytes=new Uint8Array(24);crypto.getRandomValues(bytes);
+ var key="brl_live_"+Array.prototype.map.call(bytes,function(b){return b.toString(16).padStart(2,"0")}).join("");
+ var rec={hash:await sha256(key),prefix:key.slice(0,16),created:new Date().toISOString(),permissions:perms};
+ try{var sb=await BranleashOne.client();
+  await sb.from("api_keys").update({revoked:true}).eq("business_id",c.bid).eq("revoked",false);
+  var r=await sb.from("api_keys").insert([{business_id:c.bid,key_hash:rec.hash,prefix:rec.prefix,permissions:perms}]);
+  if(r.error)throw r.error;
+ }catch(e){say("Key could not be saved on the server, so it was not created. Please try again in a moment.");return}
+ try{localStorage.setItem("lm_api_key",JSON.stringify(rec))}catch(e){}
+ $("apiKeyValue").textContent=key;$("apiKeyBox").style.display="block";apiKeyStatus();
+ say("✅ API key generated here in Branleash AI and saved securely. Copy it now — it will not be shown again.")};
+$("apiKeyCopy").onclick=function(){
+ var v=$("apiKeyValue").textContent;
+ if(navigator.clipboard)navigator.clipboard.writeText(v);
+ say("📋 Key copied. Paste it only inside your AI connector settings.")};
+$("apiKeyRevoke").onclick=async function(){
+ var rec=null;try{rec=JSON.parse(localStorage.getItem("lm_api_key")||"null")}catch(e){}
+ if(!rec){say("No API key to revoke.");return}
+ if(!confirm("Revoke this API key? Your AI will stop working with it immediately."))return;
+ try{var sb=await BranleashOne.client();
+  if(rec.hash)await sb.from("api_keys").update({revoked:true}).eq("key_hash",rec.hash);
+ }catch(e){}
+ try{localStorage.removeItem("lm_api_key")}catch(e){}
+ $("apiKeyBox").style.display="none";$("apiKeyValue").textContent="";apiKeyStatus();
+ say("🚫 API key revoked on the server. Generate a new one anytime, here in Branleash AI.")};
 function intFilter(){
  var q=$("intSearch").value.trim().toLowerCase(),shown=0,total=0;
  Array.prototype.forEach.call(document.querySelectorAll(".int-card"),function(c){
   total++;var hit=!q||c.textContent.toLowerCase().indexOf(q)>-1||(c.getAttribute("data-name")||"").indexOf(q)>-1;
-  c.style.display=hit?"":"none";if(hit)shown++;});
- $("intCount").textContent=q?(shown+" of "+total+" integrations match your search."):(total+" integrations — connect once, works in every software.");
-}
+  c.style.display=hit?"":"none";if(hit)shown++});
+ $("intCount").textContent=q?(shown+" of "+total+" integrations match your search."):(total+" integrations — connect once, here, works in every software.")}
 $("intSearch").addEventListener("input",intFilter);intFilter();
+acctMsg();
 </script></body></html>

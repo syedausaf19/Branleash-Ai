@@ -1,15 +1,19 @@
-# Branleash AI v12 — one-window Integrations (15 Dec 2026)
-Naya `integrations.html` + har page top nav, ai.html sidebar/drawer/profile,
-home/index card+button me 🔌 Integrations saaf visible.
-Honest status: Branleash AI/Groq Live; ChatGPT/Gemini/Claude/Perplexity/
-Mistral/Z.ai/DeepSeek/Grok + WhatsApp/Facebook/Instagram/YouTube/Email/
-TikTok/LinkedIn/Pinterest = Connect via SCMS Integrations (same account);
-Copilot/Telegram/SMS/X/Threads/Snapchat/Discord/LINE = Coming Soon.
-Fake Connected kahin nahi (status-read pattern v10 me nahi tha).
-MCP card: URL + copy + steps, deploy pending saaf. Folder/cloud + GHL
-optional (patient data kabhi nahi) cards. Search, dark/light, language,
-mobile. sw.js = branleash-ai-v12, integrations.html CORE cache me.
-Koi SQL nahi. 24 flat files.
-
-## v12 subscription operate-gate
-Branleash AI explains every software (guide/pricing/features), but command execute/handoff operates only subscribed softwares. Locked plan shows Subscribe and Approve is disabled; saveCommand re-checks access and blocks locked handoff. No new SQL.
+# Branleash AI v13 — check (15 Dec 2026)
+Integrations sab in-page: AI key modal (Test/Save/Disconnect, status
+badge), OAuth popup (YouTube/TikTok/LinkedIn/Pinterest/Email, review
+pending sach), Meta Embedded Signup/Pages yahin (live sending Meta
+verification ke baad), folder picker + cloud optional copy, GHL
+optional request (patient data kabhi nahi, fake connect nahi),
+MCP API key Generate/Copy-once/Revoke yahin Branleash AI page par
+(same api_keys table, sirf hash server par; MCP deploy pending sach).
+SCMS integrations link integrations.html me 0. Sign-in prompt wapas
+isi page par.
+ai.html: Work pipeline + Reports (sidebar + topbar), approve par work
+record Create/Publish/Report, status sach (Draft ready / Waiting your
+approval / Handed to SCMS; Published sirf asal confirmation par —
+default kabhi nahi), locked = explain only + Subscribe, handoff band.
+Duplicate Install/Sign In khatam (aik set).
+Performance: sw.js branleash-ai-v13 — HTML network-first, static
+stale-while-revalidate, preconnect supabase+cdn, FB SDK lazy click par,
+knowledge file sirf ai/knowledge pages par. Contrast behtar, theme
+har page, English UI. SQL naya nahi. 24 flat files.

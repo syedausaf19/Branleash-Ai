@@ -3,11 +3,13 @@
 <title>Branleash AI — Business, On Your Command</title>
 <meta name="description" content="Branleash AI operates SCMS, SCCMS, GADMS, BMS and CMS on your command — chat or voice, in your language.">
 <meta name="theme-color" content="#0a7d4f">
+<link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/icon-branleash-180.png">
 <style>
-:root{--green:#0a7d4f;--green2:#0b9a63;--dark:#0b2e21;--ink:#1a2420;--muted:#66756d;--line:#e6ebe8;--bg:#fff;--side:#f7f8f7;--card:#fff;--soft:#eef5f1;--user:#eef5f1;--hover:#eef1ef;--shadow:0 8px 30px rgba(20,32,26,.12);--r:18px}
-body.dark{--ink:#ecefec;--muted:#a3ada6;--line:#2e3531;--bg:#212121;--side:#171717;--card:#2a2a2a;--soft:#2f3a34;--user:#2f3a34;--hover:#2c2c2c;--shadow:0 8px 30px rgba(0,0,0,.5)}
+:root{--green:#0a7d4f;--green2:#0b9a63;--dark:#0b2e21;--ink:#1a2420;--muted:#43564b;--line:#e6ebe8;--bg:#fff;--side:#f7f8f7;--card:#fff;--soft:#eef5f1;--user:#eef5f1;--hover:#eef1ef;--shadow:0 8px 30px rgba(20,32,26,.12);--r:18px}
+body.dark{--ink:#ecefec;--muted:#c0c9c2;--line:#2e3531;--bg:#212121;--side:#171717;--card:#2a2a2a;--soft:#2f3a34;--user:#2f3a34;--hover:#2c2c2c;--shadow:0 8px 30px rgba(0,0,0,.5)}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a{color:var(--green);text-decoration:none}
@@ -163,6 +165,12 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
  .model small{display:none}.langwrap select{max-width:86px}
  .welcome{padding-top:6vh}.toolpill span{display:none}.toolpill{padding:8px 10px}
 }
+.workrec{border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px}
+.workrec h5{margin:0 0 4px;font-size:15px}.workrec .st{font-weight:800;color:var(--green);font-size:13px}
+.stage{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.stage .n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:12.5px}
+.stage small{color:var(--muted);display:block}.stage .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.draftbox{background:var(--soft);border-radius:12px;padding:11px 13px;white-space:pre-wrap;font-size:13.5px;line-height:1.55;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
 <body>
@@ -175,6 +183,7 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 <div class="foot">
 <button class="nav" id="appsBtn" type="button">⬢ <span data-i18n="all_soft">All softwares &amp; free services</span></button>
 <a class="nav" href="/integrations.html">🔌 <span data-i18n="integrations">Integrations</span></a>
+<button class="nav" id="workBtn" type="button">📊 <span>Work &amp; Reports</span></button>
 <a class="nav" href="/knowledge.html">🧠 <span data-i18n="ai_knowledge">AI Knowledge</span></a>
 <div class="menuwrap">
 <button class="profile" id="profileBtn" type="button" aria-haspopup="menu" aria-expanded="false">
@@ -197,6 +206,7 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 </div>
 <span class="sp"></span>
 <label class="langwrap" title="Language">🌐<select id="langSel" aria-label="Language"></select></label>
+<button class="pillbtn" id="workBtnTop" type="button" title="Work pipeline and reports">📊 <span class="hide-sm">Reports</span></button>
 <button class="pillbtn" id="installBtn" type="button" title="Download / Install">⬇ <span class="hide-sm">Install</span></button>
 <button class="pillbtn solid" id="authBtn" type="button">Sign In</button>
 </div>
@@ -241,6 +251,13 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 <a class="btn ghost" href="/integrations.html">🔌 Integrations</a>
 <a class="btn ghost" href="/subscription.html">One subscription</a>
 <a class="btn ghost" href="/guide.html">Guide</a></div>
+</aside>
+<aside class="drawer" id="workDrawer" aria-label="Work pipeline and reports">
+<div style="display:flex;align-items:flex-start;gap:10px">
+<div><h3>📊 Work pipeline &amp; Reports</h3>
+<p class="sub">Creator → worker → executor. Every approved command becomes a work record here: <b>1 Create</b> (Branleash AI prepares the draft/plan; SCCMS tools hand off only if subscribed), <b>2 Publish</b> (channel plan handed to SCMS; approval + full calculation first; a channel that is not live stays Coming Soon — never a fake publish), <b>3 Report</b> (what was made, where it goes, result, and cost — actual cost is shown only when really known).</p></div>
+<button class="iconbtn" id="workClose" type="button" aria-label="Close" style="margin-left:auto">✕</button></div>
+<h4>Your work records</h4><div id="workList"></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
@@ -325,7 +342,7 @@ $("modelBtn").onclick=function(e){e.stopPropagation();toggleMenu("modelMenu",thi
 $("plusBtn").onclick=function(e){e.stopPropagation();renderTools();toggleMenu("plusMenu",this)};
 $("profileBtn").onclick=function(e){e.stopPropagation();toggleMenu("profileMenu",this)};
 document.addEventListener("click",function(e){if(!e.target.closest(".menuwrap"))closeMenus()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMenus();closeDrawer();
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMenus();closeDrawer();closeWork();
  if(window.innerWidth<=860){$("shell").classList.add("closed");$("scrim").classList.remove("show")}}});
 /* ---------- sidebar / drawer / theme / language ---------- */
 if(window.innerWidth<=860||localStorage.getItem("branleash_ai_side")==="closed")$("shell").classList.add("closed");
@@ -333,7 +350,7 @@ $("burger").onclick=function(){
  var closed=$("shell").classList.toggle("closed");
  localStorage.setItem("branleash_ai_side",closed?"closed":"open");
  $("scrim").classList.toggle("show",!closed&&window.innerWidth<=860)};
-$("scrim").onclick=function(){$("shell").classList.add("closed");$("scrim").classList.remove("show");closeDrawer()};
+$("scrim").onclick=function(){$("shell").classList.add("closed");$("scrim").classList.remove("show");closeDrawer();closeWork()};
 function openDrawer(){renderTasks();$("drawer").classList.add("open");$("scrim").classList.add("show")}
 function closeDrawer(){$("drawer").classList.remove("open");
  if($("shell").classList.contains("closed"))$("scrim").classList.remove("show")}
@@ -553,7 +570,7 @@ function planCard(b,plan,prompt,msgRef){
    stps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol><small>"+esc(T("gate_"+(c.approval||"none")))+"</small>";
   var row=document.createElement("div");row.className="row";
   var open=document.createElement("a");open.className="btn ghost";open.textContent=T("open")+" "+c.app+" ↗";
-  open.href=BranleashOne.appUrl(c.app,c.page);open.target="_blank";open.rel="noopener";
+  open.href=BranleashOne.appUrl(c.app,c.page);open.target="_blank";open.rel="noopener";open.dataset.app=c.app;open.className="btn ghost plan-open";
   row.appendChild(open);p.appendChild(row);b.appendChild(p);});
  var lockNote=document.createElement("div");lockNote.className="plan";lockNote.style.display="none";b.appendChild(lockNote);
  var row2=document.createElement("div");row2.className="row";row2.style.marginTop="14px";
@@ -567,6 +584,7 @@ function planCard(b,plan,prompt,msgRef){
    if(msgRef){msgRef.approved=true;saveChats()}
    ok.textContent="✓ "+T("sent_hub");no.disabled=true;
    addTask(chain.map(function(c){return curLang()==="roman-ur"?c.title:(c.titleEn||c.title)}).join(" → "),T("hub_wait"));
+   createWorkRecord(plan,prompt,chain);
    var msg=T("done_msg").replace("{apps}",chain.map(function(c){return c.app}).join(", "));
    pushMsg("ai",msg);bubble("ai",msg);speak(msg);
   }catch(e){ok.disabled=false;ok.textContent=T("approve_retry");
@@ -578,10 +596,62 @@ function planCard(b,plan,prompt,msgRef){
   var locked=chain.map(function(c){return c.app}).filter(function(a,i,arr){return BranleashOne.apps[a]&&!acc.apps[a]&&arr.indexOf(a)===i});
   if(!locked.length)return;
   ok.disabled=true;ok.textContent="🔒 "+locked.join(", ")+" — subscription needed";
+  b.querySelectorAll(".plan-open").forEach(function(a){
+   if(locked.indexOf(a.dataset.app)>-1){a.href="/subscription.html";a.removeAttribute("target");
+    a.textContent="🔒 "+a.dataset.app+" — Subscribe to operate";}});
   lockNote.style.display="block";
   lockNote.innerHTML="<b>🔒 "+esc(locked.join(", "))+"</b> — I can explain this software, its guide and pricing, but I can operate only the software you are subscribed to. Subscribe to unlock operation. "+
    '<a class="btn" href="/subscription.html">Subscribe</a>';
  });}
+/* ---------- v13 work pipeline + reports (creator/worker/executor) ---------- */
+function workRecords(){try{return JSON.parse(localStorage.getItem("branleash_ai_work")||"[]")}catch(e){return[]}}
+function saveWork(r){try{localStorage.setItem("branleash_ai_work",JSON.stringify(r.slice(0,50)))}catch(e){}}
+function createWorkRecord(plan,prompt,chain){
+ var apps=chain.map(function(c){return c.app});
+ var titles=chain.map(function(c){return c.titleEn||c.title});
+ var draft="Draft prepared by Branleash AI for: \u201C"+String(prompt||"").slice(0,220)+"\u201D\n"+
+  "Plan: "+chain.map(function(c,i){return (i+1)+") "+c.app+" — "+(c.titleEn||c.title)}).join("  ")+"\n"+
+  "Next: finish the design/content in SCCMS if subscribed, then publish through SCMS after your approval and the full calculation.";
+ var rec={id:"w"+Date.now(),ts:Date.now(),prompt:String(prompt||"").slice(0,400),apps:apps,titles:titles,
+  draft:draft,status:apps.indexOf("SCMS")>-1?"Handed to SCMS":"Draft ready",
+  publish:apps.indexOf("SCMS")>-1?"Waiting your approval":"Waiting your approval",
+  result:"Not published yet — no publish confirmation received.",
+  cost:"Estimate shown in SCMS before approval; actual cost unknown until it really runs."};
+ var r=workRecords();r.unshift(rec);saveWork(r);renderWork();
+ toast("📊 Work record created — see Work & Reports");}
+function renderWork(){
+ var list=$("workList");if(!list)return;var recs=workRecords();
+ if(!recs.length){list.innerHTML='<div class="task">📊<div><b>No work records yet</b><small>Give a command and approve its plan — Create → Publish → Report will appear here with honest status.</small></div></div>';return}
+ getAccess().then(function(acc){
+  list.innerHTML="";
+  recs.forEach(function(rec){
+   var d=document.createElement("div");d.className="workrec";
+   var sccmsOpen=acc&&acc.apps&&acc.apps.SCCMS,scmsOpen=acc&&acc.apps&&acc.apps.SCMS;
+   var createBtn=sccmsOpen?'<a class="btn ghost" target="_blank" rel="noopener" href="'+BranleashOne.appUrl("SCCMS","editor.html")+'">Open SCCMS tools ↗</a>'
+     :'<a class="btn ghost" href="/subscription.html">🔒 SCCMS — Subscribe to operate</a>';
+   var pubBtn=scmsOpen?'<a class="btn ghost" target="_blank" rel="noopener" href="'+BranleashOne.appUrl("SCMS","planner.html")+'">Open SCMS Planner ↗</a>'
+     :'<a class="btn ghost" href="/subscription.html">🔒 SCMS — Subscribe to operate</a>';
+   d.innerHTML='<h5>'+esc(rec.titles.join(" → "))+'</h5><span class="st">'+esc(rec.status)+'</span>'+
+    '<div class="stage"><span class="n">1</span><div><b>Create — Draft ready</b><small>'+esc(rec.prompt)+'</small>'+
+    '<div class="draftbox">'+esc(rec.draft)+'</div><div class="row">'+createBtn+
+    '<button class="btn ghost" type="button" data-copy="'+rec.id+'">Copy draft</button></div></div></div>'+
+    '<div class="stage"><span class="n">2</span><div><b>Publish — '+esc(rec.publish)+'</b>'+
+    '<small>Channel plan goes through SCMS. Full calculation + your approval first. A channel that is not connected/live stays Coming Soon — this record never claims Published without real confirmation.</small>'+
+    '<div class="row">'+pubBtn+'</div></div></div>'+
+    '<div class="stage"><span class="n">3</span><div><b>Report</b><small>Made: draft + plan above. Goes to: '+esc(rec.apps.join(", "))+
+    '. Result: '+esc(rec.result)+' Cost: '+esc(rec.cost)+'</small>'+
+    '<div class="row"><button class="btn ghost" type="button" data-del="'+rec.id+'">Delete record</button></div></div></div>';
+   list.appendChild(d)});
+  list.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){
+   var rec=workRecords().filter(function(x){return x.id===b.getAttribute("data-copy")})[0];
+   if(rec&&navigator.clipboard)navigator.clipboard.writeText(rec.draft);toast("Draft copied")}});
+  list.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+   saveWork(workRecords().filter(function(x){return x.id!==b.getAttribute("data-del")}));renderWork()}});
+ });}
+function openWork(){renderWork();$("workDrawer").classList.add("open");$("scrim").classList.add("show")}
+function closeWork(){$("workDrawer").classList.remove("open");
+ if($("shell").classList.contains("closed"))$("scrim").classList.remove("show")}
+$("workBtn").onclick=openWork;$("workBtnTop").onclick=openWork;$("workClose").onclick=closeWork;
 function pushMsg(who,text,extra){
  var c=cur();
  if(!c){c={id:"c"+Date.now(),title:text.slice(0,60),ts:Date.now(),msgs:[]};chats.unshift(c);curId=c.id}

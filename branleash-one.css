@@ -1,4 +1,4 @@
-:root{--green:#0a7d4f;--dark:#0b2e21;--ink:#14201a;--muted:#5a6b62;--line:#dfe8e2;--bg:#f4f8f5;--card:#fff;--radius:18px}
+:root{--green:#0a7d4f;--dark:#0b2e21;--ink:#14201a;--muted:#42544a;--line:#dfe8e2;--bg:#f4f8f5;--card:#fff;--radius:18px}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--green)}button{font:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none}
@@ -60,7 +60,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:12px;border-bottom:1px s
 
 /* v10: dark theme on EVERY page (was ai.html only). Same saved key
    branleash_ai_theme; light-on-dark text, never hard-fixed. */
-body.dark{--ink:#ecefec;--muted:#a3ada6;--line:#2e3531;--bg:#171a18;--card:#232825;--dark:#0b2e21}
+body.dark{--ink:#ecefec;--muted:#c0c9c2;--line:#2e3531;--bg:#171a18;--card:#232825;--dark:#0b2e21}
 body.dark .top{background:rgba(23,26,24,.92)}
 body.dark .btn.ghost,body.dark .panel,body.dark .chip,body.dark .iconbtn,
 body.dark .bubble,body.dark .composer-in,body.dark .chat-top{background:var(--card);color:var(--ink)}
