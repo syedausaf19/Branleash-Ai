@@ -264,6 +264,7 @@ body.dark .warnline{color:#fcd34d}
 <button class="iconbtn" id="workClose" type="button" aria-label="Close" style="margin-left:auto">✕</button></div>
 <h4>🏁 Final approval — content + payment, one place</h4>
 <p class="sub">Work your connected AI (Claude / ChatGPT) prepared appears here for the one end approval: check the content and the total bill together, approve once. Sending still happens only on a live channel — never fake.</p>
+<p class="sub" data-i18n="trust_delivery_h">Delivery reports — queued is not delivered</p><p class="sub"><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a> · <a href="/terms.html"><span data-i18n="trust_read_policy">Read Terms, Privacy &amp; Refund Policy</span></a></p>
 <div id="approvalList"><div class="task">⏳<div><b>Loading approvals…</b></div></div></div>
 <button class="btn ghost" type="button" id="approvalRefresh">↻ Refresh approvals</button>
 <h4>Your work records</h4><div id="workList"></div>
@@ -669,7 +670,9 @@ async function showBillPopup(chain,paidSteps,onApprove){
   if(amt!=null)total+=amt;
   rows+='<div class="billrow"><span>'+esc(c.app)+" — "+esc(c.titleEn||c.title)+'</span><b>'+esc(label)+"</b></div>";
  });
- rows+='<div class="billrow"><span><b>Estimated total (known charges)</b></span><b>'+money(total)+"</b></div>";
+ rows+='<div class="billrow"><span><b>'+esc(T("trust_estimate"))+'</b></span><b>'+money(total)+"</b></div>";
+ rows+='<div class="billrow"><span>'+esc(T("trust_max_limit"))+'</span><b>'+money(total)+"</b></div>";
+ rows+='<p class="sub" style="margin-top:10px">'+esc(T("trust_cap_rule"))+" "+esc(T("trust_no_expiry"))+"</p>";
  if(wallet!=null)rows+='<div class="billrow"><span>👛 Wallet</span><b>'+money(wallet)+'</b></div>'+
   '<div class="billrow"><span>👛 Wallet after (estimate)</span><b>'+money(wallet-total)+"</b></div>";
  rows+='<p class="sub" style="margin-top:10px">Payment abhi nahi katega. End me content dekh kar content + payment aik saath approve karoge — tabhi charge hoga, wo bhi sirf jab kaam asal me chale (live channel par).</p>';
@@ -746,15 +749,29 @@ async function loadServerApprovals(){
    var when=a.created_at?new Date(a.created_at).toLocaleString():"";
    var liveNote=ch==="whatsapp"?"⚠️ WhatsApp customer sending is not live yet (Meta business verification pending) — ye end approval content + payment ki hai, lekin sending tabhi hogi jab channel live hoga. Abhi kuch send ya charge nahi hoga."
      :"⚠️ Ye end approval hai — content + payment aik saath. Sending sirf live channel par hogi; channel live na ho to kuch send ya charge nahi hoga.";
-   var calc=camp?('<div class="calcbox">📣 Channel <b>'+esc(ch.toUpperCase())+(camp.destination_country?" → "+esc(camp.destination_country):"")+'</b><br>✅ Opt-in contacts fit <b>'+fit+'</b><br>💲 Rate per message <b>'+money(rate)+'</b><br>🧮 Estimated total <b>'+money(total)+'</b>'+(wallet!=null?'<br>👛 Wallet <b>'+money(wallet)+'</b><br>👛 Wallet after (estimate) <b>'+money(wallet-total)+'</b>':"")+'</div>')
-     :(a.amount_usd?'<div class="calcbox">💲 Amount requested <b>'+money(a.amount_usd)+'</b>'+(wallet!=null?'<br>👛 Wallet <b>'+money(wallet)+'</b>':"")+'</div>':"");
+   var maxLimit=parseFloat(a.max_amount_usd||a.max_limit_usd||a.spending_limit_usd)||total;
+   var expiryRaw=a.expires_at||a.expiry_at||a.valid_until||null;
+   var expired=!!(expiryRaw&&new Date(expiryRaw).getTime()<Date.now());
+   apprCache[a.id].expired=expired;apprCache[a.id].maxLimit=maxLimit;
+   var calc='<div class="calcbox">'
+     +(camp?'📣 Channel <b>'+esc(ch.toUpperCase())+(camp.destination_country?" → "+esc(camp.destination_country):"")+'</b><br>':"")
+     +'✅ '+esc(T("trust_audience"))+' <b>'+(camp?fit:esc(a.audience||a.audience_count||T("trust_not_set")))+'</b><br>'
+     +(camp?'💲 Rate per message <b>'+money(rate)+'</b><br>':"")
+     +'🧮 '+esc(T("trust_estimate"))+' <b>'+money(total)+'</b><br>'
+     +'🛑 '+esc(T("trust_max_limit"))+' <b>'+money(maxLimit)+'</b><br>'
+     +esc(T("trust_cap_rule"))+'<br>'
+     +'⏳ '+esc(T("trust_expiry"))+' <b>'+(expiryRaw?esc(new Date(expiryRaw).toLocaleString()):esc(T("trust_not_set")))+'</b>'
+     +(expired?'<br><b>'+esc(T("trust_expired"))+'</b>':(expiryRaw?"":'<br>'+esc(T("trust_no_expiry"))))
+     +(wallet!=null?'<br>👛 Wallet <b>'+money(wallet)+'</b><br>👛 Wallet after (estimate) <b>'+money(wallet-total)+'</b>':"")
+     +'</div>';
    var d=document.createElement("div");d.className="apprcard";
    d.innerHTML='<h5>⏳ '+esc(a.title||"Approval request")+'</h5>'+
     '<div class="meta">🤖 Command by: <b>'+esc(srcLabel(a.source))+'</b>'+(when?" · "+esc(when):"")+' · Status: <b>Pending your approval</b></div>'+
+    '<div class="meta"><b>'+esc(T("trust_preview"))+'</b></div>'+
     (camp?'<div class="draftbox">'+esc(camp.message_text||a.detail||"")+'</div>':(a.detail?'<div class="draftbox">'+esc(a.detail)+'</div>':""))+
     calc+'<div class="warnline">'+liveNote+'</div>'+
     '<div class="stage"><div><div class="row">'+
-    '<button class="btn" type="button" data-appr-ok="'+a.id+'">✅ Approve content + payment</button>'+
+    '<button class="btn" type="button" '+(expired?'disabled ':'')+'data-appr-ok="'+a.id+'">✅ Approve content + payment</button>'+
     '<button class="btn ghost" type="button" data-appr-no="'+a.id+'">✕ Reject</button>'+
     (camp?'<a class="btn ghost" target="_blank" rel="noopener" href="'+BranleashOne.appUrl("SCMS","campaigns.html")+'">Open SCMS campaign ↗</a>':"")+
     '</div></div></div>';

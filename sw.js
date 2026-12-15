@@ -1,7 +1,7 @@
 // Branleash One service worker v18: HTML network-first (cache fallback);
 // static assets stale-while-revalidate (instant + fresh next load).
-const CACHE="branleash-ai-v19";
-const CORE=["/","/index.html","/home.html","/ai.html","/login.html","/subscription.html","/guide.html","/knowledge.html","/integrations.html","/branleash-knowledge.js","/branleash-one.css","/branleash-one.js","/manifest.json","/icon-branleash-192.png","/icon-branleash-512.png"];
+const CACHE="branleash-ai-v22";
+const CORE=["/","/index.html","/home.html","/ai.html","/login.html","/subscription.html","/guide.html","/knowledge.html","/integrations.html","/voice-webinar.html","/trust.html","/terms.html","/branleash-knowledge.js","/branleash-one.css","/branleash-one.js","/manifest.json","/icon-branleash-192.png","/icon-branleash-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{

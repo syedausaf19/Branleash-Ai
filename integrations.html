@@ -30,7 +30,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a class="on" href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a></nav>
+<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a class="on" href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero"><span class="pill" data-i18n="int_pill">🔌 One window · Connect once</span>
@@ -428,12 +428,13 @@ $("apiKeyGen").onclick=async function(){
  if($("permCampaigns").checked)perms.push("create campaigns");
  if($("permApprove").checked)perms.push("approve plans");
  if(!perms.length){say("Choose at least one permission for the key.");return}
- if(!confirm("Generate a new key? Your old key stops working immediately, and any AI connector using it must be deleted and added again with the new key."))return;
+ if(!confirm("Generate a new key? Your old key keeps working for 7 more days (grace period) so your AI connector does not break. Put the new key in your connector within 7 days."))return;
  var bytes=new Uint8Array(24);crypto.getRandomValues(bytes);
  var key="brl_live_"+Array.prototype.map.call(bytes,function(b){return b.toString(16).padStart(2,"0")}).join("");
  var rec={hash:await sha256(key),prefix:key.slice(0,16),created:new Date().toISOString(),permissions:perms};
  try{var sb=await BranleashOne.client();
-  await sb.from("api_keys").update({revoked:true}).eq("business_id",c.bid).eq("revoked",false);
+  var _g=await sb.from("api_keys").update({grace_until:new Date(Date.now()+7*86400000).toISOString(),superseded_at:new Date().toISOString()}).eq("business_id",c.bid).eq("revoked",false).is("grace_until",null);
+  if(_g.error)await sb.from("api_keys").update({revoked:true}).eq("business_id",c.bid).eq("revoked",false);
   var r=await sb.from("api_keys").insert([{business_id:c.bid,key_hash:rec.hash,prefix:rec.prefix,permissions:perms}]);
   if(r.error)throw r.error;
   var v=await sb.from("api_keys").select("key_hash,revoked").eq("key_hash",rec.hash).maybeSingle();
@@ -441,7 +442,7 @@ $("apiKeyGen").onclick=async function(){
  }catch(e){say("Key could not be saved on the server, so it was not created. Please try again in a moment.");return}
  try{localStorage.setItem("lm_api_key",JSON.stringify(rec))}catch(e){}
  $("apiKeyValue").textContent=key;$("apiKeyBox").style.display="block";apiKeyStatus();
- say("✅ API key generated and verified on the server. Copy the full 57-character key now, delete any old connector in your AI app, and add it again with this key. Do not press Generate again.")};
+ say("✅ API key generated and verified on the server. Copy the full 57-character key now and put it in your AI connector. Your old key keeps working for 7 days, so nothing breaks. Do not press Generate again.")};
 $("apiKeyCopy").onclick=function(){
  var v=$("apiKeyValue").textContent;
  if(navigator.clipboard)navigator.clipboard.writeText(v);

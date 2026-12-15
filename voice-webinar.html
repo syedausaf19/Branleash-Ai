@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a7d4f"><title>Voice Call &amp; Webinar — Branleash AI by Branleash</title>
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
+<style>:root{--brand:#0a7d4f}</style><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:var(--brand-soft,#f2f7f4);margin:0;color:#17251e}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{color:var(--brand,#0a7d4f);font-size:28px;margin:8px 0}h3{color:var(--brand,#0a7d4f);margin-top:0}
+.panel{background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9d4cd;border-radius:9px;font-size:16px;background:#fff;color:#17251e}
+button,.btn{display:inline-block;background:var(--brand,#0a7d4f);color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;margin:6px 6px 6px 0;min-height:44px}
+button.ghost,.btn.ghost{background:#fff;color:var(--brand,#0a7d4f);border:2px solid var(--brand,#0a7d4f)}
+.badge{display:inline-block;background:#fff3cd;color:#4a3800;padding:5px 10px;border-radius:20px;font-weight:700;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.item{border:1px solid #e2e8e4;border-radius:11px;padding:12px;margin:8px 0;background:#fafcfa}
+.preview{border:2px dashed #c9d4cd;border-radius:14px;padding:26px;text-align:center;background:#fff}
+.muted{color:#4c5d53}canvas{border:1px solid #c9d4cd;border-radius:10px;background:#fff;touch-action:none;max-width:100%}
+@media(max-width:760px){h1{font-size:23px}.wrap{padding:14px 10px 50px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><a class="btn ghost" href="/ai.html">← Dashboard</a><b>Branleash AI by Branleash</b></div>
+<h1>Voice Call &amp; Webinar</h1>
+<p class="muted">Build, preview and download. Saved on this device.</p>
+
+<p><span class="badge">Coming Soon</span> <span class="muted">Coming Soon — connection needed before this can go live.</span></p>
+<div class="grid"><section class="panel"><h3>Voice Call / IVR</h3>
+<label>Business name</label><input id="bn2">
+<label>Script</label><textarea id="sc" rows="3">Assalam-o-Alaikum, welcome. Press 1 for sales, press 2 for support.</textarea>
+<h3>IVR menu</h3>
+<div class="row"><input id="key" placeholder="Press" maxlength="2"><input id="act" placeholder="Title"><button onclick="addIvr()">Add</button></div>
+<div id="ivr"></div>
+<button onclick="saveVoice()">Save</button><p id="msg" role="status"></p></section>
+<section class="panel"><h3>Webinar</h3>
+<label>Title</label><input id="wt"><label>Date</label><input id="wd" type="datetime-local">
+<label>Link</label><input id="wl" placeholder="https://">
+<button onclick="saveWebinar()">Save</button>
+<h3>Registrations</h3>
+<label>Name</label><input id="rn"><label>Phone</label><input id="rp">
+<button onclick="addReg()">Register</button><div id="regs"></div>
+<button class="ghost" onclick="exportRegs()">Export</button></section></div>
+
+<section class="panel"><h3>Branleash AI</h3>
+<p class="muted">Voice Call / IVR aur Webinar ka plan yahan banta hai. Asal call aur live webinar provider connection ke baad chalega — Coming Soon. Command example: "Webinar banao, registrations kholo" ya "IVR menu banao". Paid kaam hamesha calculation + approval ke baad.</p></section>
+
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/html'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+function msg(t){var m=$('msg');if(m)m.textContent=t}
+
+var ivr=load('bl_ivr',[{k:'1',a:'Sales'},{k:'2',a:'Support'}]),regs=load('bl_webinar_regs',[]);
+function drawIvr(){$('ivr').innerHTML=ivr.map(function(x,i){return '<div class="item"><b>Press '+esc(x.k)+'</b> — '+esc(x.a)+' <button class="ghost" onclick="delIvr('+i+')">Delete</button></div>'}).join('')}
+function addIvr(){if(!$('key').value||!$('act').value)return;ivr.push({k:$('key').value,a:$('act').value});save('bl_ivr',ivr);$('key').value='';$('act').value='';drawIvr()}
+function delIvr(i){ivr.splice(i,1);save('bl_ivr',ivr);drawIvr()}
+function saveVoice(){save('bl_voice',{bn:$('bn2').value,sc:$('sc').value});msg('Saved.')}
+function saveWebinar(){save('bl_webinar',{t:$('wt').value,d:$('wd').value,l:$('wl').value});msg('Saved.')}
+function drawRegs(){$('regs').innerHTML=regs.map(function(r,i){return '<div class="item"><b>'+esc(r.name)+'</b> — '+esc(r.phone)+' <button class="ghost" onclick="delReg('+i+')">Delete</button></div>'}).join('')||'<p class="muted">—</p>'}
+function addReg(){if(!$('rn').value.trim()||!$('rp').value.trim()){msg('Name / Phone');return}
+regs.push({name:$('rn').value.trim(),phone:$('rp').value.trim()});save('bl_webinar_regs',regs);$('rn').value='';$('rp').value='';drawRegs()}
+function delReg(i){regs.splice(i,1);save('bl_webinar_regs',regs);drawRegs()}
+function exportRegs(){download('webinar-registrations.csv','name,phone\n'+regs.map(function(r){return r.name+','+r.phone}).join('\n'),'text/csv')}
+var v=load('bl_voice',null);if(v){$('bn2').value=v.bn;$('sc').value=v.sc}
+var w=load('bl_webinar',null);if(w){$('wt').value=w.t;$('wd').value=w.d;$('wl').value=w.l}
+drawIvr();drawRegs();
+
+</script><script src="/branleash-one.js"></script></body></html>
