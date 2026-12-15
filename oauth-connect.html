@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branleash — Connect</title><style>body{font-family:system-ui,sans-serif;background:#f4f7f5;margin:0;display:grid;place-items:center;min-height:100vh}
+.card{background:#fff;border:1px solid #dfe7e2;border-radius:16px;padding:28px;max-width:420px;width:92%}
+h1{font-size:20px;margin:0 0 8px}p{color:#445;font-size:14px;line-height:1.5}input[type=text]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5cf;border-radius:10px;margin:10px 0}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#0a7d4f;color:#fff;font-size:16px;cursor:pointer}
+.err{background:#fdecec;color:#8a1f1f;padding:10px;border-radius:10px;font-size:14px;display:none}.small{font-size:12px;color:#667}</style></head>
+<body><div class="card"><h1>Connect Branleash</h1>
+<p>Your AI will be able to read your Branleash status and reports, create drafts, and request approvals. It cannot send messages or spend money — that always needs your approval inside Branleash.</p>
+<div class="err" id="err"></div>
+<form method="POST" action="https://knobvpnvbvdgogkmldby.supabase.co/functions/v1/branleash-mcp/authorize" id="f">
+<label class="small">Paste your Branleash API key (Branleash AI &gt; Integrations &gt; Generate API Key)</label>
+<input type="text" name="api_key" autocomplete="off" placeholder="brl_live_..." required>
+<button type="submit">Approve connection</button></form>
+<p class="small">Your key is checked on the Branleash server and is not shared with the AI. Disconnect anytime by revoking the key in Branleash AI &gt; Integrations.</p>
+</div><script>
+var q=new URLSearchParams(location.search),f=document.getElementById('f');
+['client_id','redirect_uri','state','code_challenge','code_challenge_method','scope','response_type'].forEach(function(k){
+  var i=document.createElement('input');i.type='hidden';i.name=k;i.value=q.get(k)||'';f.appendChild(i);});
+if(q.get('error')){var e=document.getElementById('err');e.textContent=q.get('error');e.style.display='block';}
+</script></body></html>
