@@ -9,13 +9,13 @@
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a class="on" href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a></nav>
+<nav class="nav"><a class="on" href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero"><span class="pill" id="planPill">Free services open</span>
 <h1 id="hello" data-i18n="my_h">Which software do you want to open?</h1>
 <p>Open any software and use its free services. Paid features open with the one pack subscription — or with that software's own subscription. Branleash AI is complementary with every software, so let it do the work on your command.</p>
-<p><a class="btn" href="/ai.html" data-i18n="command_ai">✨ Command Branleash AI</a></p>
+<p><a class="btn" href="/ai.html" data-i18n="command_ai">✨ Command Branleash AI</a> <a class="btn ghost" href="/integrations.html" data-i18n="integrations">🔌 Integrations</a></p>
 <p id="msg" role="status"></p></section>
 
 <div class="grid" id="apps"></div>
@@ -42,6 +42,9 @@ function render(acc){
  var ai=document.createElement("a");ai.className="card";ai.href="/ai.html";
  ai.innerHTML="<span class='ic'>✨</span><b>Branleash AI</b><span>"+BranleashOne.t("ai_card_sub")+"</span><span class='badge'>"+BranleashOne.t("always_here")+"</span>";
  g.appendChild(ai);
+ var ig=document.createElement("a");ig.className="card";ig.href="/integrations.html";
+ ig.innerHTML="<span class='ic'>🔌</span><b>Integrations</b><span>"+BranleashOne.t("int_card")+"</span><span class='badge'>AI engines · Channels · MCP/API</span>";
+ g.appendChild(ig);
  $("freeList").innerHTML=Object.keys(BranleashOne.apps).map(function(k){
    return "<p><b>"+k+":</b> "+BranleashOne.apps[k].free.join(", ")+"</p>";}).join("");
  $("planPill").textContent = acc.pack ? (BranleashOne.t("pack_active")+(acc.packPlan?" — "+acc.packPlan:"")+" · "+BranleashOne.t("all_five_open"))

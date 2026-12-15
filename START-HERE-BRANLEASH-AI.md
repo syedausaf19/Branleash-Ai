@@ -1,4 +1,35 @@
-# Branleash AI v9 — Start Here (14 Dec 2026)
+# Branleash AI v12 — Start Here (15 Dec 2026)
+
+## v12 — one-window Integrations (15 Dec 2026)
+- Naya page `integrations.html`: customer Branleash AI khole, **🔌 Integrations**
+  saaf dikhta hai — har page ke top nav me, ai.html sidebar + drawer + profile
+  menu me, aur home/index par card + button.
+- Copy saaf: "Integrate once here — works automatically in SCMS, SCCMS,
+  GADMS, BMS, CMS (one account, one business)." Locked paid locked rahega,
+  Branleash AI complementary (alag subscription nahi), tokens server par
+  encrypted (browser me kabhi nahi), disconnect kabhi bhi, bhejne/kharch
+  par approval pehle.
+- AI engines: Branleash AI/Groq **Live** (built-in); ChatGPT, Gemini, Claude,
+  Perplexity, Mistral, Z.ai, DeepSeek, Grok = **Connect** (SCMS Integrations
+  deep link, same account/business); Copilot = Coming Soon.
+- Channels: WhatsApp, Facebook, Instagram, YouTube, Email/Gmail, TikTok,
+  LinkedIn, Pinterest = Connect (SCMS Integrations); Telegram, SMS, X,
+  Threads, Snapchat, Discord, LINE = Coming Soon. **Fake Connected kahin
+  nahi** — v10 code me connection-status read ka safe pattern nahi tha, is
+  liye Connect via SCMS likha hai; page sirf sign-in/business status sach
+  check karke dikhata hai.
+- MCP/API card: URL + Copy button + guide steps; **deploy pending** saaf
+  likha hai (server code ready, deploy ke baad connect hoga). Key customer
+  khud SCMS Integrations me banayega, chat me kabhi nahi. Tools read/draft/
+  approval only — sending/spending tool nahi.
+- Folder/cloud backup card + GHL optional card (patient data kabhi GHL me
+  nahi). Single-software buyer ke liye note: usi software ke andar connect
+  bhi wahi aik connection hai, duplicate nahi.
+- Search filter, dark/light, language selector (en/roman/ur/ar/hi headings,
+  baaki English fallback), mobile layout. SQL naya nahi.
+- Upload: GitHub repo `Branleash-Ai` → saari files flat → Commit.
+  Verify: sw.js me `branleash-ai-v12`, phir site par Integrations khol kar
+  Connect buttons + Copy URL test karo, "done" bolo.
 
 ## v8 — account yahin banta hai (customer complaint fix)
 - Sign-in page par ab sab se pehle **Continue with Google** hai — customer
@@ -23,7 +54,7 @@
   Ye check abhi confirm nahi — upload ke baad Google se login test karo.
 - Upload: GitHub repo `Branleash-Ai` → saari files flat → Commit.
   Vercel project `branleash-ai` khud deploy karega. Verify: sw.js me
-  `branleash-ai-v9`.
+  `branleash-ai-v12`.
 
 One download, one login, one pack subscription — paanchon softwares
 (SCMS, SCCMS, GADMS, BMS, CMS) + Branleash AI, jo har software ke har
@@ -61,7 +92,7 @@ command par kaam karwata hai.
    Vercel address `/**` add karo (maslan `https://branleash-ai.vercel.app/**`).
 5. Site khol kar Install karo, login karke Branleash AI test karo:
    "Eid post banao aur Friday publish karo, leads follow up karo".
-   "done" bolo — backend sw.js verify hoga (`branleash-ai-v9`).
+   "done" bolo — backend sw.js verify hoga (`branleash-ai-v12`).
 
 ## Rule
 AI naukar hai, malik nahi: sending / publishing / spending hamesha
@@ -89,4 +120,4 @@ drawer (permanent panel khatam), composer drag-drop/paste-image/target
 chip, markdown headings/tables/code-copy/safe links, thinking elapsed,
 scroll-to-bottom, toast, offline banner, draft autosave, dark auto.
 Chat engine v8 wala hi (integrated AI first, Groq fallback, instant local).
-SQL naya nahi. Verify sw.js `branleash-ai-v9`.
+SQL naya nahi. Verify sw.js `branleash-ai-v12`.

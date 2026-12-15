@@ -8,4 +8,5 @@
 "shortcuts":[
 {"name":"Branleash AI","url":"/ai.html","icons":[{"src":"/icon-branleash-192.png","sizes":"192x192"}]},
 {"name":"My Softwares","url":"/home.html","icons":[{"src":"/icon-branleash-192.png","sizes":"192x192"}]},
+{"name":"Integrations","url":"/integrations.html","icons":[{"src":"/icon-branleash-192.png","sizes":"192x192"}]},
 {"name":"One Subscription","url":"/subscription.html","icons":[{"src":"/icon-branleash-192.png","sizes":"192x192"}]}]}

@@ -174,6 +174,7 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 <div id="convs"></div>
 <div class="foot">
 <button class="nav" id="appsBtn" type="button">⬢ <span data-i18n="all_soft">All softwares &amp; free services</span></button>
+<a class="nav" href="/integrations.html">🔌 <span data-i18n="integrations">Integrations</span></a>
 <a class="nav" href="/knowledge.html">🧠 <span data-i18n="ai_knowledge">AI Knowledge</span></a>
 <div class="menuwrap">
 <button class="profile" id="profileBtn" type="button" aria-haspopup="menu" aria-expanded="false">
@@ -237,6 +238,7 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 <div class="task">🌐<div><b>15 languages</b><small>Chat + voice, RTL included</small></div></div>
 <div style="margin-top:18px;display:flex;gap:9px;flex-wrap:wrap">
 <a class="btn ghost" href="/home.html">All softwares</a>
+<a class="btn ghost" href="/integrations.html">🔌 Integrations</a>
 <a class="btn ghost" href="/subscription.html">One subscription</a>
 <a class="btn ghost" href="/guide.html">Guide</a></div>
 </aside>
@@ -369,6 +371,7 @@ function renderProfileMenu(signedIn,email){
            :'<a href="/login.html"><span>🔐</span><span><b>Sign In / Create account</b><small>Google ya email — aik account, paanch softwares</small></span></a><hr>')+
   '<button type="button" id="pmTheme"><span>'+(dark?"☀️":"🌙")+'</span><span><b>'+(dark?"Light mode":"Dark mode")+'</b></span></button>'+
   '<button type="button" id="pmExport"><span>⬇</span><span><b>Export chat</b><small>Markdown file download</small></span></button>'+
+  '<a href="/integrations.html"><span>🔌</span><span><b>Integrations — connect once</b></span></a>'+
   '<a href="/subscription.html"><span>👑</span><span><b>One subscription pack</b></span></a>'+
   '<a href="/guide.html"><span>📖</span><span><b>User Guide</b></span></a>'+
   (signedIn?'<hr><button type="button" id="pmOut"><span>↩</span><span><b>Sign Out</b></span></button>':"");
@@ -535,6 +538,8 @@ function renderMsgs(){
   var r=bubble(m.who,txt,{img:m.img,engine:m.engine});
   if(m.plan)planCard(r.bubble,m.plan,m.prompt||m.text,m)});
  scrollDown(true);}
+var accessCache=null;
+function getAccess(){if(!accessCache)accessCache=BranleashOne.access().catch(function(){return null});return accessCache}
 function planCard(b,plan,prompt,msgRef){
  var chain=plan.chain&&plan.chain.length?plan.chain:[plan];
  chain.forEach(function(c,i){
@@ -550,6 +555,7 @@ function planCard(b,plan,prompt,msgRef){
   var open=document.createElement("a");open.className="btn ghost";open.textContent=T("open")+" "+c.app+" ↗";
   open.href=BranleashOne.appUrl(c.app,c.page);open.target="_blank";open.rel="noopener";
   row.appendChild(open);p.appendChild(row);b.appendChild(p);});
+ var lockNote=document.createElement("div");lockNote.className="plan";lockNote.style.display="none";b.appendChild(lockNote);
  var row2=document.createElement("div");row2.className="row";row2.style.marginTop="14px";
  row2.style.display="flex";row2.style.gap="9px";row2.style.flexWrap="wrap";
  var ok=document.createElement("button");ok.className="btn";ok.type="button";
@@ -564,9 +570,18 @@ function planCard(b,plan,prompt,msgRef){
    var msg=T("done_msg").replace("{apps}",chain.map(function(c){return c.app}).join(", "));
    pushMsg("ai",msg);bubble("ai",msg);speak(msg);
   }catch(e){ok.disabled=false;ok.textContent=T("approve_retry");
-   bubble("ai",/sign in/i.test(String(e.message||e))?T("signin_first"):"⚠️ "+String(e.message||e))}};
+   bubble("ai",/^LOCKED:/.test(String(e.message||e))?("🔒 "+String(e.message).slice(7)+" — subscription needed to operate. I can explain it, but operation is locked. Subscribe from One subscription pack."):/sign in/i.test(String(e.message||e))?T("signin_first"):"⚠️ "+String(e.message||e))}};
  no.onclick=function(){row2.remove();bubble("ai",T("cancelled"))};
- row2.appendChild(ok);row2.appendChild(no);b.appendChild(row2);scrollDown(true);}
+ row2.appendChild(ok);row2.appendChild(no);b.appendChild(row2);scrollDown(true);
+ getAccess().then(function(acc){
+  if(!acc||!acc.signedIn)return;
+  var locked=chain.map(function(c){return c.app}).filter(function(a,i,arr){return BranleashOne.apps[a]&&!acc.apps[a]&&arr.indexOf(a)===i});
+  if(!locked.length)return;
+  ok.disabled=true;ok.textContent="🔒 "+locked.join(", ")+" — subscription needed";
+  lockNote.style.display="block";
+  lockNote.innerHTML="<b>🔒 "+esc(locked.join(", "))+"</b> — I can explain this software, its guide and pricing, but I can operate only the software you are subscribed to. Subscribe to unlock operation. "+
+   '<a class="btn" href="/subscription.html">Subscribe</a>';
+ });}
 function pushMsg(who,text,extra){
  var c=cur();
  if(!c){c={id:"c"+Date.now(),title:text.slice(0,60),ts:Date.now(),msgs:[]};chats.unshift(c);curId=c.id}

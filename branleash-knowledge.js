@@ -54,8 +54,8 @@ var INTENTS = [
   ["Composer me batao kya likhna hai, kisi bhi language me","AI draft + spelling + alignment theek karega","Copy karo ya campaign/planner me lagao"]],
  ["SCMS","reports.html","Marketing report / ROI dekhna","none","report roi result kitne replies performance رپورٹ نتیجہ",
   ["Reports me campaign/channel choose karo","Sent, replies, leads aur cost dekho","CSV export ya email report set karo"]],
- ["SCMS","integrations.html","GHL / cloud backup integration","none","ghl gohighlevel cloud backup drive integration بیک اپ",
-  ["Integrations page par Cloud Backup / GHL panel dekho","Cloud backup tumhari choice, storage tum pay karte ho, pehle price + approval","GHL optional hai; patient records kabhi GHL me nahi"]],
+ ["SCMS","integrations.html","Integrations — connect once, works in every software","none","integration integrations connect once ai engine channel whatsapp chatgpt gemini claude mcp api key ghl gohighlevel cloud backup drive بیک اپ کنیکٹ",
+  ["Branleash AI me Integrations kholo aur aik dafa connect karo — SCMS, SCCMS, GADMS, BMS, CMS me khud kaam karega (aik account, aik business)","Connect button account ke Integrations centre (SCMS) me le jata hai; tokens server par encrypted, disconnect kabhi bhi","Jo connected nahi wo Coming Soon hai, fake-connected kabhi nahi; bhejne/kharch par approval pehle","GHL optional hai; patient records kabhi GHL me nahi"]],
  /* ---- GADMS: build ---- */
  ["GADMS","play.html","Game banana (template se)","draft","game banao game banana runner platformer puzzle racing shooter quiz گیم بناؤ کھیل لعبة",
   ["Play Templates me game type choose karo","Naam, colours, levels apne hisaab se set karo","Preview khelo","Export playable game file download karo"]],
