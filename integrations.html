@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai26">
+<link rel="stylesheet" href="/branleash-one.css?v=bai28">
 <style>
 .int-status{font-size:13px;font-weight:650;color:var(--muted);line-height:1.45}
 .int-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
@@ -35,25 +35,28 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <main class="wrap">
 <section class="hero"><span class="pill" data-i18n="int_pill">🔌 One window · Connect once</span>
 <h1 data-i18n="int_h">Integrate once here — works automatically in SCMS, SCCMS, GADMS, BMS, CMS (one account, one business).</h1>
-<p>Connect your AI engines and channels one time right here in Branleash AI, and every software you have open can use them — no connecting again inside each software, and no other page opens. Locked software paid features stay locked. Branleash AI is complementary, no separate subscription. Tokens encrypted on server, never in browser. Disconnect anytime. Sending/spending needs your approval.</p>
+<p data-i18n="int_hero_p">Connect your AI engines and channels one time right here in Branleash AI, and every software you have open can use them — no connecting again inside each software, and no other page opens. Locked software paid features stay locked. Branleash AI is complementary, no separate subscription. Tokens encrypted on server, never in browser. Disconnect anytime. Sending/spending needs your approval.</p>
 <p><a class="btn ghost" href="/ai.html">✨ Command Branleash AI</a></p>
 <p id="acctStatus" role="status">Checking your sign-in…</p></section>
 <section class="panel"><h2 data-i18n="int_how_h">How one-window integration works</h2>
 <ol class="muted" style="line-height:1.7">
-<li><b>Sign in once</b> — the same account and business is used in Branleash AI and all five softwares.</li>
-<li><b>Connect once, here</b> — tap Connect on any card below. AI keys are pasted in a window on this page; channels open the platform's own sign-in popup. You stay on this page.</li>
-<li><b>Works everywhere automatically</b> — SCMS, SCCMS, GADMS, BMS and CMS read the same connection. Nothing to re-connect per software.</li>
-<li><b>Your control</b> — disconnect anytime from the same card. Sending, publishing and spending always show the full calculation and wait for your approval.</li>
+<li data-i18n="int_step1">Sign in once</b> — the same account and business is used in Branleash AI and all five softwares.</li>
+<li data-i18n="int_step2">Connect once, here</b> — tap Connect on any card below. AI keys are pasted in a window on this page; channels open the platform's own sign-in popup. You stay on this page.</li>
+<li data-i18n="int_step3">Works everywhere automatically</b> — SCMS, SCCMS, GADMS, BMS and CMS read the same connection. Nothing to re-connect per software.</li>
+<li data-i18n="int_step4">Your control</b> — disconnect anytime from the same card. Sending, publishing and spending always show the full calculation and wait for your approval.</li>
 </ol>
-<p class="muted"><b>Bought only one software?</b> You can also connect inside that single software — it is the same account and the same connection, so whichever window you use, it is done once and never duplicated.</p>
+<p class="muted" data-i18n="int_single_p"><b>Bought only one software?</b> You can also connect inside that single software — it is the same account and the same connection, so whichever window you use, it is done once and never duplicated.</p>
 <label for="intSearch" data-i18n="int_search">Search an integration</label>
 <input id="intSearch" type="search" placeholder="e.g. WhatsApp, ChatGPT, TikTok, email…">
-<p class="muted" id="intCount" role="status"></p></section>
+<p class="muted" id="intCount" role="status"></p>
+<p class="muted"><b data-i18n="int_health">Connection health</b> · <span id="intHealth" role="status"></span>
+<button class="btn ghost" type="button" id="intRefresh" data-i18n="int_refresh">↻ Refresh statuses</button>
+<span id="intChecked"></span></p></section>
 <section class="panel"><h2 data-i18n="int_ai_h">🤖 AI engines</h2>
-<p class="muted">Branleash AI is your built-in champion and is Live. Your own AI keys are supporting engines — connect once here, and Branleash AI calls them for you in every software. Keys stay encrypted on the server and never reach the browser after saving.</p>
+<p class="muted" data-i18n="int_ai_p">Branleash AI is your built-in champion and is Live. Your own AI keys are supporting engines — connect once here, and Branleash AI calls them for you in every software. Keys stay encrypted on the server and never reach the browser after saving.</p>
 <div class="int-grid" id="aiGrid"></div></section>
 <section class="panel"><h2 data-i18n="int_ch_h">📣 Channels</h2>
-<p class="muted">Connect your own business accounts once, here; SCMS publishes and messages from them, SCCMS content flows to them, and CMS/BMS follow-ups use the same channels. Opt-in only, no bulk DM, warm-up limits respected. Anything not connected yet is honestly labelled Coming Soon — never shown as live.</p>
+<p class="muted" data-i18n="int_ch_p">Connect your own business accounts once, here; SCMS publishes and messages from them, SCCMS content flows to them, and CMS/BMS follow-ups use the same channels. Opt-in only, no bulk DM, warm-up limits respected. Anything not connected yet is honestly labelled Coming Soon — never shown as live.</p>
 <div class="int-grid" id="chGrid"></div></section>
 <section class="panel"><h2>🔗 MCP / API — command Branleash from Claude or ChatGPT</h2>
 <p class="muted"><b>MCP is live for read, draft and approval requests.</b> Generate your API key below, right here in Branleash AI, then add Branleash as a custom connector in Claude or ChatGPT. Sending and spending still need your approval inside Branleash.</p>
@@ -121,7 +124,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <div class="modal"><h2 id="infoTitle">Info</h2><div id="infoBody"></div>
 <div class="row" id="infoActions"></div>
 <div class="row"><button class="btn ghost" id="infoClose" type="button">Close</button></div></div></div>
-<script src="/branleash-one.js?v=bai26"></script>
+<script src="/branleash-one.js?v=bai28"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -169,12 +172,19 @@ $("chGrid").innerHTML=CH.map(function(a){return cardHTML("ch-"+a.c,a.ic,a.n,a.d)
 SOON.forEach(function(s){var d=document.createElement("div");d.className="int-card";d.setAttribute("data-name",s.n.toLowerCase());
  d.innerHTML='<span class="int-ic" aria-hidden="true">'+s.ic+'</span><b>'+esc(s.n)+'</b><span class="int-desc">'+esc(s.d)+'</span><span class="badge lock">Coming Soon</span>';
  $(s.grid).appendChild(d)});
+function updateHealth(){
+ var ok=0,soon=0,notc=0;
+ Array.prototype.forEach.call(document.querySelectorAll(".int-card .badge"),function(b){
+  if(b.classList.contains("ok"))ok++;
+  else if(b.classList.contains("lock"))soon++;
+  else notc++});
+ var el=$("intHealth");if(el)el.textContent="● "+ok+" · Coming Soon "+soon+" · ○ "+notc;}
 function setState(id,connected,statusText,badgeText){
  var b=$("badge-"+id),btn=$("btn-"+id),disc=$("disc-"+id),st=$("status-"+id);
  if(b){b.textContent=badgeText||(connected?"● Connected":"Not connected");b.className="badge"+(connected?" ok":"")}
  if(btn)btn.style.display=connected?"none":"";
  if(disc)disc.style.display=connected?"":"none";
- if(st)st.textContent=statusText||""}
+ if(st)st.textContent=statusText||"";updateHealth()}
 var ctxP=null;
 function ctx(){if(!ctxP)ctxP=(async function(){
  var s=await BranleashOne.session().catch(function(){return null});
@@ -463,6 +473,12 @@ function intFilter(){
   total++;var hit=!q||c.textContent.toLowerCase().indexOf(q)>-1||(c.getAttribute("data-name")||"").indexOf(q)>-1;
   c.style.display=hit?"":"none";if(hit)shown++});
  $("intCount").textContent=q?(shown+" of "+total+" integrations match your search."):(total+" integrations — connect once, here, works in every software.")}
-$("intSearch").addEventListener("input",intFilter);intFilter();
+$("intSearch").addEventListener("input",intFilter);intFilter();updateHealth();
+if($("intRefresh"))$("intRefresh").onclick=async function(){
+ this.disabled=true;
+ try{await loadStatuses()}catch(e){}
+ updateHealth();
+ $("intChecked").textContent=BranleashOne.t("int_checked")+": "+new Date().toLocaleTimeString();
+ this.disabled=false;};
 acctMsg();
-</script><script src="/pro.js?v=bai26"></script></body></html>
+</script><script src="/pro.js?v=bai28"></script></body></html>

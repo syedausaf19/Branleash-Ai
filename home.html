@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai26"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai28"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
@@ -16,7 +16,7 @@
 <main class="wrap">
 <section class="hero"><span class="pill" id="planPill">Free services open</span>
 <h1 id="hello" data-i18n="my_h">Which software do you want to open?</h1>
-<p>Open any software and use its free services. Paid features open with the one pack subscription — or with that software's own subscription. Branleash AI is complementary with every software, so let it do the work on your command.</p>
+<p data-i18n="home_hero_p">Open any software and use its free services. Paid features open with the one pack subscription — or with that software's own subscription. Branleash AI is complementary with every software, so let it do the work on your command.</p>
 <p><a class="btn" href="/ai.html" data-i18n="command_ai">✨ Command Branleash AI</a> <a class="btn ghost" href="/integrations.html" data-i18n="integrations">🔌 Integrations</a></p>
 <p id="msg" role="status"></p></section>
 
@@ -24,18 +24,18 @@
 
 <section class="panel"><h2 data-i18n="free_h">Free services — no subscription needed</h2>
 <div id="freeList" class="muted"></div>
-<p class="muted">Sending messages, publishing and paid AI work always show the full calculation first and need your approval. Nothing is charged without it.</p>
-<p><a class="btn" href="/subscription.html">One subscription — all five softwares</a></p></section>
+<p class="muted" data-i18n="home_approval_p">Sending messages, publishing and paid AI work always show the full calculation first and need your approval. Nothing is charged without it.</p>
+<p><a class="btn" href="/subscription.html" data-i18n="home_sub_btn">One subscription — all five softwares</a></p></section>
 </main>
 <footer class="footer">Branleash by HiFive Matrix</footer>
-<script src="/branleash-one.js?v=bai26"></script>
+<script src="/branleash-one.js?v=bai28"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function render(acc){
  var g=$("apps");g.innerHTML="";
  Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
   var open=acc.apps[k];
-  var el=document.createElement("a");el.className="card";el.href=BranleashOne.appUrl(k,"dashboard");
+  var el=document.createElement("a");el.className="card";el.href=BranleashOne.appUrl(k);
   el.innerHTML="<span class='ic'>"+a.icon+"</span><b>"+a.name+"</b><span>"+a.full+"</span>"+
    (open?"<span class='badge'>"+BranleashOne.t("subscribed_open")+"</span>":"<span class='badge free'>"+BranleashOne.t("free_open")+"</span><span class='badge lock'>"+BranleashOne.t("paid_locked")+"</span>")+
    "<span>"+a.free.join(" · ")+"</span>";
@@ -57,4 +57,4 @@ BranleashOne.access().then(render).catch(function(){});
 BranleashOne.session().then(function(s){if(s){$("hello").removeAttribute("data-i18n");$("hello").textContent=BranleashOne.t("welcome_back");}});
 document.addEventListener("branleash-lang",function(){if(window.__lastAcc)render(window.__lastAcc);
  if(!$("hello").hasAttribute("data-i18n"))$("hello").textContent=BranleashOne.t("welcome_back");});
-</script><script src="/pro.js?v=bai26"></script></body></html>
+</script><script src="/pro.js?v=bai28"></script></body></html>

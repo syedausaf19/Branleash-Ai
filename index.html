@@ -8,7 +8,7 @@
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-branleash-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai26"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai28"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
@@ -30,28 +30,28 @@
 
 <section class="panel"><h2 data-i18n="how_h">How it works</h2>
 <ol>
-<li><b>One click download</b> — install Branleash on desktop or mobile. No five separate downloads.</li>
-<li><b>One login</b> — same email / Google account and same business in every software.</li>
-<li><b>Choose, or command</b> — open any software yourself, use its free services, or give Branleash AI a command and it prepares the work in the right software.</li>
-<li><b>One pack subscription</b> — one subscription opens all five softwares. Buying only one software opens only that one; free services stay free.</li>
-<li><b>Branleash AI complementary</b> — included with every software, pack or single. No separate AI subscription; it operates the software(s) you have.</li>
-<li><b>Integrate once</b> — connect AI engines and channels one time in <a href="/integrations.html">Integrations</a>; they work automatically in every software you have open (one account, one business).</li>
-<li><b>Your approval first</b> — sending and spending always show the full calculation and wait for your approval.</li>
+<li data-i18n="how_1">One click download</b> — install Branleash on desktop or mobile. No five separate downloads.</li>
+<li data-i18n="how_2">One login</b> — same email / Google account and same business in every software.</li>
+<li data-i18n="how_3">Choose, or command</b> — open any software yourself, use its free services, or give Branleash AI a command and it prepares the work in the right software.</li>
+<li data-i18n="how_4">One pack subscription</b> — one subscription opens all five softwares. Buying only one software opens only that one; free services stay free.</li>
+<li data-i18n="how_5">Branleash AI complementary</b> — included with every software, pack or single. No separate AI subscription; it operates the software(s) you have.</li>
+<li data-i18n="how_6">Integrate once</b> — connect AI engines and channels one time in <a href="/integrations.html">Integrations</a>; they work automatically in every software you have open (one account, one business).</li>
+<li data-i18n="how_7">Your approval first</b> — sending and spending always show the full calculation and wait for your approval.</li>
 </ol></section>
 
 <section class="panel"><h2 data-i18n="linked_h">Everything is linked</h2>
-<p class="muted">BMS product → SCCMS content → SCMS publish &amp; sell → CMS customers → BMS orders &amp; revenue. GADMS joins the same cycle for games &amp; apps: SCCMS makes graphics and trailers, SCMS launches them, CMS manages players and customers.</p>
+<p class="muted" data-i18n="linked_p">BMS product → SCCMS content → SCMS publish &amp; sell → CMS customers → BMS orders &amp; revenue. GADMS joins the same cycle for games &amp; apps: SCCMS makes graphics and trailers, SCMS launches them, CMS manages players and customers.</p>
 <p><a class="btn" href="/subscription.html" data-i18n="see_pack">See the one-subscription pack</a></p></section>
 </main>
 <footer class="footer">Branleash by HiFive Matrix · SCMS · SCCMS · GADMS · BMS · CMS</footer>
-<script src="/branleash-one.js?v=bai26"></script>
+<script src="/branleash-one.js?v=bai28"></script>
 <script>
 var g=document.getElementById("apps");
 Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
- var el=document.createElement("a");el.className="card";el.href="/home.html";
+ var el=document.createElement("a");el.className="card";el.href=a.url;
  el.innerHTML="<span class='ic'>"+a.icon+"</span><b>"+a.name+"</b><span>"+a.full+"</span><span class='badge free'>"+BranleashOne.t("free_inside")+"</span>";
  g.appendChild(el);});
 var ig=document.createElement("a");ig.className="card";ig.href="/integrations.html";
 ig.innerHTML="<span class='ic'>🔌</span><b>Integrations</b><span>"+BranleashOne.t("int_card")+"</span><span class='badge free'>AI engines · Channels · MCP/API</span>";
 g.appendChild(ig);
-</script><script src="/pro.js?v=bai26"></script></body></html>
+</script><script src="/pro.js?v=bai28"></script></body></html>

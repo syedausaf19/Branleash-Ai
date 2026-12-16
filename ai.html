@@ -59,9 +59,9 @@ body.guest .side,body.guest #burger{display:none!important}
 body.dark .pillbtn.solid{background:var(--green);border-color:var(--green)}
 .menuwrap{position:relative}
 .menu{position:absolute;top:calc(100% + 8px);left:0;min-width:292px;max-width:92vw;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;z-index:90;display:none}
-.menu.open{display:block;animation:pop .14s ease}
+.menu.open{display:block;animation:none}
 .menu.right{left:auto;right:0}.menu.up{top:auto;bottom:calc(100% + 10px)}
-@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+to{opacity:1;transform:none}}
 .menu button,.menu a{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:10px 11px;border-radius:11px;color:var(--ink);font-size:14.5px}
 .menu button:hover,.menu a:hover{background:var(--hover)}
 .menu b{display:block;font-size:14.5px}.menu small{color:var(--muted);line-height:1.4;font-size:12.5px}
@@ -113,8 +113,8 @@ body.dark .pillbtn.solid{background:var(--green);border-color:var(--green)}
 .btn:hover{background:var(--green2)}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .thinking{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:600;font-size:15px}
-.thinking .orb{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--green2),var(--dark));animation:pulse 1.4s infinite}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.65}}
+.thinking .orb{width:26px;height:26px;border-radius:8px;background:#065f3c;animation:none}
+50%{transform:scale(.86);opacity:.65}}
 .thinking .elapsed{font-size:12.5px;font-weight:500}
 /* composer: ChatGPT pill */
 .composer{padding:8px 20px 14px}
@@ -270,12 +270,26 @@ body.dark .warnline{color:#fcd34d}
 <p class="sub" data-i18n="trust_delivery_h">Delivery reports — queued is not delivered</p><p class="sub"><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a> · <a href="/terms.html"><span data-i18n="trust_read_policy">Read Terms, Privacy &amp; Refund Policy</span></a></p>
 <div id="approvalList"><div class="task">⏳<div><b>Loading approvals…</b></div></div></div>
 <button class="btn ghost" type="button" id="approvalRefresh">↻ Refresh approvals</button>
-<h4>Your work records</h4><div id="workList"></div>
+<h4 data-i18n="cost_h">💰 Cost controls</h4>
+<p class="sub" data-i18n="cost_sub">Your caps in USD. Blank = no cap. Paid work above a cap stops for your approval.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+<label class="sub"><span data-i18n="cost_per_cmd">Per-command cap</span><input id="capPerCmd" type="number" min="0" step="0.01" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"></label>
+<label class="sub"><span data-i18n="cost_daily">Daily cap</span><input id="capDaily" type="number" min="0" step="0.01" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"></label>
+<label class="sub"><span data-i18n="cost_monthly">Monthly cap</span><input id="capMonthly" type="number" min="0" step="0.01" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"></label>
+</div>
+<p><button class="btn ghost" type="button" id="capSave" data-i18n="cost_save">Save caps</button></p>
+<h4>Your work records</h4>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<input id="workSearch" type="search" data-i18n-ph="work_search" placeholder="Search work records…" style="flex:1;min-width:160px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)">
+<button class="btn ghost" type="button" id="workExport" data-i18n="work_export">⬇ Export CSV</button>
+</div>
+<p class="sub" id="workSummary" role="status"></p>
+<div id="workList"></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
-<script src="/branleash-knowledge.js?v=bai26"></script>
-<script src="/branleash-one.js?v=bai26"></script>
+<script src="/branleash-knowledge.js?v=bai28"></script>
+<script src="/branleash-one.js?v=bai28"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -369,7 +383,7 @@ function closeDrawer(){$("drawer").classList.remove("open");
  if($("shell").classList.contains("closed"))$("scrim").classList.remove("show")}
 $("appsBtn").onclick=openDrawer;$("drawerClose").onclick=closeDrawer;
 Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
- var r=document.createElement("a");r.className="approw";r.href=BranleashOne.appUrl(k,"dashboard");
+ var r=document.createElement("a");r.className="approw";r.href=BranleashOne.appUrl(k);
  r.innerHTML='<span class="ic">'+a.icon+'</span><span><b>'+esc(a.name)+'</b><small>'+esc(a.full)+'</small></span><span class="go">↗</span>';
  $("drawerApps").appendChild(r)});
 function renderTasks(){
@@ -387,6 +401,7 @@ langSel.onchange=function(){localStorage.setItem("branleash_lang",langSel.value)
  renderModes();renderTools();renderConvs();renderMsgs();renderTasks();applyStatic();toast("🌐 "+langSel.options[langSel.selectedIndex].text)};
 function applyStatic(){
  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=T(el.getAttribute("data-i18n"))});
+ document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=T(el.getAttribute("data-i18n-ph"))});
  $("input").placeholder=T("msg_ph");$("note").textContent=T("note");
  var rtl=["ur","ar","fa","ps"].indexOf(curLang())>-1;
  document.documentElement.dir=rtl?"rtl":"ltr";document.documentElement.lang=curLang();
@@ -401,6 +416,7 @@ function renderProfileMenu(signedIn,email){
            :'<a href="/login.html"><span>🔐</span><span><b>Sign In / Create account</b><small>Google or email — one account, five softwares</small></span></a><hr>')+
   '<button type="button" id="pmTheme"><span>'+(dark?"☀️":"🌙")+'</span><span><b>'+(dark?"Light mode":"Dark mode")+'</b></span></button>'+
   '<button type="button" id="pmExport"><span>⬇</span><span><b>Export chat</b><small>Markdown file download</small></span></button>'+
+  '<button type="button" id="pmVoice"><span>🎤</span><span><b>'+esc(T("voice_autosend"))+': '+(localStorage.getItem("branleash_voice_autosend")==="0"?"OFF":"ON")+'</b></span></button>'+
   '<a href="/integrations.html"><span>🔌</span><span><b>Integrations — connect once</b></span></a>'+
   '<a href="/subscription.html"><span>👑</span><span><b>One subscription pack</b></span></a>'+
   '<a href="/guide.html"><span>📖</span><span><b>User Guide</b></span></a>'+
@@ -409,6 +425,10 @@ function renderProfileMenu(signedIn,email){
   localStorage.setItem("branleash_ai_theme",document.body.classList.contains("dark")?"dark":"light");
   renderProfileMenu(signedIn,email)};
  $("pmExport").onclick=function(){closeMenus();exportChat()};
+ var pv=$("pmVoice");if(pv)pv.onclick=function(){
+  var off=localStorage.getItem("branleash_voice_autosend")==="0";
+  localStorage.setItem("branleash_voice_autosend",off?"1":"0");
+  toast(T("voice_autosend")+": "+(off?"ON":"OFF"));renderProfileMenu(signedIn,email)};
  var out=$("pmOut");if(out)out.onclick=async function(){var sb=await BranleashOne.client();
   await sb.auth.signOut();location.href="/index.html"};
 }
@@ -439,7 +459,7 @@ $("newChat").onclick=newChat;
 function groupLabel(ts){var d=new Date(ts||Date.now()),now=new Date();
  var day=function(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime()};
  var diff=Math.round((day(now)-day(d))/86400000);
- return diff<=0?"Today":diff===1?"Yesterday":diff<7?"Previous 7 days":"Older"}
+ return diff<=0?T("grp_today"):diff===1?T("grp_yesterday"):diff<7?T("grp_week"):T("grp_older")}
 function renderConvs(){
  var q=($("chatSearch").value||"").toLowerCase();
  var list=chats.filter(function(c){return !q||c.title.toLowerCase().indexOf(q)>-1||
@@ -448,7 +468,7 @@ function renderConvs(){
  if(!list.length){$("convs").innerHTML='<div class="empty">'+esc(T("no_chats"))+'</div>';return}
  $("convs").innerHTML="";var lastGroup="";
  list.slice(0,40).forEach(function(c){
-  var g=c.pin?"📌 Pinned":groupLabel(c.ts);
+  var g=c.pin?T("grp_pinned"):groupLabel(c.ts);
   if(g!==lastGroup){lastGroup=g;var h=document.createElement("h4");h.textContent=g;$("convs").appendChild(h)}
   var b=document.createElement("button");b.className="conv"+(c.id===curId?" on":"");b.type="button";
   b.title=c.title+" — double-click: rename";
@@ -549,9 +569,7 @@ $("msgs").addEventListener("scroll",function(){$("scrollBtn").classList.toggle("
 $("scrollBtn").onclick=function(){scrollDown(true)};
 function followUps(wrap){
  var row=document.createElement("div");row.className="follow";
- var items=curLang()==="roman-ur"
-  ?(curLang()==="roman-ur"?["Is ka plan banao","Aur detail batao","Urdu me samjhao"]:["Make a plan for this","Tell me more","Explain it simply"])
-  :["Make a plan for this","Explain in more detail","Explain in Urdu"];
+ var items=[T("fu_plan"),T("fu_detail"),T("fu_simple")];
  items.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;
   b.onclick=function(){sendText(t)};row.appendChild(b)});
  wrap.appendChild(row);}
@@ -566,91 +584,131 @@ function renderMsgs(){
  c.msgs.forEach(function(m){var txt=m.text;
   if(m.plan&&m.plan.chain)txt=T("plan_intro").replace("{apps}","**"+m.plan.chain.map(function(x){return x.app}).join(" → ")+"**");
   var r=bubble(m.who,txt,{img:m.img,engine:m.engine});
-  if(m.plan)planCard(r.bubble,m.plan,m.prompt||m.text,m)});
+  if(m.plan)planCard(r.bubble,m.plan,m.prompt||m.text,m,false)});
  scrollDown(true);}
 var accessCache=null;
 function getAccess(){if(!accessCache)accessCache=BranleashOne.access().catch(function(){return null});return accessCache}
-function planCard(b,plan,prompt,msgRef){
- var chain=plan.chain&&plan.chain.length?plan.chain:[plan];
- chain.forEach(function(c,i){
-  var p=document.createElement("div");p.className="plan";
-  var a=BranleashOne.apps[c.app]||{icon:"⬢"};
-  var lg=curLang(),ttl=lg==="roman-ur"?c.title:(c.titleEn||c.title);
-  var stps=lg==="roman-ur"?(c.steps||[]):lg==="en"?(c.stepsEn||c.steps||[]):
-    [T("gstep1").replace("{app}",c.app),T("gstep2"),T("gstep3")];
-  p.innerHTML='<div class="ph"><span class="stepno">'+(i+1)+"</span>"+a.icon+" "+esc(ttl)+
-   ' <span style="color:var(--muted);font-weight:650">· '+esc(c.app)+" · "+esc(T("step"))+" "+(i+1)+"/"+chain.length+"</span></div><ol>"+
-   stps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol><small>"+esc(T("gate_"+(c.approval||"none")))+"</small>";
-  var row=document.createElement("div");row.className="row";
-  var open=document.createElement("a");open.className="btn ghost";open.textContent=T("open")+" "+c.app+" ↗";
-  open.href=BranleashOne.appUrl(c.app,c.page);open.target="_blank";open.rel="noopener";open.dataset.app=c.app;open.className="btn ghost plan-open";
-  row.appendChild(open);p.appendChild(row);b.appendChild(p);});
+/* ---------- v28 cost controls (customer caps, USD, this device) ---------- */
+function costCaps(){try{return JSON.parse(localStorage.getItem("branleash_cost_caps")||"{}")}catch(e){return{}}}
+function committedSpend(since){return workRecords().filter(function(r){return r.ts>=since})
+ .reduce(function(sum,r){return sum+(parseFloat(r.billCap)||parseFloat(r.billEstimate)||0)},0)}
+function capViolation(cap){
+ var caps=costCaps(),now=new Date();
+ var dayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+ var monthStart=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+ if(caps.perCmd&&cap>caps.perCmd)return{which:T("cost_per_cmd"),cap:caps.perCmd};
+ if(caps.daily&&committedSpend(dayStart)+cap>caps.daily)return{which:T("cost_daily"),cap:caps.daily};
+ if(caps.monthly&&committedSpend(monthStart)+cap>caps.monthly)return{which:T("cost_monthly"),cap:caps.monthly};
+ return null}
+function planCard(b,plan,prompt,msgRef,fresh){
+ var chain=(plan.chain&&plan.chain.length?plan.chain:[plan]).slice();
+ var started=!!(msgRef&&(msgRef.approved||msgRef.flowStarted));
+ var stepsBox=document.createElement("div");b.appendChild(stepsBox);
  var lockNote=document.createElement("div");lockNote.className="plan";lockNote.style.display="none";b.appendChild(lockNote);
- /* v16 one-command flow: approval only twice.
-    Paid work -> total bill popup at start, Approve = proceed.
-    Free work -> no popup, runs straight. Middle steps: no approval.
-    End: content + payment approval together in Work & Reports. */
- var paidSteps=chain.filter(function(c){return ["send","spend","publish"].indexOf(c.approval)>-1});
  var row2=document.createElement("div");row2.className="row";row2.style.marginTop="14px";
  row2.style.display="flex";row2.style.gap="9px";row2.style.flexWrap="wrap";row2.style.alignItems="center";
  var flow=document.createElement("span");flow.style.fontWeight="700";row2.appendChild(flow);
- b.appendChild(row2);scrollDown(true);
- function proceed(){
+ b.appendChild(row2);
+ function renderSteps(){
+  stepsBox.innerHTML="";
+  chain.forEach(function(c,i){
+   var p=document.createElement("div");p.className="plan";
+   var a=BranleashOne.apps[c.app]||{icon:"⬢"};
+   var lg=curLang(),ttl=lg==="roman-ur"?c.title:(c.titleEn||c.title);
+   var stps=lg==="roman-ur"?(c.steps||[]):lg==="en"?(c.stepsEn||c.steps||[]):
+     [T("gstep1").replace("{app}",c.app),T("gstep2"),T("gstep3")];
+   p.innerHTML='<div class="ph"><span class="stepno">'+(i+1)+"</span>"+a.icon+" "+esc(ttl)+
+    ' <span style="color:var(--muted);font-weight:650">· '+esc(c.app)+" · "+esc(T("step"))+" "+(i+1)+"/"+chain.length+"</span></div><ol>"+
+    stps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol><small>"+esc(T("gate_"+(c.approval||"none")))+"</small>";
+   var row=document.createElement("div");row.className="row";
+   var open=document.createElement("a");open.className="btn ghost plan-open";open.textContent=T("open")+" "+c.app+" ↗";
+   open.href=BranleashOne.appUrl(c.app,c.page);open.target="_blank";open.rel="noopener";open.dataset.app=c.app;
+   row.appendChild(open);
+   if(!started&&chain.length>1){
+    var rm=document.createElement("button");rm.type="button";rm.className="btn ghost";
+    rm.textContent="✕ "+T("plan_remove");rm.title=T("plan_remove");
+    rm.onclick=function(){chain.splice(i,1);renderSteps();refreshGate()};
+    row.appendChild(rm);}
+   p.appendChild(row);stepsBox.appendChild(p);});
+  scrollDown(true);}
+ function proceed(runnable,bill){
   if(msgRef&&(msgRef.approved||msgRef.flowStarted))return;
   if(msgRef){msgRef.flowStarted=true;saveChats()}
-  flow.textContent="⏳ Work is in flow — draft, design and handoff without stopping…";
-  BranleashOne.saveCommand(plan,prompt).then(function(){
+  started=true;renderSteps();
+  flow.textContent=T("plan_in_flow");
+  var runPlan=Object.assign({},plan,{chain:runnable,app:runnable[0].app,page:runnable[0].page,title:runnable[0].title});
+  BranleashOne.saveCommand(runPlan,prompt,bill||null).then(function(){
    if(msgRef){msgRef.approved=true;saveChats()}
-   flow.textContent="✅ "+T("sent_hub")+" — content + payment approval together at the end (Work & Reports).";
-   addTask(chain.map(function(c){return curLang()==="roman-ur"?c.title:(c.titleEn||c.title)}).join(" → "),T("hub_wait"));
-   createWorkRecord(plan,prompt,chain);
-   var msg="Work has started — the middle steps run without approval. At the end, approve the content and total bill together in Work & Reports.";
-   pushMsg("ai",msg);bubble("ai",msg);speak(msg);
+   flow.textContent="✅ "+T("sent_hub");
+   addTask(runnable.map(function(c){return curLang()==="roman-ur"?c.title:(c.titleEn||c.title)}).join(" → "),T("hub_wait"));
+   createWorkRecord(runPlan,prompt,runnable,bill);
+   var msg=T("plan_started");pushMsg("ai",msg);bubble("ai",msg);speak(msg);
   }).catch(function(e){
    if(msgRef){msgRef.flowStarted=false;saveChats()}
-   flow.textContent="";
-   bubble("ai",/^LOCKED:/.test(String(e.message||e))?("🔒 "+String(e.message).slice(7)+" — subscription needed to operate. I can explain it, but operation is locked. Subscribe from One subscription pack."):/sign in/i.test(String(e.message||e))?T("signin_first"):"⚠️ "+String(e.message||e));
-   showStart();});
+   started=false;flow.textContent="";
+   bubble("ai",/^LOCKED:/.test(String(e.message||e))?("🔒 "+String(e.message).slice(7)+" — "+T("plan_locked_note")):/sign in/i.test(String(e.message||e))?T("signin_first"):"⚠️ "+String(e.message||e));
+   refreshGate();});
  }
- function showStart(){
-  row2.querySelectorAll("button").forEach(function(x){x.remove()});
+ function refreshGate(){
+  row2.querySelectorAll("button,a.btn").forEach(function(x){x.remove()});
   if(msgRef&&msgRef.approved){flow.textContent="✅ "+T("sent_hub");return}
-  if(!paidSteps.length){flow.textContent="🆓 Free work — running straight away, no bill popup…";proceed();return}
-  flow.textContent="🧾 Paid service — check the total bill first, then the work proceeds.";
-  var billBtn=document.createElement("button");billBtn.className="btn";billBtn.type="button";
-  billBtn.textContent="🧾 Total bill dekho";
-  billBtn.onclick=function(){showBillPopup(chain,paidSteps,proceed)};
-  row2.appendChild(billBtn);
- }
- getAccess().then(function(acc){
-  if(acc&&acc.signedIn){
-   var locked=chain.map(function(c){return c.app}).filter(function(a,i,arr){return BranleashOne.apps[a]&&!acc.apps[a]&&arr.indexOf(a)===i});
+  if(msgRef&&msgRef.cancelled){flow.textContent="✕ "+T("cancelled");return}
+  getAccess().then(function(acc){
+   row2.querySelectorAll("button,a.btn").forEach(function(x){x.remove()});
+   if(!acc||!acc.signedIn){
+    flow.textContent=T("signin_first");
+    var si=document.createElement("a");si.className="btn";si.href="/login.html";si.textContent=T("plan_signin");
+    row2.appendChild(si);addEditCancel();return;}
+   var locked=chain.map(function(c){return c.app}).filter(function(a,i,arr){
+     return BranleashOne.apps[a]&&!acc.apps[a]&&arr.indexOf(a)===i});
+   var runnable=chain.filter(function(c){return locked.indexOf(c.app)<0});
+   stepsBox.querySelectorAll(".plan-open").forEach(function(a){
+    if(locked.indexOf(a.dataset.app)>-1){a.href="/subscription.html";a.removeAttribute("target");
+     a.textContent="🔒 "+a.dataset.app;}});
    if(locked.length){
-    flow.textContent="🔒 "+locked.join(", ")+" — subscription needed to operate";
-    b.querySelectorAll(".plan-open").forEach(function(a){
-     if(locked.indexOf(a.dataset.app)>-1){a.href="/subscription.html";a.removeAttribute("target");
-      a.textContent="🔒 "+a.dataset.app+" — Subscribe to operate";}});
     lockNote.style.display="block";
-    lockNote.innerHTML="<b>🔒 "+esc(locked.join(", "))+"</b> — I can explain this software, its guide and pricing, but I can operate only the software you are subscribed to. Subscribe to unlock operation. "+
-     '<a class="btn" href="/subscription.html">Subscribe</a>';
-    return;
+    lockNote.innerHTML="<b>🔒 "+esc(locked.join(", "))+"</b> — "+esc(T("plan_locked_note"))+
+     (runnable.length?" "+esc(T("plan_partial")):"")+
+     ' <a class="btn" href="/subscription.html">'+esc(T("one_pack"))+"</a>";
+   }else lockNote.style.display="none";
+   if(!runnable.length){flow.textContent="🔒 "+locked.join(", ");addEditCancel();return}
+   var paidSteps=runnable.filter(function(c){return ["send","spend","publish"].indexOf(c.approval)>-1});
+   if(!paidSteps.length){
+    if(fresh){flow.textContent=T("plan_free_note");proceed(runnable,null);return}
+    flow.textContent=T("plan_free_note");
+    var st=document.createElement("button");st.type="button";st.className="btn";st.textContent=T("plan_start");
+    st.onclick=function(){proceed(runnable,null)};row2.appendChild(st);
+   }else{
+    flow.textContent=T("plan_paid_note");
+    var billBtn=document.createElement("button");billBtn.className="btn";billBtn.type="button";
+    billBtn.textContent=T("plan_bill_btn");
+    billBtn.onclick=function(){showBillPopup(runnable,paidSteps,function(bill){proceed(runnable,bill)})};
+    row2.appendChild(billBtn);
    }
-  }
-  showStart();
- });
+   addEditCancel();
+  });
+ }
+ function addEditCancel(){
+  if(started)return;
+  var ed=document.createElement("button");ed.type="button";ed.className="btn ghost";ed.textContent=T("plan_edit");
+  ed.onclick=function(){setInput(prompt||"")};row2.appendChild(ed);
+  var cx=document.createElement("button");cx.type="button";cx.className="btn ghost";cx.textContent=T("cancel");
+  cx.onclick=function(){if(msgRef){msgRef.cancelled=true;saveChats()}refreshGate()};row2.appendChild(cx);
+ }
+ renderSteps();refreshGate();
 }
 async function showBillPopup(chain,paidSteps,onApprove){
- var pop=document.createElement("div");pop.className="billpop";
- pop.innerHTML='<div class="billcard"><h3>🧾 Total bill — paid services</h3>'+
-  '<p class="sub">This is the full calculation for this command. Approve it and the work proceeds in one flow — no approval in between. At the end, content + payment approval come together, and nothing above the approved total is charged.</p>'+
-  '<div class="billrows">⏳ Calculating…</div>'+
+ var pop=document.createElement("div");pop.className="billpop";pop.setAttribute("role","dialog");pop.setAttribute("aria-modal","true");
+ pop.innerHTML='<div class="billcard"><h3>'+esc(T("bill_title"))+"</h3>"+
+  '<p class="sub">'+esc(T("bill_sub"))+"</p>"+
+  '<div class="billrows">⏳ '+esc(T("bill_calc"))+"</div>"+
   '<div class="row" style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">'+
-  '<button class="btn" type="button" data-bill-ok disabled>✅ Approve bill — proceed</button>'+
-  '<button class="btn ghost" type="button" data-bill-no>Cancel</button></div></div>';
+  '<button class="btn" type="button" data-bill-ok disabled>'+esc(T("bill_approve"))+"</button>"+
+  '<button class="btn ghost" type="button" data-bill-no>'+esc(T("cancel"))+"</button></div></div>";
  document.body.appendChild(pop);
  pop.querySelector("[data-bill-no]").onclick=function(){pop.remove()};
  pop.addEventListener("click",function(e){if(e.target===pop)pop.remove()});
- var wallet=null,fit=null,waRate=0.06;
+ var wallet=null,fit=null,waRate=0.06,serviceRates={},markup=0;
  try{
   var sb=await BranleashOne.client();var bid=await BranleashOne.businessId();
   if(bid){
@@ -658,35 +716,69 @@ async function showBillPopup(chain,paidSteps,onApprove){
    if(br.data){wallet=parseFloat(br.data.wallet_balance)||0;if(br.data.billing_mode==="free")waRate=0}
    var kr=await sb.from("contacts").select("phone").eq("business_id",bid).eq("opt_in",true).limit(10000);
    fit=(kr.data||[]).filter(function(c){return !!c.phone}).length;
-   var sr=await sb.from("settings").select("*").eq("key","whatsapp_rate_usd").maybeSingle();
-   if(sr.data&&parseFloat(sr.data.value))waRate=parseFloat(sr.data.value);
+   var sr=await sb.from("settings").select("*").in("key",["whatsapp_rate_usd","markup_percent","service_credit_rates","cost_rates"]);
+   (sr.data||[]).forEach(function(x){
+    if(x.key==="whatsapp_rate_usd"&&parseFloat(x.value))waRate=parseFloat(x.value);
+    if(x.key==="markup_percent")markup=parseFloat(x.value)||0;
+    if(x.key==="service_credit_rates"){try{serviceRates=JSON.parse(x.value)||{}}catch(e){}}
+    if(x.key==="cost_rates"){try{var cr=JSON.parse(x.value)||{};var d=cr["default"]||{};
+      if(d.whatsapp!=null)waRate=parseFloat(d.whatsapp)*(1+markup/100)}catch(e){}}});
   }
  }catch(e){}
- var total=0,rows="";
- chain.forEach(function(c){
-  var paid=["send","spend","publish"].indexOf(c.approval)>-1;
-  var amt=null,label;
-  if(!paid){label="Free — included"}
-  else if(c.approval==="send"&&fit!=null){amt=fit*waRate;label=fit+" opt-in × "+money(waRate)+" = "+money(amt)+" (estimate)"}
-  else if(c.approval==="publish"){label="Channel publish — rate in the end bill, never above the approved total"}
-  else{label="Credits — exact rate in the end bill, never above the approved total"}
-  if(amt!=null)total+=amt;
-  rows+='<div class="billrow"><span>'+esc(c.app)+" — "+esc(c.titleEn||c.title)+'</span><b>'+esc(label)+"</b></div>";
- });
- rows+='<div class="billrow"><span><b>'+esc(T("trust_estimate"))+'</b></span><b>'+money(total)+"</b></div>";
- rows+='<div class="billrow"><span>'+esc(T("trust_max_limit"))+'</span><b>'+money(total)+"</b></div>";
- rows+='<p class="sub" style="margin-top:10px">'+esc(T("trust_cap_rule"))+" "+esc(T("trust_no_expiry"))+"</p>";
- if(wallet!=null)rows+='<div class="billrow"><span>👛 Wallet</span><b>'+money(wallet)+'</b></div>'+
-  '<div class="billrow"><span>👛 Wallet after (estimate)</span><b>'+money(wallet-total)+"</b></div>";
- rows+='<p class="sub" style="margin-top:10px">Nothing is charged now. At the end you approve content + payment together — only then is anything charged, and only when the work actually runs (on a live channel).</p>';
- pop.querySelector(".billrows").innerHTML=rows;
- var ok=pop.querySelector("[data-bill-ok]");ok.disabled=false;
- ok.onclick=function(){pop.remove();onApprove()};
+ function serviceRate(c){
+  var keys=[c.app+"/"+c.page,c.app+"/"+c.approval,c.approval,"default"];
+  for(var i=0;i<keys.length;i++){var v=serviceRates[keys[i]];
+   if(v!=null&&!isNaN(parseFloat(v)))return parseFloat(v)*(1+markup/100)}
+  return null}
+ var hasSend=chain.some(function(c){return c.approval==="send"});
+ function render(){
+  var audEl=pop.querySelector("[data-audience]");
+  var audience=audEl?Math.max(0,Math.min(fit==null?0:fit,parseInt(audEl.value,10)||0)):(fit||0);
+  var total=0,unknown=false,rows="";
+  chain.forEach(function(c){
+   var paid=["send","spend","publish"].indexOf(c.approval)>-1,amt=null,label;
+   if(!paid)label=T("bill_free");
+   else if(c.approval==="send"&&fit!=null){amt=audience*waRate;
+     label=audience+" × "+money(waRate)+" = "+money(amt)}
+   else{var r=serviceRate(c);
+     if(r!=null){amt=r;label=money(r)}
+     else{unknown=true;label=T("bill_rate_end")}}
+   if(amt!=null)total+=amt;
+   rows+='<div class="billrow"><span>'+esc(c.app)+" — "+esc(curLang()==="roman-ur"?c.title:(c.titleEn||c.title))+"</span><b>"+esc(label)+"</b></div>";});
+  if(hasSend&&fit!=null)rows+='<label class="sub" style="display:block;margin-top:10px">'+esc(T("bill_audience"))+
+   ' <input type="number" min="0" max="'+fit+'" step="1" value="'+audience+'" data-audience style="width:110px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"></label>';
+  rows+='<div class="billrow"><span><b>'+esc(T("trust_estimate"))+"</b></span><b>"+(unknown?money(total)+" + ?":money(total))+"</b></div>";
+  if(wallet!=null)rows+='<div class="billrow"><span>'+esc(T("bill_wallet"))+"</span><b>"+money(wallet)+"</b></div>"+
+   '<div class="billrow"><span>'+esc(T("bill_wallet_after"))+"</span><b>"+money(wallet-total)+"</b></div>";
+  var capEl=pop.querySelector("[data-cap]");
+  var capVal=capEl?capEl.value:(unknown?"":String(Math.ceil(total*100)/100));
+  rows+='<label class="sub" style="display:block;margin-top:12px"><b>'+esc(T("bill_cap"))+"</b>"+
+   '<input type="number" min="0" step="0.01" value="'+esc(capVal)+'" data-cap style="display:block;width:180px;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"></label>'+
+   '<p class="sub">'+esc(T("bill_cap_hint"))+" "+esc(T("trust_cap_rule"))+"</p>";
+  var cap=parseFloat(capVal),warn="";
+  if(unknown&&!(cap>0))warn=T("bill_unknown");
+  else if(!(cap>0))warn=T("bill_cap_hint");
+  else if(cap<total)warn=T("bill_cap_hint");
+  else if(wallet!=null&&cap>wallet)warn=T("bill_insufficient");
+  else{var v=capViolation(cap);
+   if(v)warn=T("cost_over").replace("{which}",v.which).replace("{cap}",money(v.cap));}
+  if(warn)rows+='<p class="sub" style="font-weight:700">'+esc(warn)+"</p>";
+  rows+='<p class="sub" style="margin-top:10px">'+esc(T("bill_nothing_now"))+"</p>";
+  pop.querySelector(".billrows").innerHTML=rows;
+  var ok=pop.querySelector("[data-bill-ok]");ok.disabled=!!warn;
+  var newAud=pop.querySelector("[data-audience]"),newCap=pop.querySelector("[data-cap]");
+  if(newAud)newAud.onchange=render;
+  if(newCap)newCap.onchange=render;
+  ok.onclick=function(){pop.remove();
+   onApprove({estimate:Math.round(total*100)/100,cap:cap,audience:hasSend?audience:null,
+     unknown:unknown,currency:"USD",approvedAt:new Date().toISOString()})};
+ }
+ render();
 }
 /* ---------- v13 work pipeline + reports (creator/worker/executor) ---------- */
 function workRecords(){try{return JSON.parse(localStorage.getItem("branleash_ai_work")||"[]")}catch(e){return[]}}
 function saveWork(r){try{localStorage.setItem("branleash_ai_work",JSON.stringify(r.slice(0,50)))}catch(e){}}
-function createWorkRecord(plan,prompt,chain){
+function createWorkRecord(plan,prompt,chain,bill){
  var apps=chain.map(function(c){return c.app});
  var titles=chain.map(function(c){return c.titleEn||c.title});
  var draft="Draft prepared by Branleash AI for: \u201C"+String(prompt||"").slice(0,220)+"\u201D\n"+
@@ -696,7 +788,8 @@ function createWorkRecord(plan,prompt,chain){
   draft:draft,status:apps.indexOf("SCMS")>-1?"Handed to SCMS":"Draft ready",
   publish:"End approval: content + payment together (Work & Reports)",
   result:"Not published yet — no publish confirmation received.",
-  cost:"Total bill start me approve hua; payment end approval par, sirf asal run par."};
+  billEstimate:bill?bill.estimate:null,billCap:bill?bill.cap:null,
+  cost:bill?("Estimate "+money(bill.estimate)+" · Cap "+money(bill.cap)):T("bill_free")};
  var r=workRecords();r.unshift(rec);saveWork(r);renderWork();
  toast("📊 Work record created — see Work & Reports");}
 
@@ -809,7 +902,14 @@ async function decideServerApproval(id,ok,btn){
  }catch(e){btn.disabled=false;btn.textContent=ok?"✅ Approve content + payment":"✕ Reject";toast("⚠️ "+(e.message||e))}
 }
 function renderWork(){
- var list=$("workList");if(!list)return;var recs=workRecords();
+ var list=$("workList");if(!list)return;var allRecs=workRecords();
+ var q=($("workSearch")&&$("workSearch").value||"").toLowerCase();
+ var recs=q?allRecs.filter(function(r){return (r.prompt+" "+(r.titles||[]).join(" ")+" "+(r.apps||[]).join(" ")+" "+r.status).toLowerCase().indexOf(q)>-1}):allRecs;
+ var sumEl=$("workSummary");
+ if(sumEl){var committed=allRecs.reduce(function(a,r){return a+(parseFloat(r.billCap)||parseFloat(r.billEstimate)||0)},0);
+  sumEl.textContent=allRecs.length+" · "+money(committed)+" cap";}
+ var caps=costCaps();
+ if($("capPerCmd")){$("capPerCmd").value=caps.perCmd||"";$("capDaily").value=caps.daily||"";$("capMonthly").value=caps.monthly||""}
  if(!recs.length){list.innerHTML='<div class="task">📊<div><b>No work records yet</b><small>Give a command — free work runs straight away, paid work runs in one flow after the total-bill popup. Create → Publish → Report appears here with its true status.</small></div></div>';return}
  getAccess().then(function(acc){
   list.innerHTML="";
@@ -840,7 +940,19 @@ function renderWork(){
 function openWork(){renderWork();loadServerApprovals();$("workDrawer").classList.add("open");$("scrim").classList.add("show")}
 function closeWork(){$("workDrawer").classList.remove("open");
  if($("shell").classList.contains("closed"))$("scrim").classList.remove("show")}
-$("approvalRefresh").onclick=loadServerApprovals;$("workBtn").onclick=openWork;$("workBtnTop").onclick=openWork;$("workClose").onclick=closeWork;
+$("approvalRefresh").onclick=loadServerApprovals;
+if($("capSave"))$("capSave").onclick=function(){
+ var caps={perCmd:parseFloat($("capPerCmd").value)||null,daily:parseFloat($("capDaily").value)||null,monthly:parseFloat($("capMonthly").value)||null};
+ localStorage.setItem("branleash_cost_caps",JSON.stringify(caps));toast(T("cost_saved"));renderWork();};
+if($("workSearch"))$("workSearch").addEventListener("input",renderWork);
+if($("workExport"))$("workExport").onclick=function(){
+ var rows=[["date","prompt","softwares","work","status","result","estimate_usd","cap_usd"]];
+ workRecords().forEach(function(r){rows.push([new Date(r.ts).toISOString(),r.prompt,(r.apps||[]).join(" + "),
+  (r.titles||[]).join(" -> "),r.status,r.result,r.billEstimate==null?"":r.billEstimate,r.billCap==null?"":r.billCap])});
+ var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="branleash-work-report.csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);};
+$("workBtn").onclick=openWork;$("workBtnTop").onclick=openWork;$("workClose").onclick=closeWork;
 function pushMsg(who,text,extra){
  var c=cur();
  if(!c){c={id:"c"+Date.now(),title:text.slice(0,60),ts:Date.now(),msgs:[]};chats.unshift(c);curId=c.id}
@@ -859,7 +971,12 @@ function speak(text,force){if((!speakOn&&!force)||!window.speechSynthesis)return
  var u=new SpeechSynthesisUtterance(String(text).replace(/[*#`|>]/g,"").slice(0,500));
  var dl=BranleashOne.detectLang(text);
  var l=BranleashOne.langs.filter(function(x){return x.code===(dl==="en"?langSel.value:dl)})[0];
- u.lang=l?l.voice:"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}
+ u.lang=l?l.voice:"en-US";
+ try{var vs=speechSynthesis.getVoices()||[];
+  var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase()===u.lang.toLowerCase()})[0]||
+        vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(u.lang.slice(0,2).toLowerCase())===0})[0];
+  if(v)u.voice=v;}catch(e){}
+ speechSynthesis.cancel();speechSynthesis.speak(u)}
 var recog=null;
 $("micBtn").onclick=function(){
  if(recog){recog.stop();return}
@@ -870,8 +987,14 @@ $("micBtn").onclick=function(){
  $("micBtn").classList.add("on");$("micBtn").textContent="⏺";toast(T("listening"));
  recog.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
   $("input").value=t;autoGrow();
-  if(e.results[e.results.length-1].isFinal){var done=t;recog=null;sendText(done)}};
- recog.onerror=function(){$("micBtn").classList.remove("on");$("micBtn").textContent="🎤";recog=null;toast(T("voice_fail"))};
+  if(e.results[e.results.length-1].isFinal){var done=t;recog=null;
+   if(localStorage.getItem("branleash_voice_autosend")==="0"){$("input").value=done;autoGrow();$("input").focus()}
+   else sendText(done)}};
+ recog.onerror=function(e){$("micBtn").classList.remove("on");$("micBtn").textContent="🎤";recog=null;
+  var err=e&&e.error;
+  toast(err==="not-allowed"||err==="service-not-allowed"?T("voice_no_mic"):
+        err==="no-speech"?T("voice_no_speech"):
+        err==="network"?T("voice_network"):T("voice_fail"))};
  recog.onend=function(){$("micBtn").classList.remove("on");$("micBtn").textContent="🎤";recog=null};
  recog.start();};
 /* ---------- attachments: click, drag-drop, paste ---------- */
@@ -940,7 +1063,7 @@ async function sendText(raw,isRetry){
  if(plan){plan.language=langSel.value||plan.language;
   var intro=T("plan_intro").replace("{apps}","**"+plan.chain.map(function(x){return x.app}).join(" → ")+"**");
   var pm=pushMsg("ai",intro,{plan:plan,prompt:text});
-  var r=bubble("ai",intro);planCard(r.bubble,plan,text,pm);
+  var r=bubble("ai",intro);planCard(r.bubble,plan,text,pm,true);
   speak(intro.replace(/\*/g,""));autoGrow();return}
  busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;$("sendBtn").title="Stop";
  var myReq=++reqSeq,t0=Date.now();
@@ -995,4 +1118,4 @@ BranleashOne.session().then(function(s){
   renderProfileMenu(true,s.user.email);
  }}).catch(function(){});
 applyStatic();renderModes();renderTools();renderTarget();renderConvs();renderMsgs();renderTasks();loadDraft();
-</script><script src="/pro.js?v=bai26"></script></body></html>
+</script><script src="/pro.js?v=bai28"></script></body></html>

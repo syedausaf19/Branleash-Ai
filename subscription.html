@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai26"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai28"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
@@ -16,25 +16,25 @@
 <main class="wrap" id="pricing">
 <section class="hero"><span class="pill">One subscription · All five softwares</span>
 <h1 data-i18n="sub_h">One pack. SCMS + SCCMS + GADMS + BMS + CMS.</h1>
-<p>One download, one login, one subscription — every software opens. Branleash AI is a complementary service included with every software — no separate AI subscription. Prefer only one software? Subscribe to that one only and Branleash AI still comes with it; the other four stay locked, and free services remain free.</p>
-<p><label style="color:#fff">Billing
-<select id="cycle" style="width:auto"><option value="monthly">Monthly</option><option value="yearly">Yearly (discount shown before payment)</option></select></label></p>
+<p data-i18n="sub_hero_p">One download, one login, one subscription — every software opens. Branleash AI is a complementary service included with every software — no separate AI subscription. Prefer only one software? Subscribe to that one only and Branleash AI still comes with it; the other four stay locked, and free services remain free.</p>
+<p><label style="color:#fff"><span data-i18n="sub_billing">Billing</span>
+<select id="cycle" style="width:auto"><option value="monthly" data-i18n="sub_monthly">Monthly</option><option value="yearly" data-i18n="sub_yearly">Yearly (discount shown before payment)</option></select></label></p>
 </section>
 
 <div class="grid" id="plans"></div>
-<p class="muted" id="pricingNote">Prices in USD. The final price and full calculation are shown before payment. Yearly discount, where offered, is shown before payment.</p>
+<p class="muted" id="pricingNote" data-i18n="sub_pricing_note">Prices in USD. The final price and full calculation are shown before payment. Yearly discount, where offered, is shown before payment.</p>
 <p id="msg" role="status" class="muted"></p>
 
 <section class="panel"><h2 data-i18n="what_opens">What opens with what</h2>
-<table><tr><th>You choose</th><th>Opens</th><th>Stays locked</th></tr>
-<tr><td><b>Pack subscription</b></td><td>All five softwares + complementary Branleash AI</td><td>Nothing in the pack</td></tr>
-<tr><td>One software subscription</td><td>That software + complementary Branleash AI</td><td>The other four paid features (free services still open)</td></tr>
-<tr><td>No subscription</td><td>Free services + trial inside each software + complementary Branleash AI for those free services</td><td>Paid features</td></tr></table>
-<p class="muted">The pack price is shown in full before you pay — no hidden charges. Branleash AI itself has no separate subscription. Message / supporting-AI usage, where it applies, is prepaid wallet based: full calculation first, your approval, then deduction per use. Card payment is Coming Soon; until then checkout starts a 14-day trial and no card is charged.</p></section>
-<section class="panel" id="pricingTruth"><h2 data-i18n="trust_pricing_h">Pricing — clear, shown before payment</h2><ul><li data-i18n="trust_price_default">Prices (USD/month): Base $72, Advance $149, Pro $199. The final price is shown before payment.</li><li data-i18n="trust_price_final">The final price is shown before payment. Price changes apply to future purchases and renewals.</li><li data-i18n="trust_trial_rule">14-day free trial: card required, limited features, broadcast locked, small test-message cap.</li><li data-i18n="trust_per_msg">Per-message price depends on destination country and channel: provider cost plus owner markup, shown in the bill popup before approval.</li><li data-i18n="trust_no_charge">Nothing is sent and no wallet amount is deducted before you approve the total bill.</li><li data-i18n="trust_wallet_usd">Wallet currency is USD and prepaid: recharge first, then spend from credits.</li><li data-i18n="trust_team_unlimited">Unlimited team users are included in every plan.</li><li data-i18n="trust_film_premium">Film and animated work is high-paid premium work, priced per project before approval.</li></ul><p><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a> · <a href="/terms.html"><span data-i18n="trust_read_policy">Read Terms, Privacy &amp; Refund Policy</span></a></p></section>
+<table><tr><th data-i18n="what_choose">You choose</th><th data-i18n="what_opens_col">Opens</th><th data-i18n="what_locked_col">Stays locked</th></tr>
+<tr><td data-i18n="pack_row">Pack subscription</td><td data-i18n="pack_opens">All five softwares + complementary Branleash AI</td><td data-i18n="pack_locked">Nothing in the pack</td></tr>
+<tr><td data-i18n="single_row">One software subscription</td><td data-i18n="single_opens">That software + complementary Branleash AI</td><td data-i18n="single_locked">The other four paid features (free services still open)</td></tr>
+<tr><td data-i18n="none_row">No subscription</td><td data-i18n="none_opens">Free services + trial inside each software + complementary Branleash AI for those free services</td><td data-i18n="none_locked">Paid features</td></tr></table>
+<p class="muted" data-i18n="sub_pack_note">The pack price is shown in full before you pay — no hidden charges. Branleash AI itself has no separate subscription. Message / supporting-AI usage, where it applies, is prepaid wallet based: full calculation first, your approval, then deduction per use. Card payment is Coming Soon; until then checkout starts a 14-day trial and no card is charged.</p></section>
+<section class="panel" id="pricingTruth"><h2 data-i18n="trust_pricing_h">Pricing — clear, shown before payment</h2><ul><li data-i18n="trust_trial_rule">14-day free trial: card required, limited features, broadcast locked, small test-message cap.</li><li data-i18n="trust_no_charge">Nothing is sent and no wallet amount is deducted before you approve the total bill.</li><li data-i18n="trust_wallet_usd">Wallet currency is USD and prepaid: recharge first, then spend from credits.</li><li data-i18n="trust_team_unlimited">Unlimited team users are included in every plan.</li><li data-i18n="trust_film_premium">Film and animated work is high-paid premium work, priced per project before approval.</li></ul><div class="per-msg"><h3 data-i18n="per_msg_h">Per-message charges — separate</h3><p class="muted" data-i18n="trust_per_msg">Per-message price depends on destination country and channel, and is shown in full in the bill popup before approval.</p></div><p><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a> · <a href="/terms.html"><span data-i18n="trust_read_policy">Read Terms, Privacy &amp; Refund Policy</span></a></p></section>
 </main>
 <footer class="footer">Branleash by HiFive Matrix</footer>
-<script src="/branleash-one.js?v=bai26"></script>
+<script src="/branleash-one.js?v=bai28"></script>
 <script>
 var PLANS=[
  {id:"base",name:"Base Pack",price:72,desc:"All five softwares for one business. Core tools, complementary Branleash AI, unlimited team users."},
@@ -44,7 +44,7 @@ var g=document.getElementById("plans");
 PLANS.forEach(function(p){
  var d=document.createElement("div");d.className="card";
  d.innerHTML="<span class='badge'>All 5 softwares</span><b>"+p.name+"</b><span class='plan-price'>$"+p.price+" <small>/ month</small></span><span>"+p.desc+"</span>"+
-  "<span>📣 SCMS · 🎬 SCCMS · 🎮 GADMS · 🏢 BMS · 🤝 CMS · ✨ Branleash AI</span>"+
+  "<span>SCMS · SCCMS · GADMS · BMS · CMS · Branleash AI</span>"+
   "<span data-i18n=\"price_note\">"+BranleashOne.t("price_note")+"</span>";
  var b=document.createElement("button");b.className="btn";b.type="button";
  b.textContent=BranleashOne.t("trial_btn");b.className+=" trialBtn";
@@ -80,4 +80,4 @@ async function subscribe(plan,btn){
   setTimeout(function(){location.href="/home.html";},900);
  }catch(e){msg.textContent="❌ "+(e.message||e);Array.prototype.forEach.call(document.querySelectorAll(".trialBtn"),function(x){x.disabled=false});}
 }
-</script><script src="/pro.js?v=bai26"></script></body></html>
+</script><script src="/pro.js?v=bai28"></script></body></html>
