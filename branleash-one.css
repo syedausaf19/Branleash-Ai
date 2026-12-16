@@ -248,7 +248,7 @@ a{color:var(--brand-deep)}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px solid rgba(10,125,79,.35);outline-offset:1px}
 body.dark .btn{background:var(--brand);color:#fff}
-body.dark .btn:hover{background:#0b9a63}
+body.dark .btn:hover{background:#065f3c}
 body.dark .btn.ghost{background:var(--card);color:var(--ink);border-color:#5a6b60}
 body.dark a{color:#8fe8bc}
 body.dark .hero .btn{background:#fff;color:var(--brand-darkest)}
@@ -258,3 +258,43 @@ body.dark input:focus,body.dark select:focus,body.dark textarea:focus{border-col
 /* Urdu Nastaliq needs room: drawer/task rows and badges in RTL */
 html[dir="rtl"] .task,html[dir="rtl"] .approw{line-height:2}
 html[dir="rtl"] .badge,html[dir="rtl"] .pill{padding-top:6px;padding-bottom:6px}
+
+/* ===== v32 audit fix: one-row header, visible disabled states,
+   hero/header/CTA contrast in light AND dark, Nastaliq room ===== */
+.topin{flex-wrap:nowrap;gap:10px;padding:10px 16px;max-width:1240px}
+.logo{flex:none;white-space:nowrap;font-size:19px}
+.logo small{white-space:nowrap}
+.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-end}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;padding:8px 10px}
+.bl-topactions{flex-wrap:nowrap!important;flex:none}
+.bl-dl,.bl-si{white-space:nowrap}
+.hero .btn{background:#ffffff;color:#043d27;border:1.5px solid #ffffff}
+.hero .btn:hover{background:#e7f3ec;color:#043d27}
+.hero .btn.ghost{background:#043d27;color:#ffffff;border:1.5px solid #ffffff}
+.hero .btn.ghost:hover{background:#065f3c;color:#ffffff}
+body.dark .hero .btn{background:#ffffff;color:#043d27}
+body.dark .hero .btn.ghost{background:#043d27;color:#ffffff;border-color:#ffffff}
+.btn:disabled,button:disabled,.bl-dl:disabled,.google-btn:disabled{
+  opacity:1!important;background:#d9efe1!important;color:#043d27!important;
+  border:1.5px solid #065f3c!important;cursor:not-allowed}
+body.dark .btn:disabled,body.dark button:disabled,body.dark .bl-dl:disabled,body.dark .google-btn:disabled{
+  background:#173d2c!important;color:#a7f0c9!important;border-color:#8fe8bc!important}
+body.dark .btn:hover{background:#065f3c}
+.pro-rail a.on{color:#043d27!important}
+html[dir="rtl"] body{line-height:2}
+html[dir="rtl"] .nav{justify-content:flex-start}
+html[dir="rtl"] .bl-hub a span{direction:rtl;unicode-bidi:plaintext}
+html[dir="rtl"] .bl-hub a span:last-child{direction:ltr;unicode-bidi:isolate;text-align:end}
+@media(max-width:900px){
+  .logo small{display:none}
+  .logo{font-size:17px}.logo img{width:32px;height:32px}
+  .bl-langwrap select{max-width:92px!important}
+  .bl-dl,.bl-si{padding:8px 10px!important;font-size:13.5px}
+  body.pro-has-rail .top{top:58px}
+}
+@media(max-width:560px){
+  .topin{padding:8px 10px;gap:6px}
+  .nav a{padding:7px 8px;font-size:14px}
+  .hero{padding:26px 18px}
+}

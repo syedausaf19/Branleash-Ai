@@ -1,10 +1,10 @@
-/* Branleash AI v31 — top-5 level layer: Business Memory (Projects/Memory pattern),
+/* Branleash AI v32 — top-5 level layer: Business Memory (Projects/Memory pattern),
    Routines (scheduled tasks pattern), size-wise Command Library (Skills pattern),
    Work analytics, keyboard shortcuts. Honest limits: memory + routines live on
    this device; a routine runs when Branleash AI is open (server scheduling is
    Coming Soon). Paid work still goes through the total-bill popup + approval.
    Branleash AI stays complementary: no separate AI subscription, operates only
-   subscribed softwares, explains all five. */
+   subscribed software, explains all five. */
 (function(){
 "use strict";
 var KEYS=["memory","memory_sub","biz_name","industry","city","audience","tone","offers","dont","size","small","medium","large","save","saved","clear","routines","routines_sub","command","daily","weekly","add","run_now","del","due","library","library_sub","shortcuts","close","analytics","records","committed","by_software","profile_note","routine_note","no_routines","sizes_h","small_b","medium_b","large_b","edit_first","day","time",
@@ -49,21 +49,21 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var TPL=[
-{size:"small",t:"t_s1",apps:"SCCMS → SCMS",gate:"🚀",en:"Make today's post for my business and publish it at the best time — caption in my brand tone",ur:"Mere business ke liye aaj ki post banao aur best time par publish karo — caption mere brand tone me"},
-{size:"small",t:"t_s2",apps:"CMS",gate:"✏️",en:"Draft polite price replies for new customer questions — do not send, I will approve first",ur:"Naye customers ke price sawalon ke polite replies draft karo — bhejna nahi, pehle main approve karun ga"},
-{size:"small",t:"t_s3",apps:"BMS",gate:"✅",en:"Create an invoice and check stock and today's sales",ur:"Invoice banao aur stock aur aaj ki sales check karo"},
-{size:"small",t:"t_s4",apps:"SCCMS → SCMS",gate:"💳",en:"Make a short weekly offer video with voiceover and subtitles — show the total bill first",ur:"Weekly offer ki short video banao voiceover aur subtitles ke saath — pehle total bill dikhao"},
-{size:"small",t:"t_s5",apps:"CMS",gate:"✏️",en:"Which leads should I follow up today? Draft the messages, do not send yet",ur:"Aaj kin leads ko follow up karun? Messages draft karo, abhi bhejna nahi"},
-{size:"medium",t:"t_m1",apps:"SCCMS → SCMS",gate:"✏️",en:"Plan this week's content: 5 posts, 2 videos, captions and publish times — drafts first",ur:"Is haftay ka content plan banao: 5 posts, 2 videos, captions aur publish times — pehle drafts"},
-{size:"medium",t:"t_m2",apps:"SCMS",gate:"📨",en:"Send a WhatsApp campaign to opt-in customers only — full calculation and my maximum cap first",ur:"Sirf opt-in customers ko WhatsApp campaign bhejo — full calculation aur mera maximum cap pehle"},
-{size:"medium",t:"t_m3",apps:"BMS → CMS",gate:"✅",en:"Show this month's sales report, top products and pipeline forecast",ur:"Is mahine ki sales report, top products aur pipeline forecast dikhao"},
-{size:"medium",t:"t_m4",apps:"CMS → SCMS",gate:"✏️",en:"Draft replies to new reviews in my brand tone — I approve before posting",ur:"Naye reviews ke replies mere brand tone me draft karo — post se pehle main approve karun ga"},
-{size:"medium",t:"t_m5",apps:"GADMS → SCCMS → SCMS",gate:"💳",en:"Make a small game/app promotion for my business — character, graphics and a launch post, total bill first",ur:"Mere business ke liye choti game/app promotion banao — character, graphics aur launch post, total bill pehle"},
-{size:"large",t:"t_l1",apps:"BMS → CMS",gate:"✅",en:"Multi-branch report: sales, stock, staff and leads per branch, with problems highlighted",ur:"Multi-branch report: har branch ki sales, stock, staff aur leads, problems highlight kar ke"},
-{size:"large",t:"t_l2",apps:"SCMS → CMS → BMS",gate:"✏️",en:"Prepare this month's client report: campaigns, leads, sales and next month's plan",ur:"Is mahine ki client report tayyar karo: campaigns, leads, sales aur aglay mahine ka plan"},
-{size:"large",t:"t_l3",apps:"SCMS → SCCMS",gate:"💳",en:"Plan my monthly budget across channels with trend analysis — allocation popup before any spend",ur:"Channels par mera monthly budget trend analysis ke saath plan karo — kharch se pehle allocation popup"},
-{size:"large",t:"t_l4",apps:"BMS → CMS",gate:"✅",en:"Show team tasks, pending approvals and who is waiting on what",ur:"Team tasks, pending approvals aur kon kis ka wait kar raha hai dikhao"},
-{size:"large",t:"t_l5",apps:"Branleash AI",gate:"💡",en:"Analyse my competitors and market gaps for my business size — clear recommendation, no generic advice",ur:"Mere business size ke hisaab se competitors aur market gaps analyse karo — clear recommendation, generic mashwara nahi"}];
+{size:"small",t:"t_s1",apps:"SCCMS → SCMS",gate:"🚀",en:"Make today's post for my business and publish it at the best time — caption in my brand tone",us:"میرے کاروبار کے لیے آج کی پوسٹ بنائیں اور بہترین وقت پر شائع کریں — کیپشن میرے برانڈ کے لہجے میں ہو",ur:"Mere business ke liye aaj ki post banao aur best time par publish karo — caption mere brand tone me"},
+{size:"small",t:"t_s2",apps:"CMS",gate:"✏️",en:"Draft polite price replies for new customer questions — do not send, I will approve first",us:"نئے کسٹمرز کے قیمت والے سوالوں کے شائستہ جوابات کا مسودہ بنائیں — بھیجیں نہیں، پہلے میں منظور کروں گا",ur:"Naye customers ke price sawalon ke polite replies draft karo — bhejna nahi, pehle main approve karun ga"},
+{size:"small",t:"t_s3",apps:"BMS",gate:"✅",en:"Create an invoice and check stock and today's sales",us:"انوائس بنائیں اور اسٹاک اور آج کی فروخت جانچیں",ur:"Invoice banao aur stock aur aaj ki sales check karo"},
+{size:"small",t:"t_s4",apps:"SCCMS → SCMS",gate:"💳",en:"Make a short weekly offer video with voiceover and subtitles — show the total bill first",us:"وائس اوور اور سب ٹائٹلز کے ساتھ ہفتہ وار آفر کی مختصر ویڈیو بنائیں — پہلے کل بل دکھائیں",ur:"Weekly offer ki short video banao voiceover aur subtitles ke saath — pehle total bill dikhao"},
+{size:"small",t:"t_s5",apps:"CMS",gate:"✏️",en:"Which leads should I follow up today? Draft the messages, do not send yet",us:"آج کن لیڈز سے رابطہ کروں؟ پیغامات کا مسودہ بنائیں، ابھی بھیجیں نہیں",ur:"Aaj kin leads ko follow up karun? Messages draft karo, abhi bhejna nahi"},
+{size:"medium",t:"t_m1",apps:"SCCMS → SCMS",gate:"✏️",en:"Plan this week's content: 5 posts, 2 videos, captions and publish times — drafts first",us:"اس ہفتے کے مواد کا منصوبہ بنائیں: 5 پوسٹس، 2 ویڈیوز، کیپشنز اور اشاعت کے اوقات — پہلے مسودے",ur:"Is haftay ka content plan banao: 5 posts, 2 videos, captions aur publish times — pehle drafts"},
+{size:"medium",t:"t_m2",apps:"SCMS",gate:"📨",en:"Send a WhatsApp campaign to opt-in customers only — full calculation and my maximum cap first",us:"صرف اجازت دینے والے کسٹمرز کو WhatsApp مہم بھیجیں — پہلے مکمل حساب اور میری زیادہ سے زیادہ حد",ur:"Sirf opt-in customers ko WhatsApp campaign bhejo — full calculation aur mera maximum cap pehle"},
+{size:"medium",t:"t_m3",apps:"BMS → CMS",gate:"✅",en:"Show this month's sales report, top products and pipeline forecast",us:"اس مہینے کی فروخت رپورٹ، نمایاں مصنوعات اور پائپ لائن پیش گوئی دکھائیں",ur:"Is mahine ki sales report, top products aur pipeline forecast dikhao"},
+{size:"medium",t:"t_m4",apps:"CMS → SCMS",gate:"✏️",en:"Draft replies to new reviews in my brand tone — I approve before posting",us:"میرے برانڈ لہجے میں نئے جائزوں کے جوابات کا مسودہ بنائیں — شائع کرنے سے پہلے میں منظور کروں گا",ur:"Naye reviews ke replies mere brand tone me draft karo — post se pehle main approve karun ga"},
+{size:"medium",t:"t_m5",apps:"GADMS → SCCMS → SCMS",gate:"💳",en:"Make a small game/app promotion for my business — character, graphics and a launch post, total bill first",us:"میرے کاروبار کے لیے چھوٹی گیم/ایپ تشہیر بنائیں — کردار، گرافکس اور لانچ پوسٹ، پہلے کل بل",ur:"Mere business ke liye choti game/app promotion banao — character, graphics aur launch post, total bill pehle"},
+{size:"large",t:"t_l1",apps:"BMS → CMS",gate:"✅",en:"Multi-branch report: sales, stock, staff and leads per branch, with problems highlighted",us:"کئی شاخوں کی رپورٹ: ہر شاخ کی فروخت، اسٹاک، عملہ اور لیڈز، مسائل نمایاں کر کے",ur:"Multi-branch report: har branch ki sales, stock, staff aur leads, problems highlight kar ke"},
+{size:"large",t:"t_l2",apps:"SCMS → CMS → BMS",gate:"✏️",en:"Prepare this month's client report: campaigns, leads, sales and next month's plan",us:"اس مہینے کی کلائنٹ رپورٹ تیار کریں: مہمات، لیڈز، فروخت اور اگلے مہینے کا منصوبہ",ur:"Is mahine ki client report tayyar karo: campaigns, leads, sales aur aglay mahine ka plan"},
+{size:"large",t:"t_l3",apps:"SCMS → SCCMS",gate:"💳",en:"Plan my monthly budget across channels with trend analysis — allocation popup before any spend",us:"رجحان تجزیے کے ساتھ چینلز پر میرا ماہانہ بجٹ منصوبہ بنائیں — کسی خرچ سے پہلے تقسیم کا پاپ اپ",ur:"Channels par mera monthly budget trend analysis ke saath plan karo — kharch se pehle allocation popup"},
+{size:"large",t:"t_l4",apps:"BMS → CMS",gate:"✅",en:"Show team tasks, pending approvals and who is waiting on what",us:"ٹیم کے کام، زیر التوا منظوریاں اور کون کس کا منتظر ہے، دکھائیں",ur:"Team tasks, pending approvals aur kon kis ka wait kar raha hai dikhao"},
+{size:"large",t:"t_l5",apps:"Branleash AI",gate:"💡",en:"Analyse my competitors and market gaps for my business size — clear recommendation, no generic advice",us:"میرے کاروباری حجم کے مطابق حریفوں اور مارکیٹ خلا کا تجزیہ کریں — واضح سفارش، عمومی مشورہ نہیں",ur:"Mere business size ke hisaab se competitors aur market gaps analyse karo — clear recommendation, generic mashwara nahi"}];
 function profile(){return load("branleash_biz_profile",{})}
 function context(){var p=profile(),parts=[];
  [["name","Business"],["industry","Industry"],["city","City"],["audience","Customers"],["tone","Brand tone"],["offers","Offers"],["dont","Never say"],["size","Business size"]].forEach(function(x){if(p[x[0]])parts.push(x[1]+": "+p[x[0]])});
@@ -127,7 +127,7 @@ function nextDue(r,now){var d=new Date(now);var hm=(r.time||"09:00").split(":");
 function renderRoutines(){
  if(!rouD)rouD=drawer("t5Routines",T("routines"),T("routines_sub"));
  var b=rouD.querySelector(".t5-body"),list=routines(),now=new Date();
- var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+ var days=lang()==="ur"?["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
  b.innerHTML=(list.length?list.map(function(r,i){
    return '<div class="t5-card" style="cursor:default"><b>'+esc(r.prompt)+'</b><small>'
    +esc(T(r.freq==="weekly"?"weekly":"daily"))+" · "+(r.freq==="weekly"?days[+r.day||1]+" ":"")+esc(r.time||"09:00")
@@ -174,7 +174,7 @@ function renderLibrary(){
   b.querySelectorAll("[data-size]").forEach(function(x){x.onclick=function(){size=x.getAttribute("data-size");paint()}});
   b.querySelectorAll("[data-tpl]").forEach(function(x){x.onclick=function(){
    var t=TPL.filter(function(y){return y.t===x.getAttribute("data-tpl")})[0];
-   libD.classList.remove("open");fillComposer(lang()==="roman-ur"?t.ur:t.en,false)}})}
+   libD.classList.remove("open");fillComposer(lang()==="roman-ur"?t.ur:(lang()==="ur"&&t.us?t.us:t.en),false)}})}
  paint()}
 /* ---------- Shortcuts ---------- */
 var scD=null;

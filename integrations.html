@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><script>(function(){try{if(!/integrations\.html$/i.test(location.pathname))return;var ok=false;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-.*-auth-token$/.test(k)&&(localStorage.getItem(k)||"").indexOf("access_token")>-1){ok=true;break;}}if(!ok){document.documentElement.style.visibility="hidden";location.replace("/login.html?next=/integrations.html");}}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Integrations — Connect Once, Works in Every Software | Branleash</title>
+<title>Integrations — Connect Once, Works in Every Software | Branleash AI</title>
 <meta name="theme-color" content="#0a7d4f">
 <meta name="description" content="Integrate once in Branleash AI — your AI engines and channels work automatically in SCMS, SCCMS, GADMS, BMS and CMS. One account, one business.">
 <link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai31">
+<link rel="stylesheet" href="/branleash-one.css?v=bai32">
 <style>
 .int-status{font-size:13px;font-weight:650;color:var(--muted);line-height:1.45}
 .int-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
@@ -29,8 +29,8 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 </style></head>
 <body>
 <header class="top"><div class="topin">
-<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a class="on" href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
+<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
+<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Software</span></a><a href="/ai.html">Branleash AI</a><a class="on" href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero"><span class="pill" data-i18n="int_pill">🔌 One window · Connect once</span>
@@ -40,7 +40,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <p id="acctStatus" role="status">Checking your sign-in…</p></section>
 <section class="panel"><h2 data-i18n="int_how_h">How one-window integration works</h2>
 <ol class="muted" style="line-height:1.7">
-<li data-i18n="int_step1">Sign in once</b> — the same account and business is used in Branleash AI and all five softwares.</li>
+<li data-i18n="int_step1">Sign in once</b> — the same account and business is used in Branleash AI and all five software.</li>
 <li data-i18n="int_step2">Connect once, here</b> — tap Connect on any card below. AI keys are pasted in a window on this page; channels open the platform's own sign-in popup. You stay on this page.</li>
 <li data-i18n="int_step3">Works everywhere automatically</b> — SCMS, SCCMS, GADMS, BMS and CMS read the same connection. Nothing to re-connect per software.</li>
 <li data-i18n="int_step4">Your control</b> — disconnect anytime from the same card. Sending, publishing and spending always show the full calculation and wait for your approval.</li>
@@ -60,7 +60,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <div class="int-grid" id="chGrid"></div></section>
 <section class="panel"><h2>🔗 MCP / API — command Branleash from Claude or ChatGPT</h2>
 <p class="muted"><b>MCP is live for read, draft and approval requests.</b> Generate your API key below, right here in Branleash AI, then add Branleash as a custom connector in Claude or ChatGPT. Sending and spending still need your approval inside Branleash.</p>
-<p class="muted">Add Branleash as a custom connector in Claude (or ChatGPT where your plan allows custom connectors) and command your softwares from there. MCP tools are <b>read / draft / approval only</b> — there is no sending or spending tool; anything that sends or spends still needs your approval inside Branleash.</p>
+<p class="muted">Add Branleash as a custom connector in Claude (or ChatGPT where your plan allows custom connectors) and command your software from there. MCP tools are <b>read / draft / approval only</b> — there is no sending or spending tool; anything that sends or spends still needs your approval inside Branleash.</p>
 <label for="mcpUrl">MCP server URL</label>
 <div class="int-copyrow"><input id="mcpUrl" type="text" readonly value="https://knobvpnvbvdgogkmldby.supabase.co/functions/v1/branleash-mcp">
 <button class="btn" id="mcpCopy" type="button">Copy URL</button></div>
@@ -68,7 +68,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <ol class="muted" style="line-height:1.7">
 <li>Generate your own <b>brl_live_</b> API key below, on this page. Never share your key in chat or with anyone.</li>
 <li>In Claude: Settings → Connectors → Add custom connector → paste the MCP URL above → add extra header <b>x-api-key</b> and paste your full key as its value (57 characters, starts with brl_live_).</li>
-<li>Ask Claude to read your softwares or draft work; approve inside Branleash before anything is sent or spent.</li>
+<li>Ask Claude to read your software or draft work; approve inside Branleash before anything is sent or spent.</li>
 <li>Revoke the key anytime below to disconnect instantly.</li>
 <li><b>Changing your key?</b> Delete the old connector in your AI app and add it again with the new key — disconnect/reconnect keeps the old key. After generating, do not press Generate again, or this key is revoked.</li>
 </ol>
@@ -93,7 +93,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 </div></section>
 <section class="panel"><h2 data-i18n="head_h">👑 Branleash AI is the head — one update, every software</h2>
 <ul class="muted" style="line-height:1.7">
-<li data-i18n="head_1">Branleash AI is the head of all five softwares (SCMS, SCCMS, GADMS, BMS, CMS) — creator, worker and executor on your command.</li>
+<li data-i18n="head_1">Branleash AI is the head of all five software (SCMS, SCCMS, GADMS, BMS, CMS) — creator, worker and executor on your command.</li>
 <li data-i18n="head_2">Shared things live here, once: the Guide, these Integrations, your account, language, theme and Branleash AI itself. When a shared thing is updated in Branleash AI, it is updated for every software automatically — no separate update inside each software.</li>
 <li data-i18n="head_3">Each software keeps only its own offered services — SCMS sending, SCCMS content tools, GADMS game/app tools, BMS business modules, CMS customer work.</li>
 <li data-i18n="head_4">Your account and business data stay private: each business sees only its own data.</li>
@@ -106,10 +106,10 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <li>Locked software paid features stay locked; integration does not unlock a subscription.</li>
 <li>Not connected = Coming Soon. We never show a fake “Connected”.</li>
 </ul>
-<p><a class="btn" href="/home.html">Open my softwares</a> <a class="btn ghost" href="/guide.html">Read the guide</a></p></section>
+<p><a class="btn" href="/home.html">Open my software</a> <a class="btn ghost" href="/guide.html">Read the guide</a></p></section>
 <div id="intMsg" role="status"></div>
 </main>
-<footer class="footer">Branleash by HiFive Matrix · SCMS · SCCMS · GADMS · BMS · CMS</footer>
+<footer class="footer">Branleash AI by HiFive Matrix · SCMS · SCCMS · GADMS · BMS · CMS</footer>
 <div class="modal-bg" id="aiKeyModal" role="dialog" aria-modal="true" aria-labelledby="aiKeyTitle">
 <div class="modal"><h2 id="aiKeyTitle">Connect AI</h2>
 <p class="muted">Paste your own key. It is tested and saved encrypted on the server — never stored in this browser, never shown again, and cleared from this box after saving. Never share your key in chat.</p>
@@ -124,7 +124,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <div class="modal"><h2 id="infoTitle">Info</h2><div id="infoBody"></div>
 <div class="row" id="infoActions"></div>
 <div class="row"><button class="btn ghost" id="infoClose" type="button">Close</button></div></div></div>
-<script src="/branleash-one.js?v=bai31"></script>
+<script src="/branleash-one.js?v=bai32"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -154,7 +154,7 @@ var SOON=[
  {n:"Copilot",ic:"🪟",d:"Microsoft Copilot has no public connection for this yet.",grid:"aiGrid"},
  {n:"Telegram",ic:"✈️",d:"Channel broadcast to members who joined.",grid:"chGrid"},
  {n:"SMS",ic:"📱",d:"Per-country aggregator routing with prepaid wallet and full calculation first.",grid:"chGrid"},
- {n:"X",ic:"𝕏",d:"Posting to your X account. Coming Soon.",grid:"chGrid"},
+ {n:"X",ic:"✕",d:"Posting to your X account. Coming Soon.",grid:"chGrid"},
  {n:"Threads",ic:"🧵",d:"Posting to your Threads profile.",grid:"chGrid"},
  {n:"Snapchat",ic:"👻",d:"Snapchat business connection.",grid:"chGrid"},
  {n:"Discord",ic:"🎮",d:"Server announcements to your own community.",grid:"chGrid"},
@@ -192,7 +192,7 @@ function ctx(){if(!ctxP)ctxP=(async function(){
  return {session:s,bid:bid};})();return ctxP}
 async function requireCtx(){
  var c=await ctx();
- if(!c.session){say("Sign in first — one account for all five softwares. Taking you to sign in…");
+ if(!c.session){say("Sign in first — one account for all five software. Taking you to sign in…");
   setTimeout(function(){location.href="/login.html?next=/integrations.html"},700);return null}
  if(!c.bid){say("Finish your business setup once in any software, then connect here — one business for every software.");return null}
  return c}
@@ -481,4 +481,4 @@ if($("intRefresh"))$("intRefresh").onclick=async function(){
  $("intChecked").textContent=BranleashOne.t("int_checked")+": "+new Date().toLocaleTimeString();
  this.disabled=false;};
 acctMsg();
-</script><script src="/pro.js?v=bai31"></script><script src="/branleash-top5.js?v=bai31"></script></body></html>
+</script><script src="/pro.js?v=bai32"></script><script src="/branleash-top5.js?v=bai32"></script></body></html>

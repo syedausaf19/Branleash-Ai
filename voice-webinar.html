@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a7d4f"><title>Voice Call &amp; Webinar — Branleash AI by Branleash</title>
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-branleash-180.png"><link rel="stylesheet" href="/branleash-one.css?v=bai31">
+<meta name="theme-color" content="#0a7d4f"><title>Voice Call &amp; Webinar — Branleash AI</title>
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-branleash-180.png"><link rel="stylesheet" href="/branleash-one.css?v=bai32">
 <style>:root{--brand:#0a7d4f}</style><style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:var(--brand-soft,#f2f7f4);margin:0;color:#17251e}
 .wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
@@ -12,7 +12,7 @@ h1{color:var(--brand,#0a7d4f);font-size:28px;margin:8px 0}h3{color:var(--brand,#
 label{display:block;font-weight:700;margin:12px 0 5px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #c9d4cd;border-radius:9px;font-size:16px;background:#fff;color:#17251e}
 button,.btn{display:inline-block;background:var(--brand,#0a7d4f);color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;margin:6px 6px 6px 0;min-height:44px}
-button.ghost,.btn.ghost{background:#fff;color:var(--brand,#0a7d4f);border:2px solid var(--brand,#0a7d4f)}
+button.ghost,.btn.ghost{background:#fff;color:#065f3c;border:2px solid #065f3c}button:disabled{opacity:1;background:#d9efe1;color:#043d27;border:1.5px solid #065f3c;cursor:not-allowed}body.dark button:disabled{background:#173d2c;color:#a7f0c9;border-color:#8fe8bc}
 .badge{display:inline-block;background:#fff3cd;color:#4a3800;padding:5px 10px;border-radius:20px;font-weight:700;font-size:13px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
 .item{border:1px solid #e2e8e4;border-radius:11px;padding:12px;margin:8px 0;background:#fafcfa}
@@ -27,11 +27,11 @@ body.dark a{color:#8fe8bc}
 </style></head>
 <body>
 <header class="top"><div class="topin">
-<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
+<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
+<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Software</span></a><a href="/ai.html">Branleash AI</a><a href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
 </div></header>
 <main class="wrap">
-<div class="top"><a class="btn ghost" href="/ai.html" data-i18n="vw_dash">← Dashboard</a><b>Branleash AI by Branleash</b></div>
+<div class="top"><a class="btn ghost" href="/ai.html" data-i18n="vw_dash">← Dashboard</a><b>Branleash AI</b></div>
 <h1 data-i18n="vw_title">Voice Call &amp; Webinar</h1>
 <p class="muted" data-i18n="vw_sub">Build, preview and download. Saved on this device.</p>
 
@@ -66,13 +66,13 @@ function msg(t){var m=$('msg');if(m)m.textContent=t}
 function T(k,d){try{return (window.BranleashOne&&BranleashOne.t(k))||d}catch(e){return d}}
 
 var ivr=load('bl_ivr',[{k:'1',a:'Sales'},{k:'2',a:'Support'}]),regs=load('bl_webinar_regs',[]);
-function drawIvr(){$('ivr').innerHTML=ivr.map(function(x,i){return '<div class="item"><b>Press '+esc(x.k)+'</b> — '+esc(x.a)+' <button class="ghost" onclick="delIvr('+i+')">Delete</button></div>'}).join('')}
+function drawIvr(){$('ivr').innerHTML=ivr.map(function(x,i){return '<div class="item"><b>'+esc(T('vw_press','Press'))+' '+esc(x.k)+'</b> — '+esc(x.a)+' <button class="ghost" onclick="delIvr('+i+')">'+esc(T('vw_delete','Delete'))+'</button></div>'}).join('')}
 function addIvr(){if(!$('key').value||!$('act').value)return;ivr.push({k:$('key').value,a:$('act').value});save('bl_ivr',ivr);$('key').value='';$('act').value='';drawIvr()}
 function delIvr(i){ivr.splice(i,1);save('bl_ivr',ivr);drawIvr()}
 function saveVoice(){save('bl_voice',{bn:$('bn2').value,sc:$('sc').value});msg(T('vw_saved','Saved.'))}
 function saveWebinar(){save('bl_webinar',{t:$('wt').value,d:$('wd').value,l:$('wl').value});msg(T('vw_saved','Saved.'))}
 function drawRegs(){$('regs').innerHTML=regs.map(function(r,i){return '<div class="item"><b>'+esc(r.name)+'</b> — '+esc(r.phone)+' <button class="ghost" onclick="delReg('+i+')">'+esc(T('vw_delete','Delete'))+'</button></div>'}).join('')||'<p class="muted">—</p>'}
-function addReg(){if(!$('rn').value.trim()||!$('rp').value.trim()){msg('Name / Phone');return}
+function addReg(){if(!$('rn').value.trim()||!$('rp').value.trim()){msg(T('vw_name','Name')+' / '+T('vw_phone','Phone'));return}
 regs.push({name:$('rn').value.trim(),phone:$('rp').value.trim()});save('bl_webinar_regs',regs);$('rn').value='';$('rp').value='';drawRegs()}
 function delReg(i){regs.splice(i,1);save('bl_webinar_regs',regs);drawRegs()}
 function exportRegs(){download('webinar-registrations.csv','name,phone\n'+regs.map(function(r){return r.name+','+r.phone}).join('\n'),'text/csv')}
@@ -81,4 +81,4 @@ var w=load('bl_webinar',null);if(w){$('wt').value=w.t;$('wd').value=w.d;$('wl').
 drawIvr();drawRegs();
 document.addEventListener('branleash-lang',function(){drawIvr();drawRegs()});
 
-</script><script src="/branleash-one.js?v=bai31"></script><script src="/pro.js?v=bai31"></script></body></html>
+</script><script src="/branleash-one.js?v=bai32"></script><script src="/pro.js?v=bai32"></script></body></html>

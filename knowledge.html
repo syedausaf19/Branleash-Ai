@@ -2,58 +2,64 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Branleash AI Knowledge — Every Software, Every Feature</title>
 <meta name="theme-color" content="#0a7d4f">
-<meta name="description" content="Branleash — five softwares, one window, one command. Business, On Your Command.">
+<meta name="description" content="Branleash — five software, one window, one command. Business, On Your Command.">
 <link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai31"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai32"></head>
 <body>
 <header class="top"><div class="topin">
-<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
-<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a class="on" href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
+<a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
+<nav class="nav"><a href="/home.html"><span data-i18n="softwares">Software</span></a><a href="/ai.html">Branleash AI</a><a href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a class="on" href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero"><span class="pill" data-i18n="know_pill">Branleash AI knowledge</span>
-<h1 data-i18n="know_h">Every feature of all five softwares — one place.</h1>
+<h1 data-i18n="know_h">Every feature of all five software — one place.</h1>
 <p data-i18n="know_p">All features below.</p>
 <p><a class="btn" href="/ai.html" data-i18n="know_cmd">✨ Command Branleash AI</a></p></section>
 <section class="panel"><label for="q" data-i18n="know_search">Search a feature</label>
 <input id="q" type="search" data-i18n-ph="search_ph" placeholder="e.g. payroll, template, game, campaign, lead score…">
 <p class="muted" id="count"></p><div id="list"></div></section>
 </main>
-<footer class="footer"><span data-i18n="know_footer">Branleash by HiFive Matrix · Sending / spending always needs your approval</span></footer>
-<script src="/branleash-knowledge.js?v=bai31"></script>
-<script src="/branleash-one.js?v=bai31"></script>
+<footer class="footer"><span data-i18n="know_footer">Branleash AI by HiFive Matrix · Sending / spending always needs your approval</span></footer>
+<script src="/branleash-knowledge.js?v=bai32"></script>
+<script src="/branleash-one.js?v=bai32"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var accessCache=null;
 function render(q){
  q=(q||"").toLowerCase();var html="",n=0;
+ var lang="en";try{lang=localStorage.getItem("branleash_lang")||"en"}catch(e){}
+ var ur=lang==="ur",roman=lang==="roman-ur";
  Object.keys(BranleashKB.apps).forEach(function(app){
   var a=BranleashOne.apps[app],k=BranleashKB.apps[app];
   var intents=BranleashKB.intents.filter(function(it){return it[0]===app&&(!q||(it[2]+" "+it[4]).toLowerCase().indexOf(q)>-1)});
   var pages=BranleashKB.pages[app].filter(function(p){return !q||p[1].toLowerCase().indexOf(q)>-1});
   if(q&&!intents.length&&!pages.length)return;
   n+=pages.length;
-  var roman=false; try{roman=(localStorage.getItem("branleash_lang")||"en")==="roman-ur";}catch(e){}
-  var ke=(!roman&&BranleashKB.appsEn&&BranleashKB.appsEn[app])||k;
-  html+="<h2>"+a.icon+" "+app+" — "+esc(k.full)+"</h2><p class='muted'>"+esc(ke.does)+"<br><b>"+(roman?"Sach:":"Honest:")+"</b> "+esc(ke.honest)+"</p>";
+  var ke=ur?(BranleashKB.appsUr[app]||k):(!roman&&BranleashKB.appsEn&&BranleashKB.appsEn[app])||k;
+  var full=ur?(BranleashKB.appsUr[app].full):k.full;
+  html+="<h2>"+a.icon+" "+app+" — "+esc(full)+"</h2><p class='muted'>"+esc(ke.does)+"<br><b>"+(ur?"سچ:":roman?"Sach:":"Honest:")+"</b> "+esc(ke.honest)+"</p>";
   if(intents.length)html+="<p>"+intents.map(function(it){
     var title=it[2];
-    if(!roman){ if(/scoring/i.test(it[2])) title="Lead scoring / hot leads";
+    if(ur){ title=/scoring/i.test(it[2])?"لیڈ اسکورنگ / گرم لیڈز":(BranleashKB.intentUr[app+"/"+it[1]]||title); }
+    else if(!roman){ if(/scoring/i.test(it[2])) title="Lead scoring / hot leads";
       else if(BranleashOne.kbEn&&BranleashOne.kbEn[app+"/"+it[1]]) title=BranleashOne.kbEn[app+"/"+it[1]][0]; }
     var locked=accessCache&&accessCache.signedIn&&!accessCache.apps[app];
     var gate=it[3]==="send"?"📨":it[3]==="spend"?"💳":it[3]==="publish"?"🚀":it[3]==="draft"?"✏️":"✅";
-    return "<a class='chip' style='display:inline-block;margin:3px;text-decoration:none' href='"+(locked?"/subscription.html":BranleashOne.appUrl(app,it[1]))+"'>"+(locked?"🔒 ":"")+gate+" "+esc(title)+"</a>"}).join("")+"</p>";
+    var href=it[1]==="integrations.html"?"/integrations.html":BranleashOne.appUrl(app,it[1]);
+    return "<a class='chip' style='display:inline-block;margin:3px;text-decoration:none' href='"+(locked?"/subscription.html":href)+"'>"+(locked?"🔒 ":"")+gate+" "+esc(title)+"</a>"}).join("")+"</p>";
   html+="<p class='muted'>"+pages.map(function(p){
-    return "<a href='"+BranleashOne.appUrl(app,p[0])+"'>"+esc(p[1])+"</a>"}).join(" · ")+"</p>";
+    var label=ur?(BranleashKB.pageUr[p[1]]||p[1]):p[1];
+    var href=p[0]==="hub.html"?a.url:(p[0]==="integrations.html"?"/integrations.html":BranleashOne.appUrl(app,p[0]));
+    return "<a href='"+href+"'>"+esc(label)+"</a>"}).join(" · ")+"</p>";
  });
  $("list").innerHTML=html||"<p class='muted'>"+esc(BranleashOne.t("know_empty"))+"</p>";
  var ic=BranleashKB.intents.filter(function(it){return !q||(it[2]+" "+it[4]).toLowerCase().indexOf(q)>-1}).length;
- $("count").textContent=n+" pages · "+ic+" command features · 5 softwares";
+ $("count").textContent=ur?(n+" صفحات · "+ic+" کمانڈ فیچرز · 5 سافٹ ویئر"):(n+" pages · "+ic+" command features · 5 software");
 }
 render("");$("q").addEventListener("input",function(){render(this.value)});
 document.addEventListener("branleash-lang",function(){render($("q").value)});
-</script><script src="/pro.js?v=bai31"></script><script src="/branleash-top5.js?v=bai31"></script></body></html>
+</script><script src="/pro.js?v=bai32"></script><script src="/branleash-top5.js?v=bai32"></script></body></html>

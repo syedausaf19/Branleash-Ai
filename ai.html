@@ -44,7 +44,7 @@ body.guest .side,body.guest #burger{display:none!important}
 .profile small{color:var(--muted);font-size:12px;display:block}
 /* ---------- main ---------- */
 .main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
-.topbar{display:flex;align-items:center;gap:6px;padding:10px 16px}
+.topbar{display:flex;align-items:center;gap:6px;padding:10px 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.topbar::-webkit-scrollbar{display:none}.topbar>*{flex:none}.topbar .sp{flex:1 1 8px}
 .iconbtn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;color:var(--muted)}
 .iconbtn:hover{background:var(--hover);color:var(--ink)}
 .model{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:750;font-size:15.5px}
@@ -54,7 +54,7 @@ body.guest .side,body.guest #burger{display:none!important}
 .langwrap{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:14px}
 .langwrap select{border:0;background:none;color:var(--ink);font:inherit;font-weight:650;max-width:118px;cursor:pointer}
 .pillbtn{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card)}
-.pillbtn:hover{border-color:var(--green);color:var(--green)}
+.pillbtn{color:var(--ink);white-space:nowrap}.pillbtn:hover{border-color:#065f3c;color:#065f3c}body.dark .pillbtn:hover{color:#8fe8bc;border-color:#8fe8bc}.pillbtn.solid{color:#fff}.pillbtn.solid:hover{background:#065f3c;color:#fff;border-color:#065f3c}
 .pillbtn.solid{background:var(--dark);color:#fff;border-color:var(--dark)}
 body.dark .pillbtn.solid{background:var(--green);border-color:var(--green)}
 .menuwrap{position:relative}
@@ -76,7 +76,7 @@ to{opacity:1;transform:none}}
 .welcome p{color:var(--muted);font-size:16px;line-height:1.6;max-width:600px;margin:auto}
 .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:28px auto 0;max-width:700px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-weight:650;font-size:14px}
-.chip:hover{border-color:var(--green);color:var(--green);background:var(--soft)}
+.chip{color:var(--ink)}.chip:hover{border-color:#065f3c;color:#065f3c;background:var(--soft)}
 .msg{display:flex;flex-direction:column;line-height:1.7;font-size:16px}
 .msg.user{align-items:flex-end}
 .bubble{overflow-wrap:anywhere;max-width:100%}
@@ -111,7 +111,7 @@ to{opacity:1;transform:none}}
 .plan .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border-radius:999px;padding:10px 18px;font-weight:750;font-size:14.5px}
 .btn:hover{background:#065f3c}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled,button:disabled{opacity:1;background:#d9efe1;color:#043d27;border:1.5px solid #065f3c;cursor:not-allowed}body.dark .btn:disabled,body.dark button:disabled{background:#173d2c;color:#a7f0c9;border-color:#8fe8bc}
 .thinking{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:600;font-size:15px}
 .thinking .orb{width:26px;height:26px;border-radius:8px;background:#065f3c;animation:none}
 50%{transform:scale(.86);opacity:.65}}
@@ -136,7 +136,7 @@ body.dark .composer-in{background:#2f2f2f}
 .toolpill:hover{background:var(--hover)}.toolpill.on{color:var(--green);background:var(--soft)}
 .send{background:var(--dark);color:#fff;width:38px;height:38px;border-radius:50%;font-size:17px;font-weight:900;display:grid;place-items:center;transition:.15s}
 body.dark .send{background:#fff;color:#111}
-.send:disabled{opacity:.28;cursor:not-allowed}
+.send:disabled{opacity:1;background:#d9efe1;color:#043d27;border:1.5px solid #065f3c;cursor:not-allowed}body.dark .send:disabled{background:#173d2c;color:#a7f0c9;border-color:#8fe8bc}
 .note{font-size:12px;color:var(--muted);text-align:center;margin:10px auto 0;max-width:768px;line-height:1.5}
 #scrollBtn{position:absolute;right:26px;bottom:150px;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:none;place-items:center;z-index:40}
 #scrollBtn.show{display:grid}
@@ -156,6 +156,7 @@ body.dark .send{background:#fff;color:#111}
 body.dark .toast{background:#fff;color:#111}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .welcome h1{color:var(--ink)}
+@media(max-width:640px){.hide-sm{display:none}}
 @media(max-width:820px){.toast{bottom:118px;max-width:94vw}#scrollBtn{bottom:190px;right:16px}.composer{padding-bottom:16px}}
 .offline{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:8px;font-size:13.5px;font-weight:650}
 body.dark .offline{background:#3a2f14;color:#fcd34d}
@@ -193,13 +194,13 @@ body.dark .langwrap select option{background:#fff;color:#14201a}
 body.dark .warnline{color:#fcd34d}
 body.dark .offline{background:#3a2f14;color:#ffe08a}
 .btn{background:var(--green);color:#fff}.btn:hover{background:#065f3c}
-body.dark .btn{background:var(--green);color:#fff}body.dark .btn:hover{background:#0b9a63}
+body.dark .btn{background:var(--green);color:#fff}body.dark .btn:hover{background:#065f3c}
 a{color:#065f3c}body.dark a{color:#8fe8bc}
 :focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}
 body.dark :focus-visible{outline-color:#8fe8bc}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 body.dark .btn.ghost{background:var(--card);color:var(--ink)}
-html[dir="rtl"] .task,html[dir="rtl"] .approw{line-height:2}
+html[dir="rtl"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;line-height:2}html[dir="rtl"] .task,html[dir="rtl"] .approw,html[dir="rtl"] .msg,html[dir="rtl"] .nav,html[dir="rtl"] .chip,html[dir="rtl"] .pillbtn{line-height:1.95}html[dir="rtl"] h1,html[dir="rtl"] h3{line-height:1.9;letter-spacing:0}
 </style></head>
 <body class="guest">
 <div class="shell closed" id="shell">
@@ -209,14 +210,18 @@ html[dir="rtl"] .task,html[dir="rtl"] .approw{line-height:2}
 <div class="search">🔍<input id="chatSearch" type="search" data-i18n-ph="search_chats" placeholder="Search chats…" aria-label="Search chats"></div>
 <div id="convs"></div>
 <div class="foot">
-<button class="nav" id="appsBtn" type="button">⬢ <span data-i18n="all_soft">All softwares &amp; free services</span></button>
+<button class="nav" id="appsBtn" type="button">⬢ <span data-i18n="all_soft">All software &amp; free services</span></button>
 <a class="nav" href="/integrations.html">🔌 <span data-i18n="integrations">Integrations</span></a>
 <button class="nav" id="workBtn" type="button">📊 <span data-i18n="work_reports">Work &amp; Reports</span></button>
 <a class="nav" href="/knowledge.html">🧠 <span data-i18n="ai_knowledge">AI Knowledge</span></a>
+<a class="nav" href="/subscription.html">💳 <span data-i18n="one_sub">One Subscription</span></a>
+<a class="nav" href="/guide.html">📖 <span data-i18n="guide">Guide</span></a>
+<a class="nav" href="/voice-webinar.html">🎤 <span data-i18n="vw_title">Voice Call &amp; Webinar</span></a>
+<a class="nav" href="/trust.html">🛡️ <span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a>
 <div class="menuwrap">
 <button class="profile" id="profileBtn" type="button" aria-haspopup="menu" aria-expanded="false">
 <span class="ava" id="profileAva">B</span>
-<span><b id="profileName" data-i18n="guest">Guest</b><small id="profileSub" data-i18n="sign_sub">Sign in — one account, five softwares</small></span>
+<span><b id="profileName" data-i18n="guest">Guest</b><small id="profileSub" data-i18n="sign_sub">Sign in — one account, five software</small></span>
 <span style="margin-left:auto;color:var(--muted)">▾</span></button>
 <div class="menu up" id="profileMenu" role="menu" style="min-width:262px"></div>
 </div>
@@ -263,19 +268,19 @@ html[dir="rtl"] .task,html[dir="rtl"] .approw{line-height:2}
 </main>
 </div>
 
-<aside class="drawer" id="drawer" aria-label="Softwares">
+<aside class="drawer" id="drawer" aria-label="Software">
 <div style="display:flex;align-items:flex-start;gap:10px">
-<div><h3 data-i18n="drawer_h">⬢ Five softwares, one window</h3>
+<div><h3 data-i18n="drawer_h">⬢ Five software, one window</h3>
 <p class="sub" id="drawerSub" data-i18n="drawer_sub">Branleash AI is complementary with every software — no separate AI subscription. Locked paid features stay locked.</p></div>
 <button class="iconbtn" id="drawerClose" type="button" aria-label="Close" style="margin-left:auto">✕</button></div>
-<h4 data-i18n="your_softwares_h">Your softwares</h4><div id="drawerApps"></div>
+<h4 data-i18n="your_softwares_h">Your software</h4><div id="drawerApps"></div>
 <h4 data-i18n="todays_work_h">Today's work</h4><div id="taskList"></div>
 <h4 data-i18n="trust_h">Trust</h4>
 <div class="task">✅<div><b data-i18n="approval_first">Approval only twice</b><small data-i18n="approval_sub">Total bill at start (paid only) · content + payment at end</small></div></div>
 <div class="task">🔒<div><b data-i18n="optin_h">Opt-in only</b><small data-i18n="optin_sub2">No bulk DM, ever</small></div></div>
 <div class="task">🌐<div><b data-i18n="langs_h">15 languages</b><small data-i18n="langs_sub2">Interface + chat + voice, RTL included. Command in any other language — reply in that language, interface stays in yours.</small></div></div>
 <div style="margin-top:18px;display:flex;gap:9px;flex-wrap:wrap">
-<a class="btn ghost" href="/home.html" data-i18n="all_soft_short">All softwares</a>
+<a class="btn ghost" href="/home.html" data-i18n="all_soft_short">All software</a>
 <a class="btn ghost" href="/integrations.html" data-i18n="integrations">🔌 Integrations</a>
 <a class="btn ghost" href="/subscription.html" data-i18n="one_sub">One subscription</a>
 <a class="btn ghost" href="/guide.html" data-i18n="guide">Guide</a></div>
@@ -308,14 +313,14 @@ html[dir="rtl"] .task,html[dir="rtl"] .approw{line-height:2}
 </aside>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
-<script src="/branleash-knowledge.js?v=bai31"></script>
-<script src="/branleash-one.js?v=bai31"></script>
+<script src="/branleash-knowledge.js?v=bai32"></script>
+<script src="/branleash-one.js?v=bai32"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
 function T(k){return BranleashOne.t(k)}
 function curLang(){return localStorage.getItem("branleash_lang")||"en"}
-function pickP(o){return curLang()==="roman-ur"?(o.prompt||o.p):(o.promptEn||o.pEn||o.prompt||o.p)}
+function pickP(o){var l=curLang();if(l==="roman-ur")return o.prompt||o.p;if(l==="ur"&&o.pUr)return o.pUr;return o.promptEn||o.pEn||o.prompt||o.p}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var toastTimer=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
@@ -357,14 +362,14 @@ function renderTarget(){
 }
 var TOOLS=[
  {icon:"📎",nameK:"tool_attach",descK:"tool_attach_d",act:"attach"},
- {icon:"🎬",nameK:"tool_video",descK:"tool_video_d",prompt:"Mere business ke liye aik short video banao — script, voiceover aur subtitles ke saath",promptEn:"Make a short video for my business — with script, voiceover and subtitles"},
- {icon:"🖼️",nameK:"tool_post",descK:"tool_post_d",prompt:"Mere business ke liye Eid post design banao aur Friday publish karo",promptEn:"Design an Eid post for my business and publish it on Friday"},
- {icon:"📣",nameK:"tool_campaign",descK:"tool_campaign_d",prompt:"Opt-in customers ko WhatsApp campaign bhejo — pehle full calculation dikhao",promptEn:"Send a WhatsApp campaign to opt-in customers — show full calculation first"},
- {icon:"🎮",nameK:"tool_game",descK:"tool_game_d",prompt:"Meri dukaan ke liye aik game banao, character aur graphics ke saath",promptEn:"Make a game for my shop, with character and graphics"},
- {icon:"🧾",nameK:"tool_invoice",descK:"tool_invoice_d",prompt:"Invoice banao, stock aur salary check karo",promptEn:"Create an invoice, check stock and salary"},
- {icon:"🤝",nameK:"tool_leads",descK:"tool_leads_d",prompt:"Hot leads kis ko call karun? Pipeline forecast dikhao",promptEn:"Which hot leads should I call? Show pipeline forecast"},
- {icon:"🔬",nameK:"tool_research",descK:"tool_research_d",prompt:"Mere competitors ka analysis karo — gaps kahan hain, hum kaisay behtar hon?",promptEn:"Analyse my competitors — where are the gaps, how can we be better?"},
- {icon:"✍️",nameK:"tool_script",descK:"tool_script_d",prompt:"Meri product ke liye script aur caption likho, Urdu aur English dono me",promptEn:"Write a script and caption for my product, in Urdu and English"},
+ {icon:"🎬",nameK:"tool_video",descK:"tool_video_d",prompt:"Mere business ke liye aik short video banao — script, voiceover aur subtitles ke saath",promptEn:"Make a short video for my business — with script, voiceover and subtitles",pUr:"میرے کاروبار کے لیے مختصر ویڈیو بنائیں — اسکرپٹ، وائس اوور اور سب ٹائٹلز کے ساتھ"},
+ {icon:"🖼️",nameK:"tool_post",descK:"tool_post_d",prompt:"Mere business ke liye Eid post design banao aur Friday publish karo",promptEn:"Design an Eid post for my business and publish it on Friday",pUr:"میرے کاروبار کے لیے عید پوسٹ ڈیزائن کریں اور جمعہ کو شائع کریں"},
+ {icon:"📣",nameK:"tool_campaign",descK:"tool_campaign_d",prompt:"Opt-in customers ko WhatsApp campaign bhejo — pehle full calculation dikhao",promptEn:"Send a WhatsApp campaign to opt-in customers — show full calculation first",pUr:"اجازت دینے والے کسٹمرز کو WhatsApp مہم بھیجیں — پہلے مکمل حساب دکھائیں"},
+ {icon:"🎮",nameK:"tool_game",descK:"tool_game_d",prompt:"Meri dukaan ke liye aik game banao, character aur graphics ke saath",promptEn:"Make a game for my shop, with character and graphics",pUr:"میری دکان کے لیے کردار اور گرافکس کے ساتھ گیم بنائیں"},
+ {icon:"🧾",nameK:"tool_invoice",descK:"tool_invoice_d",prompt:"Invoice banao, stock aur salary check karo",promptEn:"Create an invoice, check stock and salary",pUr:"انوائس بنائیں، اسٹاک اور تنخواہ جانچیں"},
+ {icon:"🤝",nameK:"tool_leads",descK:"tool_leads_d",prompt:"Hot leads kis ko call karun? Pipeline forecast dikhao",promptEn:"Which hot leads should I call? Show pipeline forecast",pUr:"کن گرم لیڈز کو کال کروں؟ پائپ لائن پیش گوئی دکھائیں"},
+ {icon:"🔬",nameK:"tool_research",descK:"tool_research_d",prompt:"Mere competitors ka analysis karo — gaps kahan hain, hum kaisay behtar hon?",promptEn:"Analyse my competitors — where are the gaps, how can we be better?",pUr:"میرے حریفوں کا تجزیہ کریں — خلا کہاں ہے، ہم کیسے بہتر ہوں؟"},
+ {icon:"✍️",nameK:"tool_script",descK:"tool_script_d",prompt:"Meri product ke liye script aur caption likho, Urdu aur English dono me",promptEn:"Write a script and caption for my product, in Urdu and English",pUr:"میری مصنوعات کے لیے اردو اور انگریزی دونوں میں اسکرپٹ اور کیپشن لکھیں"},
  {icon:"🌐",nameK:"tool_search",descK:"tool_search_d",act:"soon"}];
 function renderTools(){
  var apps=Object.keys(BranleashOne.apps).map(function(k){var a=BranleashOne.apps[k];
@@ -433,7 +438,7 @@ function renderProfileMenu(signedIn,email){
  var dark=document.body.classList.contains("dark");
  $("profileMenu").innerHTML=
   (signedIn?'<div style="padding:10px 11px"><b>'+esc(email||"")+'</b><small style="color:var(--muted)">'+esc(T("one_account_five"))+'</small></div><hr>'
-           :'<a href="/login.html"><span>🔐</span><span><b>'+esc(T("signin_create"))+'</b><small>'+esc(T("google_email_sub"))+'</small></span></a><hr>')+
+           :'<a href="/login.html?next=/ai.html"><span>🔐</span><span><b>'+esc(T("signin_create"))+'</b><small>'+esc(T("google_email_sub"))+'</small></span></a><hr>')+
   '<button type="button" id="pmTheme"><span>'+(dark?"☀️":"🌙")+'</span><span><b>'+esc(T(dark?'light_mode':'dark_mode'))+'</b></span></button>'+
   '<button type="button" id="pmExport"><span>⬇</span><span><b>'+esc(T("export_chat"))+'</b><small>'+esc(T("export_chat_sub"))+'</small></span></button>'+
   '<button type="button" id="pmVoice"><span>🎤</span><span><b>'+esc(T("voice_autosend"))+': '+(localStorage.getItem("branleash_voice_autosend")==="0"?"OFF":"ON")+'</b></span></button>'+
@@ -542,12 +547,12 @@ function wireCodeCopy(root){root.querySelectorAll(".copycode").forEach(function(
    setTimeout(function(){b.textContent="Copy"},1600)})}})}
 /* ---------- messages ---------- */
 var SUGGEST=[
- {icon:"🎬",tK:"sug_video",p:"Mere business ke liye short video banao — script, voiceover aur subtitles ke saath",pEn:"Make a short video for my business — with script, voiceover and subtitles"},
- {icon:"🖼️",tK:"sug_post",p:"Eid post banao aur Friday publish karo, leads ko follow up karo",pEn:"Make an Eid post and publish Friday, follow up the leads"},
- {icon:"📣",tK:"sug_wa",p:"WhatsApp campaign bhejo opt-in customers ko",pEn:"Send a WhatsApp campaign to opt-in customers"},
- {icon:"🧾",tK:"sug_hisaab",p:"Invoice banao, stock aur salary check karo",pEn:"Create an invoice, check stock and salary"},
- {icon:"🤝",tK:"sug_sales",p:"Hot leads kis ko call karun? Pipeline forecast dikhao",pEn:"Which hot leads should I call? Show pipeline forecast"},
- {icon:"🔬",tK:"sug_comp",p:"Mere competitors ka analysis karo — gaps kahan hain?",pEn:"Analyse my competitors — where are the gaps?"}];
+ {icon:"🎬",tK:"sug_video",p:"Mere business ke liye short video banao — script, voiceover aur subtitles ke saath",pEn:"Make a short video for my business — with script, voiceover and subtitles",pUr:"میرے کاروبار کے لیے مختصر ویڈیو بنائیں — اسکرپٹ، وائس اوور اور سب ٹائٹلز کے ساتھ"},
+ {icon:"🖼️",tK:"sug_post",p:"Eid post banao aur Friday publish karo, leads ko follow up karo",pEn:"Make an Eid post and publish Friday, follow up the leads",pUr:"عید پوسٹ بنائیں اور جمعہ کو شائع کریں، لیڈز سے رابطہ کریں"},
+ {icon:"📣",tK:"sug_wa",p:"WhatsApp campaign bhejo opt-in customers ko",pEn:"Send a WhatsApp campaign to opt-in customers",pUr:"اجازت دینے والے کسٹمرز کو WhatsApp مہم بھیجیں"},
+ {icon:"🧾",tK:"sug_hisaab",p:"Invoice banao, stock aur salary check karo",pEn:"Create an invoice, check stock and salary",pUr:"انوائس بنائیں، اسٹاک اور تنخواہ جانچیں"},
+ {icon:"🤝",tK:"sug_sales",p:"Hot leads kis ko call karun? Pipeline forecast dikhao",pEn:"Which hot leads should I call? Show pipeline forecast",pUr:"کن گرم لیڈز کو کال کروں؟ پائپ لائن پیش گوئی دکھائیں"},
+ {icon:"🔬",tK:"sug_comp",p:"Mere competitors ka analysis karo — gaps kahan hain?",pEn:"Analyse my competitors — where are the gaps?",pUr:"میرے حریفوں کا تجزیہ کریں — خلا کہاں ہے؟"}];
 function welcomeHTML(){
  return '<div class="welcome"><img src="/icon-branleash-192.png" alt="">'+
  '<h1>'+esc(T("welcome_h"))+'</h1><p>'+esc(T("welcome_p"))+'</p>'+
@@ -677,7 +682,7 @@ function planCard(b,plan,prompt,msgRef,fresh){
    row2.querySelectorAll("button,a.btn").forEach(function(x){x.remove()});
    if(!acc||!acc.signedIn){
     flow.textContent=T("signin_first");
-    var si=document.createElement("a");si.className="btn";si.href="/login.html";si.textContent=T("plan_signin");
+    var si=document.createElement("a");si.className="btn";si.href="/login.html?next=/ai.html";si.textContent=T("plan_signin");
     row2.appendChild(si);addEditCancel();return;}
    var locked=chain.map(function(c){return c.app}).filter(function(a,i,arr){
      return BranleashOne.apps[a]&&!acc.apps[a]&&arr.indexOf(a)===i});
@@ -1125,7 +1130,7 @@ document.addEventListener("keydown",function(e){
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
   if(document.body.classList.contains("guest"))return;$("shell").classList.remove("closed");$("chatSearch").focus()}
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="o"){e.preventDefault();newChat()}});
-$("authBtn").onclick=function(){location.href="/login.html"};
+$("authBtn").onclick=function(){location.href="/login.html?next=/ai.html"};
 BranleashOne.session().then(function(s){
  if(s&&s.user){
   document.body.classList.remove("guest");
@@ -1138,4 +1143,4 @@ BranleashOne.session().then(function(s){
   renderProfileMenu(true,s.user.email);
  }}).catch(function(){});
 applyStatic();renderModes();renderTools();renderTarget();renderConvs();renderMsgs();renderTasks();loadDraft();
-</script><script src="/pro.js?v=bai31"></script><script src="/branleash-top5.js?v=bai31"></script></body></html>
+</script><script src="/pro.js?v=bai32"></script><script src="/branleash-top5.js?v=bai32"></script></body></html>
