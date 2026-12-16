@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai28">
+<link rel="stylesheet" href="/branleash-one.css?v=bai31">
 <style>
 .google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px 20px;border:2px solid #0a7d4f;border-radius:999px;background:#fff;color:#14201a;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(10,125,79,.16)}
 .google-btn:hover{background:#e7f3ec}.google-btn:disabled{opacity:.55;cursor:not-allowed}
@@ -19,6 +19,14 @@
 .linkbtn{background:none;border:0;color:#0a7d4f;font-weight:800;cursor:pointer;padding:6px 0;font:inherit}
 .strength{height:8px;border-radius:99px;background:#e3ece6;margin-top:8px;overflow:hidden}
 .strength i{display:block;height:100%;width:0;background:#d64545;transition:.2s}
+body.dark .google-btn{background:var(--card);color:var(--ink);border-color:#8fe8bc}
+body.dark .google-btn:hover{background:#173d2c}
+.tabs button{color:var(--ink)}
+body.dark .tabs button{background:var(--card);color:var(--ink);border-color:#5a6b60}
+body.dark .tabs button.on{background:#0a7d4f;border-color:#0a7d4f;color:#fff}
+.divider{color:var(--muted)}.divider:before,.divider:after{border-top-color:var(--line)}
+.linkbtn{color:#065f3c}body.dark .linkbtn{color:#8fe8bc}
+body.dark .strength{background:#2e3531}
 </style></head>
 <body>
 <header class="top"><div class="topin">
@@ -82,7 +90,7 @@
 <p class="muted" data-i18n="comp_note">Branleash AI is a complementary service included with every software — pack, single subscription, trial or free services. There is no separate AI subscription, and locked paid features stay locked until subscribed.</p>
 </section></main>
 <footer class="footer">Branleash by HiFive Matrix · SCMS · SCCMS · GADMS · BMS · CMS</footer>
-<script src="/branleash-one.js?v=bai28"></script>
+<script src="/branleash-one.js?v=bai31"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 var T=function(k){return BranleashOne.t(k)};
@@ -179,4 +187,4 @@ $("setPassForm").addEventListener("submit",async function(e){e.preventDefault();
   history.replaceState(null,"","/login.html");
   setTimeout(function(){location.href="/home.html"},700);
  }catch(e){msg(friendly(e));$("setPassBtn").disabled=false;}});
-</script><script src="/pro.js?v=bai28"></script></body></html>
+</script><script src="/pro.js?v=bai31"></script></body></html>

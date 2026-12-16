@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai28"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai31"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
@@ -28,7 +28,7 @@
 <p><a class="btn" href="/subscription.html" data-i18n="home_sub_btn">One subscription — all five softwares</a></p></section>
 </main>
 <footer class="footer">Branleash by HiFive Matrix</footer>
-<script src="/branleash-one.js?v=bai28"></script>
+<script src="/branleash-one.js?v=bai31"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function render(acc){
@@ -57,4 +57,4 @@ BranleashOne.access().then(render).catch(function(){});
 BranleashOne.session().then(function(s){if(s){$("hello").removeAttribute("data-i18n");$("hello").textContent=BranleashOne.t("welcome_back");}});
 document.addEventListener("branleash-lang",function(){if(window.__lastAcc)render(window.__lastAcc);
  if(!$("hello").hasAttribute("data-i18n"))$("hello").textContent=BranleashOne.t("welcome_back");});
-</script><script src="/pro.js?v=bai28"></script></body></html>
+</script><script src="/pro.js?v=bai31"></script><script src="/branleash-top5.js?v=bai31"></script></body></html>

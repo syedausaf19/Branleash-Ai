@@ -110,7 +110,7 @@ to{opacity:1;transform:none}}
 .plan small{color:var(--muted)}
 .plan .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border-radius:999px;padding:10px 18px;font-weight:750;font-size:14.5px}
-.btn:hover{background:var(--green2)}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{background:#065f3c}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .thinking{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:600;font-size:15px}
 .thinking .orb{width:26px;height:26px;border-radius:8px;background:#065f3c;animation:none}
@@ -180,23 +180,43 @@ body.dark .offline{background:#3a2f14;color:#fcd34d}
 body.dark .warnline{color:#fcd34d}
 .draftbox{background:var(--soft);border-radius:12px;padding:11px 13px;white-space:pre-wrap;font-size:13.5px;line-height:1.55;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body.dark{color-scheme:dark}
+body.dark a,body.dark .chip:hover,body.dark .pillbtn:hover,body.dark .menu .tick,
+body.dark .approw .go,body.dark .workrec .st,body.dark .targetchip,
+body.dark .cbtn.on,body.dark .toolpill.on,body.dark .follow button:hover{color:#8fe8bc}
+body.dark .stage .n{color:#8fe8bc;background:#173d2c}
+body.dark .chip:hover,body.dark .follow button:hover{border-color:#8fe8bc}
+body.dark :focus-visible{outline-color:#8fe8bc}
+#input::placeholder{color:#52655a;opacity:1}
+body.dark #input::placeholder{color:#aebbb2;opacity:1}
+body.dark .langwrap select option{background:#fff;color:#14201a}
+body.dark .warnline{color:#fcd34d}
+body.dark .offline{background:#3a2f14;color:#ffe08a}
+.btn{background:var(--green);color:#fff}.btn:hover{background:#065f3c}
+body.dark .btn{background:var(--green);color:#fff}body.dark .btn:hover{background:#0b9a63}
+a{color:#065f3c}body.dark a{color:#8fe8bc}
+:focus-visible{outline:3px solid #0a7d4f;outline-offset:2px}
+body.dark :focus-visible{outline-color:#8fe8bc}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+body.dark .btn.ghost{background:var(--card);color:var(--ink)}
+html[dir="rtl"] .task,html[dir="rtl"] .approw{line-height:2}
 </style></head>
 <body class="guest">
 <div class="shell closed" id="shell">
 <aside class="side" id="side" aria-label="Chats">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
 <button class="newchat" id="newChat" type="button"><span data-i18n="new_chat">＋ New chat</span><span class="k">Ctrl+Shift+O</span></button>
-<div class="search">🔍<input id="chatSearch" type="search" placeholder="Search chats…" aria-label="Search chats"></div>
+<div class="search">🔍<input id="chatSearch" type="search" data-i18n-ph="search_chats" placeholder="Search chats…" aria-label="Search chats"></div>
 <div id="convs"></div>
 <div class="foot">
 <button class="nav" id="appsBtn" type="button">⬢ <span data-i18n="all_soft">All softwares &amp; free services</span></button>
 <a class="nav" href="/integrations.html">🔌 <span data-i18n="integrations">Integrations</span></a>
-<button class="nav" id="workBtn" type="button">📊 <span>Work &amp; Reports</span></button>
+<button class="nav" id="workBtn" type="button">📊 <span data-i18n="work_reports">Work &amp; Reports</span></button>
 <a class="nav" href="/knowledge.html">🧠 <span data-i18n="ai_knowledge">AI Knowledge</span></a>
 <div class="menuwrap">
 <button class="profile" id="profileBtn" type="button" aria-haspopup="menu" aria-expanded="false">
 <span class="ava" id="profileAva">B</span>
-<span><b id="profileName">Guest</b><small id="profileSub">Sign in — one account, five softwares</small></span>
+<span><b id="profileName" data-i18n="guest">Guest</b><small id="profileSub" data-i18n="sign_sub">Sign in — one account, five softwares</small></span>
 <span style="margin-left:auto;color:var(--muted)">▾</span></button>
 <div class="menu up" id="profileMenu" role="menu" style="min-width:262px"></div>
 </div>
@@ -205,7 +225,7 @@ body.dark .warnline{color:#fcd34d}
 <div class="scrim" id="scrim"></div>
 
 <main class="main">
-<div class="offline" id="offline">📴 Offline — chats saved on this device, AI replies need internet.</div>
+<div class="offline" id="offline" data-i18n="offline_msg">📴 Offline — chats saved on this device, AI replies need internet.</div>
 <div class="topbar">
 <button class="iconbtn" id="burger" type="button" aria-label="Toggle sidebar" title="Sidebar">☰</button>
 <div class="menuwrap">
@@ -214,8 +234,8 @@ body.dark .warnline{color:#fcd34d}
 </div>
 <span class="sp"></span>
 <label class="langwrap" title="Language">🌐<select id="langSel" aria-label="Language"></select></label>
-<button class="pillbtn" id="workBtnTop" type="button" title="Work pipeline and reports">📊 <span class="hide-sm">Reports</span></button>
-<button class="pillbtn" id="installBtn" type="button" title="Download / Install">⬇ <span class="hide-sm">Install</span></button>
+<button class="pillbtn" id="workBtnTop" type="button" title="Work pipeline and reports">📊 <span class="hide-sm" data-i18n="reports_short">Reports</span></button>
+<button class="pillbtn" id="installBtn" type="button" title="Download / Install">⬇ <span class="hide-sm" data-i18n="install_short">Install</span></button>
 <button class="pillbtn solid" id="authBtn" type="button">Sign In</button>
 </div>
 
@@ -231,8 +251,8 @@ body.dark .warnline{color:#fcd34d}
 <button class="cbtn" id="plusBtn" type="button" aria-label="Attach and tools" title="Attach / tools">＋</button>
 <div class="menu up" id="plusMenu" role="menu"></div>
 </div>
-<button class="toolpill" id="thinkPill" type="button" title="Deep Think">💡<span> Think</span></button>
-<button class="toolpill" id="createPill" type="button" title="Create">🎨<span> Create</span></button>
+<button class="toolpill" id="thinkPill" type="button" title="Deep Think">💡<span data-i18n="think"> Think</span></button>
+<button class="toolpill" id="createPill" type="button" title="Create">🎨<span data-i18n="create"> Create</span></button>
 <span class="sp"></span>
 <button class="cbtn" id="speakBtn" type="button" aria-label="Voice reply on/off" title="Voice reply">🔊</button>
 <button class="cbtn" id="micBtn" type="button" aria-label="Voice command" title="Voice command">🎤</button>
@@ -245,31 +265,31 @@ body.dark .warnline{color:#fcd34d}
 
 <aside class="drawer" id="drawer" aria-label="Softwares">
 <div style="display:flex;align-items:flex-start;gap:10px">
-<div><h3>⬢ Five softwares, one window</h3>
-<p class="sub" id="drawerSub">Branleash AI is complementary with every software — no separate AI subscription. Locked paid features stay locked.</p></div>
+<div><h3 data-i18n="drawer_h">⬢ Five softwares, one window</h3>
+<p class="sub" id="drawerSub" data-i18n="drawer_sub">Branleash AI is complementary with every software — no separate AI subscription. Locked paid features stay locked.</p></div>
 <button class="iconbtn" id="drawerClose" type="button" aria-label="Close" style="margin-left:auto">✕</button></div>
-<h4>Your softwares</h4><div id="drawerApps"></div>
-<h4>Today's work</h4><div id="taskList"></div>
-<h4>Trust</h4>
-<div class="task">✅<div><b>Approval only twice</b><small>Total bill at start (paid only) · content + payment at end</small></div></div>
-<div class="task">🔒<div><b>Opt-in only</b><small>No bulk DM, ever</small></div></div>
-<div class="task">🌐<div><b>15 languages</b><small>Interface + chat + voice, RTL included. Command in any other language — reply in that language, interface stays in yours.</small></div></div>
+<h4 data-i18n="your_softwares_h">Your softwares</h4><div id="drawerApps"></div>
+<h4 data-i18n="todays_work_h">Today's work</h4><div id="taskList"></div>
+<h4 data-i18n="trust_h">Trust</h4>
+<div class="task">✅<div><b data-i18n="approval_first">Approval only twice</b><small data-i18n="approval_sub">Total bill at start (paid only) · content + payment at end</small></div></div>
+<div class="task">🔒<div><b data-i18n="optin_h">Opt-in only</b><small data-i18n="optin_sub2">No bulk DM, ever</small></div></div>
+<div class="task">🌐<div><b data-i18n="langs_h">15 languages</b><small data-i18n="langs_sub2">Interface + chat + voice, RTL included. Command in any other language — reply in that language, interface stays in yours.</small></div></div>
 <div style="margin-top:18px;display:flex;gap:9px;flex-wrap:wrap">
-<a class="btn ghost" href="/home.html">All softwares</a>
-<a class="btn ghost" href="/integrations.html">🔌 Integrations</a>
-<a class="btn ghost" href="/subscription.html">One subscription</a>
-<a class="btn ghost" href="/guide.html">Guide</a></div>
+<a class="btn ghost" href="/home.html" data-i18n="all_soft_short">All softwares</a>
+<a class="btn ghost" href="/integrations.html" data-i18n="integrations">🔌 Integrations</a>
+<a class="btn ghost" href="/subscription.html" data-i18n="one_sub">One subscription</a>
+<a class="btn ghost" href="/guide.html" data-i18n="guide">Guide</a></div>
 </aside>
 <aside class="drawer" id="workDrawer" aria-label="Work pipeline and reports">
 <div style="display:flex;align-items:flex-start;gap:10px">
-<div><h3>📊 Work pipeline &amp; Reports</h3>
-<p class="sub">Creator → worker → executor, one flow. Approval only twice: <b>total bill popup at the start</b> (paid services only — free work runs straight) and <b>content + payment approval together at the end</b>. Draft, design, plan and handoff steps in between need no approval. A channel that is not live stays Coming Soon — never a fake publish.</p></div>
+<div><h3 data-i18n="work_pipe_h">📊 Work pipeline &amp; Reports</h3>
+<p class="sub" data-i18n="work_pipe_p">Creator → worker → executor, one flow. Approval only twice: total bill popup at the start (paid services only — free work runs straight) and content + payment approval together at the end. Draft, design, plan and handoff steps in between need no approval. A channel that is not live stays Coming Soon — never a fake publish.</p></div>
 <button class="iconbtn" id="workClose" type="button" aria-label="Close" style="margin-left:auto">✕</button></div>
-<h4>🏁 Final approval — content + payment, one place</h4>
-<p class="sub">Work your connected AI (Claude / ChatGPT) prepared appears here for the one end approval: check the content and the total bill together, approve once. Sending still happens only on a live channel — never fake.</p>
+<h4 data-i18n="final_appr_h">🏁 Final approval — content + payment, one place</h4>
+<p class="sub" data-i18n="final_appr_p">Work your connected AI (Claude / ChatGPT) prepared appears here for the one end approval: check the content and the total bill together, approve once. Sending still happens only on a live channel — never fake.</p>
 <p class="sub" data-i18n="trust_delivery_h">Delivery reports — queued is not delivered</p><p class="sub"><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a> · <a href="/terms.html"><span data-i18n="trust_read_policy">Read Terms, Privacy &amp; Refund Policy</span></a></p>
-<div id="approvalList"><div class="task">⏳<div><b>Loading approvals…</b></div></div></div>
-<button class="btn ghost" type="button" id="approvalRefresh">↻ Refresh approvals</button>
+<div id="approvalList"><div class="task">⏳<div><b data-i18n="loading_appr">Loading approvals…</b></div></div></div>
+<button class="btn ghost" type="button" id="approvalRefresh" data-i18n="refresh_appr">↻ Refresh approvals</button>
 <h4 data-i18n="cost_h">💰 Cost controls</h4>
 <p class="sub" data-i18n="cost_sub">Your caps in USD. Blank = no cap. Paid work above a cap stops for your approval.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
@@ -278,7 +298,7 @@ body.dark .warnline{color:#fcd34d}
 <label class="sub"><span data-i18n="cost_monthly">Monthly cap</span><input id="capMonthly" type="number" min="0" step="0.01" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"></label>
 </div>
 <p><button class="btn ghost" type="button" id="capSave" data-i18n="cost_save">Save caps</button></p>
-<h4>Your work records</h4>
+<h4 data-i18n="your_work_records">Your work records</h4>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
 <input id="workSearch" type="search" data-i18n-ph="work_search" placeholder="Search work records…" style="flex:1;min-width:160px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)">
 <button class="btn ghost" type="button" id="workExport" data-i18n="work_export">⬇ Export CSV</button>
@@ -288,8 +308,8 @@ body.dark .warnline{color:#fcd34d}
 </aside>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
-<script src="/branleash-knowledge.js?v=bai28"></script>
-<script src="/branleash-one.js?v=bai28"></script>
+<script src="/branleash-knowledge.js?v=bai31"></script>
+<script src="/branleash-one.js?v=bai31"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -398,9 +418,9 @@ var langSel=$("langSel");
 BranleashOne.langs.forEach(function(l){var o=document.createElement("option");o.value=l.code;o.textContent=l.label;langSel.appendChild(o)});
 langSel.value=curLang();
 langSel.onchange=function(){localStorage.setItem("branleash_lang",langSel.value);
- renderModes();renderTools();renderConvs();renderMsgs();renderTasks();applyStatic();toast("🌐 "+langSel.options[langSel.selectedIndex].text)};
+ renderModes();renderTools();renderConvs();renderMsgs();renderTasks();applyStatic();renderProfileMenu(!document.body.classList.contains("guest"),$("profileName").dataset.email||"");toast("🌐 "+langSel.options[langSel.selectedIndex].text)};
 function applyStatic(){
- document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=T(el.getAttribute("data-i18n"))});
+ document.querySelectorAll("[data-i18n]").forEach(function(el){if(!document.body.classList.contains("guest")&&(el.id==="profileName"||el.id==="profileSub"))return;el.textContent=T(el.getAttribute("data-i18n"))});
  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=T(el.getAttribute("data-i18n-ph"))});
  $("input").placeholder=T("msg_ph");$("note").textContent=T("note");
  var rtl=["ur","ar","fa","ps"].indexOf(curLang())>-1;
@@ -412,15 +432,15 @@ if(localStorage.getItem("branleash_ai_theme")==="dark"||
 function renderProfileMenu(signedIn,email){
  var dark=document.body.classList.contains("dark");
  $("profileMenu").innerHTML=
-  (signedIn?'<div style="padding:10px 11px"><b>'+esc(email||"")+'</b><small style="color:var(--muted)">One account — five softwares</small></div><hr>'
-           :'<a href="/login.html"><span>🔐</span><span><b>Sign In / Create account</b><small>Google or email — one account, five softwares</small></span></a><hr>')+
-  '<button type="button" id="pmTheme"><span>'+(dark?"☀️":"🌙")+'</span><span><b>'+(dark?"Light mode":"Dark mode")+'</b></span></button>'+
-  '<button type="button" id="pmExport"><span>⬇</span><span><b>Export chat</b><small>Markdown file download</small></span></button>'+
+  (signedIn?'<div style="padding:10px 11px"><b>'+esc(email||"")+'</b><small style="color:var(--muted)">'+esc(T("one_account_five"))+'</small></div><hr>'
+           :'<a href="/login.html"><span>🔐</span><span><b>'+esc(T("signin_create"))+'</b><small>'+esc(T("google_email_sub"))+'</small></span></a><hr>')+
+  '<button type="button" id="pmTheme"><span>'+(dark?"☀️":"🌙")+'</span><span><b>'+esc(T(dark?'light_mode':'dark_mode'))+'</b></span></button>'+
+  '<button type="button" id="pmExport"><span>⬇</span><span><b>'+esc(T("export_chat"))+'</b><small>'+esc(T("export_chat_sub"))+'</small></span></button>'+
   '<button type="button" id="pmVoice"><span>🎤</span><span><b>'+esc(T("voice_autosend"))+': '+(localStorage.getItem("branleash_voice_autosend")==="0"?"OFF":"ON")+'</b></span></button>'+
-  '<a href="/integrations.html"><span>🔌</span><span><b>Integrations — connect once</b></span></a>'+
-  '<a href="/subscription.html"><span>👑</span><span><b>One subscription pack</b></span></a>'+
-  '<a href="/guide.html"><span>📖</span><span><b>User Guide</b></span></a>'+
-  (signedIn?'<hr><button type="button" id="pmOut"><span>↩</span><span><b>Sign Out</b></span></button>':"");
+  '<a href="/integrations.html"><span>🔌</span><span><b>'+esc(T("integrations_once"))+'</b></span></a>'+
+  '<a href="/subscription.html"><span>👑</span><span><b>'+esc(T("one_pack_menu"))+'</b></span></a>'+
+  '<a href="/guide.html"><span>📖</span><span><b>'+esc(T("user_guide_menu"))+'</b></span></a>'+
+  (signedIn?'<hr><button type="button" id="pmOut"><span>↩</span><span><b>'+esc(T("sign_out_menu"))+'</b></span></button>':"");
  $("pmTheme").onclick=function(){document.body.classList.toggle("dark");
   localStorage.setItem("branleash_ai_theme",document.body.classList.contains("dark")?"dark":"light");
   renderProfileMenu(signedIn,email)};
@@ -434,10 +454,10 @@ function renderProfileMenu(signedIn,email){
 }
 renderProfileMenu(false,"");
 $("installBtn").onclick=async function(){
- if(window.matchMedia("(display-mode: standalone)").matches){toast("✅ Installed");return}
+ if(window.matchMedia("(display-mode: standalone)").matches){toast("✅ "+T("installed_short"));return}
  var r=await BranleashOne.install();
- if(r==="manual")toast(curLang()==="roman-ur"?"Install: address bar ke install icon ya menu ⋮ → Install App":"Install: tap the install icon in the address bar, or menu ⋮ → Install App")};
-if(window.matchMedia("(display-mode: standalone)").matches)$("installBtn").innerHTML="✅ <span>Installed</span>";
+ if(r==="manual")toast(T("install_manual"))};
+if(window.matchMedia("(display-mode: standalone)").matches)$("installBtn").innerHTML="✅ <span>"+esc(T("installed_short"))+"</span>";
 window.addEventListener("online",function(){$("offline").classList.remove("show")});
 window.addEventListener("offline",function(){$("offline").classList.add("show")});
 if(!navigator.onLine)$("offline").classList.add("show");
@@ -637,7 +657,7 @@ function planCard(b,plan,prompt,msgRef,fresh){
   started=true;renderSteps();
   flow.textContent=T("plan_in_flow");
   var runPlan=Object.assign({},plan,{chain:runnable,app:runnable[0].app,page:runnable[0].page,title:runnable[0].title});
-  BranleashOne.saveCommand(runPlan,prompt,bill||null).then(function(){
+  BranleashOne.saveCommand(runPlan,prompt+(window.BranleashTop5?BranleashTop5.context():""),bill||null).then(function(){
    if(msgRef){msgRef.approved=true;saveChats()}
    flow.textContent="✅ "+T("sent_hub");
    addTask(runnable.map(function(c){return curLang()==="roman-ur"?c.title:(c.titleEn||c.title)}).join(" → "),T("hub_wait"));
@@ -1076,7 +1096,7 @@ async function sendText(raw,isRetry){
  var hist=(cur()?cur().msgs.slice(0,-1):[]).filter(function(m){return !m.plan});
  var ans=null,sess=null;
  try{sess=await BranleashOne.session()}catch(e){}
- try{ans=await BranleashOne.askAI(modeObj().prefix+text+fileCtx,langSel.value,hist)}catch(e){}
+ try{ans=await BranleashOne.askAI(modeObj().prefix+text+fileCtx+(window.BranleashTop5?BranleashTop5.context():""),langSel.value,hist)}catch(e){}
  if(myReq!==reqSeq)return;
  stopCurrent();
  var reply=(ans&&ans.text)||(T("fallback")+(sess?T("fallback_fail"):T("fallback_guest"))+T("fallback_end"));
@@ -1110,12 +1130,12 @@ BranleashOne.session().then(function(s){
  if(s&&s.user){
   document.body.classList.remove("guest");
   if(window.innerWidth>860&&localStorage.getItem("branleash_ai_side")!=="closed")$("shell").classList.remove("closed");
-  $("authBtn").textContent="✓ Signed in";$("authBtn").classList.remove("solid");
+  $("authBtn").textContent=T("signed_in_short");$("authBtn").classList.remove("solid");
   $("authBtn").onclick=openDrawer;
-  $("profileName").textContent=(s.user.email||"Owner").split("@")[0];
-  $("profileSub").textContent="One account — five softwares";
+  $("profileName").dataset.email=s.user.email||"";$("profileName").textContent=(s.user.email||"Owner").split("@")[0];
+  $("profileSub").textContent=T("one_account_five");
   $("profileAva").textContent=(s.user.email||"B").charAt(0).toUpperCase();
   renderProfileMenu(true,s.user.email);
  }}).catch(function(){});
 applyStatic();renderModes();renderTools();renderTarget();renderConvs();renderMsgs();renderTasks();loadDraft();
-</script><script src="/pro.js?v=bai28"></script></body></html>
+</script><script src="/pro.js?v=bai31"></script><script src="/branleash-top5.js?v=bai31"></script></body></html>

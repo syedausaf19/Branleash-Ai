@@ -2,9 +2,16 @@
 <title>Branleash — Connect</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap"><style>body{font-family:system-ui,sans-serif;background:#f4f7f5;margin:0;display:grid;place-items:center;min-height:100vh}
 .card{background:#fff;border:1px solid #dfe7e2;border-radius:16px;padding:28px;max-width:420px;width:92%}
 h1{font-size:20px;margin:0 0 8px}p{color:#2f3f36;font-size:14px;line-height:1.5}input[type=text]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5cf;border-radius:10px;margin:10px 0}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#065f3c;color:#fff;font-size:16px;cursor:pointer}
-.err{background:#fdecec;color:#8a1f1f;padding:10px;border-radius:10px;font-size:14px;display:none}.small{font-size:13px;color:#3d4f45;line-height:1.7}*{animation:none!important;transition:none!important}html[lang="ur"] body,html[dir="rtl"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;line-height:2}html[dir="rtl"] h1{line-height:1.9}html[dir="rtl"] input{direction:ltr;text-align:left}</style></head>
-<body><div class="card"><h1 id="t_h">Connect Branleash</h1>
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#0a7d4f;color:#fff;font-size:16px;cursor:pointer}
+.err{background:#fdecec;color:#8a1f1f;padding:10px;border-radius:10px;font-size:14px;display:none}.small{font-size:13px;color:#3d4f45;line-height:1.7}*{animation:none!important;transition:none!important}html[lang="ur"] body,html[dir="rtl"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;line-height:2}html[dir="rtl"] h1{line-height:1.9}html[dir="rtl"] input{direction:ltr;text-align:left}body.dark{background:#141816;color:#f2f6f3}
+body.dark .card{background:#222825;border-color:#46524b;color:#f2f6f3}
+body.dark h1{color:#f2f6f3}body.dark p,body.dark .small{color:#d3ddd6}
+body.dark input[type=text]{background:#1d211e;color:#f2f6f3;border-color:#5a6b60}
+body.dark input::placeholder{color:#aebbb2;opacity:1}
+body.dark .err{background:#3a1d1d;color:#ffb4ab}
+body.dark button{background:#0a7d4f;color:#fff}
+</style><script>try{var _t=localStorage.getItem('branleash_ai_theme');if(_t==='dark'||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.className='dark-pending';}catch(e){}</script></head>
+<body><script>if(document.documentElement.className==="dark-pending")document.body.classList.add("dark");</script><div class="card"><h1 id="t_h">Connect Branleash</h1>
 <p id="t_p">Your AI will be able to read your Branleash status and reports, create drafts, and request approvals. It cannot send messages or spend money — that always needs your approval inside Branleash.</p>
 <div class="err" id="err"></div>
 <form method="POST" action="https://knobvpnvbvdgogkmldby.supabase.co/functions/v1/branleash-mcp/authorize" id="f">

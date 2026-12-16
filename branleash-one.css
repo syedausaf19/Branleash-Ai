@@ -208,3 +208,53 @@ html[dir="rtl"] .btn,html[dir="rtl"] .badge,html[dir="rtl"] .pill{line-height:1.
 
 .pro-rail,.sidebar{background:#043d27!important}
 .hero{background:#043d27!important}
+
+/* ===== v29 contrast: every page adopts light AND dark; no white-on-white,
+   no dark-on-dark. Fixed pairs stay fixed; theme pairs use vars. ===== */
+:root{color-scheme:light}
+body.dark{color-scheme:dark}
+input::placeholder,textarea::placeholder{color:#52655a;opacity:1}
+body.dark input::placeholder,body.dark textarea::placeholder{color:#aebbb2;opacity:1}
+body.dark .warn{background:#3a2f14;color:#ffe08a}
+body.dark .badge.ok{background:#173d2c;color:#a7f0c9}
+.badge.ok{color:#065f3c}
+body.dark .btn:disabled,body.dark .bl-dl:disabled{opacity:.7}
+body.dark th{color:#d3ddd6}
+body.dark td{border-bottom-color:var(--line)}
+body.dark .panel,body.dark .card,body.dark .stat{border-color:var(--line)!important}
+
+/* ===== v30 final polish: OWNER COLOUR back as the brand.
+   Owner green #0a7d4f is primary (buttons, hero, rail, focus);
+   white on it = 5.17:1 (WCAG AA). Deep shade #065f3c only where
+   small text needs 7.75:1 (links, prices, hover). Dark mode keeps
+   light-green text #8fe8bc on dark (12.3:1), owner green fills. ===== */
+:root{--brand:#0a7d4f;--brand-deep:#065f3c;--brand-darkest:#043d27;--green:#0a7d4f}
+.btn{background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-deep)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #9fb8a8}
+.btn.ghost:hover{border-color:var(--brand);color:var(--brand-deep)}
+a{color:var(--brand-deep)}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 55%,var(--brand-darkest) 100%)!important;color:#fff}
+.hero .btn{background:#fff;color:var(--brand-darkest)}
+.hero .btn:hover{background:#e7f3ec;color:var(--brand-darkest)}
+.hero .btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.16);color:#fff}
+.pro-rail,.sidebar{background:linear-gradient(180deg,var(--brand) 0%,var(--brand-darkest) 100%)!important}
+.nav a:hover,.nav a.on{background:#e7f3ec;color:var(--brand-deep)}
+.badge{background:#d9efe1;color:var(--brand-darkest)}
+.bl-ic{color:var(--brand-deep)}
+.hero .bl-ic,.btn .bl-ic,.pill .bl-ic{color:inherit}
+.plan-price{color:var(--brand-deep)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px solid rgba(10,125,79,.35);outline-offset:1px}
+body.dark .btn{background:var(--brand);color:#fff}
+body.dark .btn:hover{background:#0b9a63}
+body.dark .btn.ghost{background:var(--card);color:var(--ink);border-color:#5a6b60}
+body.dark a{color:#8fe8bc}
+body.dark .hero .btn{background:#fff;color:var(--brand-darkest)}
+body.dark .hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+body.dark :focus-visible{outline-color:#8fe8bc}
+body.dark input:focus,body.dark select:focus,body.dark textarea:focus{border-color:#8fe8bc;outline-color:rgba(143,232,188,.35)}
+/* Urdu Nastaliq needs room: drawer/task rows and badges in RTL */
+html[dir="rtl"] .task,html[dir="rtl"] .approw{line-height:2}
+html[dir="rtl"] .badge,html[dir="rtl"] .pill{padding-top:6px;padding-bottom:6px}
