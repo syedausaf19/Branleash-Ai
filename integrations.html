@@ -56,8 +56,8 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <p class="muted">Connect your own business accounts once, here; SCMS publishes and messages from them, SCCMS content flows to them, and CMS/BMS follow-ups use the same channels. Opt-in only, no bulk DM, warm-up limits respected. Anything not connected yet is honestly labelled Coming Soon — never shown as live.</p>
 <div class="int-grid" id="chGrid"></div></section>
 <section class="panel"><h2>🔗 MCP / API — command Branleash from Claude or ChatGPT</h2>
-<p class="muted"><b>Honest status: deploy pending.</b> The Branleash MCP server code is ready; connection opens after it is deployed. You can already generate your API key below, right here in Branleash AI — preparation only until deployment, nothing here is live yet.</p>
-<p class="muted">When deployed, you can add Branleash as a custom connector in Claude (or ChatGPT where your plan allows custom connectors) and command your softwares from there. MCP tools are <b>read / draft / approval only</b> — there is no sending or spending tool; anything that sends or spends still needs your approval inside Branleash.</p>
+<p class="muted"><b>MCP is live for read, draft and approval requests.</b> Generate your API key below, right here in Branleash AI, then add Branleash as a custom connector in Claude or ChatGPT. Sending and spending still need your approval inside Branleash.</p>
+<p class="muted">Add Branleash as a custom connector in Claude (or ChatGPT where your plan allows custom connectors) and command your softwares from there. MCP tools are <b>read / draft / approval only</b> — there is no sending or spending tool; anything that sends or spends still needs your approval inside Branleash.</p>
 <label for="mcpUrl">MCP server URL</label>
 <div class="int-copyrow"><input id="mcpUrl" type="text" readonly value="https://knobvpnvbvdgogkmldby.supabase.co/functions/v1/branleash-mcp">
 <button class="btn" id="mcpCopy" type="button">Copy URL</button></div>
@@ -163,7 +163,7 @@ function cardHTML(id,ic,n,d){
  '<div class="int-row"><button class="btn int-btn" id="btn-'+id+'" type="button">Connect</button>'+
  '<button class="btn danger int-btn" id="disc-'+id+'" type="button" style="display:none">Disconnect</button></div>'+
  '<span class="int-note">Connects here on this page — same account, same business, works in every software.</span></div>'}
-$("aiGrid").innerHTML='<div class="int-card" data-name="branleash ai (groq)"><span class="int-ic" aria-hidden="true">✨</span><b>Branleash AI (Groq)</b><span class="int-desc">Your built-in champion AI. Works in every software on your command — no key needed.</span><span class="badge ok">● Live — built in</span></div>'+
+$("aiGrid").innerHTML='<div class="int-card" data-name="branleash ai"><span class="int-ic" aria-hidden="true">✨</span><b>Branleash AI</b><span class="int-desc">Your built-in champion AI. Works in every software on your command — no key needed.</span><span class="badge ok">● Live — built in</span></div>'+
  AI.map(function(a){return cardHTML("ai-"+a.p,a.ic,a.n,a.d)}).join("");
 $("chGrid").innerHTML=CH.map(function(a){return cardHTML("ch-"+a.c,a.ic,a.n,a.d)}).join("");
 SOON.forEach(function(s){var d=document.createElement("div");d.className="int-card";d.setAttribute("data-name",s.n.toLowerCase());
@@ -407,7 +407,7 @@ $("ghlBtn").onclick=async function(){
      }catch(e){say("Could not save the request just now. Please try again in a moment.")}}}])};
 $("mcpCopy").onclick=function(){
  var v=$("mcpUrl").value;
- function done(){$("mcpMsg").textContent="✅ MCP URL copied. Connection opens after deployment (deploy pending)."}
+ function done(){$("mcpMsg").textContent="✅ MCP URL copied. Generate your key below, then add Branleash as a custom connector in Claude or ChatGPT."}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done).catch(function(){$("mcpUrl").select();document.execCommand("copy");done()});
  else{$("mcpUrl").select();document.execCommand("copy");done()}};
 function apiKeyStatus(){

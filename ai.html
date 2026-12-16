@@ -15,6 +15,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-s
 button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a{color:var(--green);text-decoration:none}
 :focus-visible{outline:2px solid var(--green2);outline-offset:2px;border-radius:8px}
 .shell{display:flex;height:100vh;height:100dvh;overflow:hidden}
+body.guest .side,body.guest #burger{display:none!important}
 /* ---------- sidebar: ChatGPT/Claude pattern, one job ---------- */
 .side{width:268px;flex:0 0 268px;background:var(--side);display:flex;flex-direction:column;padding:14px 12px;gap:6px;transition:margin .22s;z-index:80}
 .shell.closed .side{margin-left:-268px}
@@ -178,8 +179,8 @@ body.dark .warnline{color:#fcd34d}
 .draftbox{background:var(--soft);border-radius:12px;padding:11px 13px;white-space:pre-wrap;font-size:13.5px;line-height:1.55;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
-<body>
-<div class="shell" id="shell">
+<body class="guest">
+<div class="shell closed" id="shell">
 <aside class="side" id="side" aria-label="Chats">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
 <button class="newchat" id="newChat" type="button"><span data-i18n="new_chat">＋ New chat</span><span class="k">Ctrl+Shift+O</span></button>
@@ -395,7 +396,7 @@ function renderProfileMenu(signedIn,email){
  var dark=document.body.classList.contains("dark");
  $("profileMenu").innerHTML=
   (signedIn?'<div style="padding:10px 11px"><b>'+esc(email||"")+'</b><small style="color:var(--muted)">One account — five softwares</small></div><hr>'
-           :'<a href="/login.html"><span>🔐</span><span><b>Sign In / Create account</b><small>Google ya email — aik account, paanch softwares</small></span></a><hr>')+
+           :'<a href="/login.html"><span>🔐</span><span><b>Sign In / Create account</b><small>Google or email — one account, five softwares</small></span></a><hr>')+
   '<button type="button" id="pmTheme"><span>'+(dark?"☀️":"🌙")+'</span><span><b>'+(dark?"Light mode":"Dark mode")+'</b></span></button>'+
   '<button type="button" id="pmExport"><span>⬇</span><span><b>Export chat</b><small>Markdown file download</small></span></button>'+
   '<a href="/integrations.html"><span>🔌</span><span><b>Integrations — connect once</b></span></a>'+
@@ -547,7 +548,7 @@ $("scrollBtn").onclick=function(){scrollDown(true)};
 function followUps(wrap){
  var row=document.createElement("div");row.className="follow";
  var items=curLang()==="roman-ur"
-  ?["Is ka plan banao","Aur detail batao","Urdu me samjhao"]
+  ?(curLang()==="roman-ur"?["Is ka plan banao","Aur detail batao","Urdu me samjhao"]:["Make a plan for this","Tell me more","Explain it simply"])
   :["Make a plan for this","Explain in more detail","Explain in Urdu"];
  items.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;
   b.onclick=function(){sendText(t)};row.appendChild(b)});
@@ -595,13 +596,13 @@ function planCard(b,plan,prompt,msgRef){
  function proceed(){
   if(msgRef&&(msgRef.approved||msgRef.flowStarted))return;
   if(msgRef){msgRef.flowStarted=true;saveChats()}
-  flow.textContent="⏳ Kaam flow me hai — draft, design aur handoff bina rukay…";
+  flow.textContent="⏳ Work is in flow — draft, design and handoff without stopping…";
   BranleashOne.saveCommand(plan,prompt).then(function(){
    if(msgRef){msgRef.approved=true;saveChats()}
-   flow.textContent="✅ "+T("sent_hub")+" — end me content + payment approval aik hi jagah (Work & Reports).";
+   flow.textContent="✅ "+T("sent_hub")+" — content + payment approval together at the end (Work & Reports).";
    addTask(chain.map(function(c){return curLang()==="roman-ur"?c.title:(c.titleEn||c.title)}).join(" → "),T("hub_wait"));
    createWorkRecord(plan,prompt,chain);
-   var msg="Kaam shuru ho gaya hai — beech ke steps bina approval chalenge. Khatam par content aur total bill aik saath Work & Reports me approve karna hoga.";
+   var msg="Work has started — the middle steps run without approval. At the end, approve the content and total bill together in Work & Reports.";
    pushMsg("ai",msg);bubble("ai",msg);speak(msg);
   }).catch(function(e){
    if(msgRef){msgRef.flowStarted=false;saveChats()}
@@ -612,8 +613,8 @@ function planCard(b,plan,prompt,msgRef){
  function showStart(){
   row2.querySelectorAll("button").forEach(function(x){x.remove()});
   if(msgRef&&msgRef.approved){flow.textContent="✅ "+T("sent_hub");return}
-  if(!paidSteps.length){flow.textContent="🆓 Free kaam — bina bill popup seedha chal raha hai…";proceed();return}
-  flow.textContent="🧾 Paid service hai — pehle total bill dekho, phir kaam proceed hoga.";
+  if(!paidSteps.length){flow.textContent="🆓 Free work — running straight away, no bill popup…";proceed();return}
+  flow.textContent="🧾 Paid service — check the total bill first, then the work proceeds.";
   var billBtn=document.createElement("button");billBtn.className="btn";billBtn.type="button";
   billBtn.textContent="🧾 Total bill dekho";
   billBtn.onclick=function(){showBillPopup(chain,paidSteps,proceed)};
@@ -639,10 +640,10 @@ function planCard(b,plan,prompt,msgRef){
 async function showBillPopup(chain,paidSteps,onApprove){
  var pop=document.createElement("div");pop.className="billpop";
  pop.innerHTML='<div class="billcard"><h3>🧾 Total bill — paid services</h3>'+
-  '<p class="sub">Ye is command ki poori calculation hai. Approve karte hi kaam aik flow me proceed hoga — beech me koi approval nahi. End me content + payment approval aik saath hoga, aur approved total se zyada charge nahi hoga.</p>'+
-  '<div class="billrows">⏳ Calculation ho rahi hai…</div>'+
+  '<p class="sub">This is the full calculation for this command. Approve it and the work proceeds in one flow — no approval in between. At the end, content + payment approval come together, and nothing above the approved total is charged.</p>'+
+  '<div class="billrows">⏳ Calculating…</div>'+
   '<div class="row" style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">'+
-  '<button class="btn" type="button" data-bill-ok disabled>✅ Approve bill — kaam proceed karo</button>'+
+  '<button class="btn" type="button" data-bill-ok disabled>✅ Approve bill — proceed</button>'+
   '<button class="btn ghost" type="button" data-bill-no>Cancel</button></div></div>';
  document.body.appendChild(pop);
  pop.querySelector("[data-bill-no]").onclick=function(){pop.remove()};
@@ -665,8 +666,8 @@ async function showBillPopup(chain,paidSteps,onApprove){
   var amt=null,label;
   if(!paid){label="Free — included"}
   else if(c.approval==="send"&&fit!=null){amt=fit*waRate;label=fit+" opt-in × "+money(waRate)+" = "+money(amt)+" (estimate)"}
-  else if(c.approval==="publish"){label="Channel publish — rate end bill me, approved total se zyada nahi"}
-  else{label="Credits — rate owner-set, exact end bill me, approved total se zyada nahi"}
+  else if(c.approval==="publish"){label="Channel publish — rate in the end bill, never above the approved total"}
+  else{label="Credits — exact rate in the end bill, never above the approved total"}
   if(amt!=null)total+=amt;
   rows+='<div class="billrow"><span>'+esc(c.app)+" — "+esc(c.titleEn||c.title)+'</span><b>'+esc(label)+"</b></div>";
  });
@@ -675,7 +676,7 @@ async function showBillPopup(chain,paidSteps,onApprove){
  rows+='<p class="sub" style="margin-top:10px">'+esc(T("trust_cap_rule"))+" "+esc(T("trust_no_expiry"))+"</p>";
  if(wallet!=null)rows+='<div class="billrow"><span>👛 Wallet</span><b>'+money(wallet)+'</b></div>'+
   '<div class="billrow"><span>👛 Wallet after (estimate)</span><b>'+money(wallet-total)+"</b></div>";
- rows+='<p class="sub" style="margin-top:10px">Payment abhi nahi katega. End me content dekh kar content + payment aik saath approve karoge — tabhi charge hoga, wo bhi sirf jab kaam asal me chale (live channel par).</p>';
+ rows+='<p class="sub" style="margin-top:10px">Nothing is charged now. At the end you approve content + payment together — only then is anything charged, and only when the work actually runs (on a live channel).</p>';
  pop.querySelector(".billrows").innerHTML=rows;
  var ok=pop.querySelector("[data-bill-ok]");ok.disabled=false;
  ok.onclick=function(){pop.remove();onApprove()};
@@ -688,10 +689,10 @@ function createWorkRecord(plan,prompt,chain){
  var titles=chain.map(function(c){return c.titleEn||c.title});
  var draft="Draft prepared by Branleash AI for: \u201C"+String(prompt||"").slice(0,220)+"\u201D\n"+
   "Plan: "+chain.map(function(c,i){return (i+1)+") "+c.app+" — "+(c.titleEn||c.title)}).join("  ")+"\n"+
-  "Next: design/content aur handoff aik flow me — beech me approval nahi. End me content + payment approval aik saath.";
+  "Next: design/content and handoff in one flow — no approval in between. Content + payment approval together at the end.";
  var rec={id:"w"+Date.now(),ts:Date.now(),prompt:String(prompt||"").slice(0,400),apps:apps,titles:titles,
   draft:draft,status:apps.indexOf("SCMS")>-1?"Handed to SCMS":"Draft ready",
-  publish:"End approval: content + payment aik saath (Work & Reports)",
+  publish:"End approval: content + payment together (Work & Reports)",
   result:"Not published yet — no publish confirmation received.",
   cost:"Total bill start me approve hua; payment end approval par, sirf asal run par."};
  var r=workRecords();r.unshift(rec);saveWork(r);renderWork();
@@ -747,8 +748,8 @@ async function loadServerApprovals(){
    var wallet=biz?(parseFloat(biz.wallet_balance)||0):null;
    apprCache[a.id]={a:a,camp:camp,fit:fit,rate:rate,total:total,wallet:wallet,bid:bid};
    var when=a.created_at?new Date(a.created_at).toLocaleString():"";
-   var liveNote=ch==="whatsapp"?"⚠️ WhatsApp customer sending is not live yet (Meta business verification pending) — ye end approval content + payment ki hai, lekin sending tabhi hogi jab channel live hoga. Abhi kuch send ya charge nahi hoga."
-     :"⚠️ Ye end approval hai — content + payment aik saath. Sending sirf live channel par hogi; channel live na ho to kuch send ya charge nahi hoga.";
+   var liveNote=ch==="whatsapp"?"⚠️ WhatsApp customer sending is not live yet (Meta business verification pending) — this end approval covers content + payment, but sending happens only when the channel is live. Nothing is sent or charged now."
+     :"⚠️ This is the end approval — content + payment together. Sending happens only on a live channel; if the channel is not live, nothing is sent or charged.";
    var maxLimit=parseFloat(a.max_amount_usd||a.max_limit_usd||a.spending_limit_usd)||total;
    var expiryRaw=a.expires_at||a.expiry_at||a.valid_until||null;
    var expired=!!(expiryRaw&&new Date(expiryRaw).getTime()<Date.now());
@@ -779,7 +780,7 @@ async function loadServerApprovals(){
   box.querySelectorAll("[data-appr-ok]").forEach(function(b){b.onclick=function(){decideServerApproval(b.getAttribute("data-appr-ok"),true,b)}});
   box.querySelectorAll("[data-appr-no]").forEach(function(b){b.onclick=function(){decideServerApproval(b.getAttribute("data-appr-no"),false,b)}});
  }catch(e){
-  box.innerHTML='<div class="task">⚠️<div><b>Approvals could not load</b><small>'+esc(e.message||e)+' — if this stays, the owner must run branleash-ai-v15-approvals.sql once in Supabase SQL Editor.</small></div></div>';}
+  box.innerHTML='<div class="task">⚠️<div><b>Approvals could not load</b><small>'+esc(e.message||e)+' — please try again in a moment.</small></div></div>';}
 }
 async function decideServerApproval(id,ok,btn){
  var rec=apprCache[id];if(!rec)return;
@@ -807,7 +808,7 @@ async function decideServerApproval(id,ok,btn){
 }
 function renderWork(){
  var list=$("workList");if(!list)return;var recs=workRecords();
- if(!recs.length){list.innerHTML='<div class="task">📊<div><b>No work records yet</b><small>Command do — free kaam seedha, paid kaam total bill popup ke baad aik flow me. Create → Publish → Report yahan sach status ke saath aayega.</small></div></div>';return}
+ if(!recs.length){list.innerHTML='<div class="task">📊<div><b>No work records yet</b><small>Give a command — free work runs straight away, paid work runs in one flow after the total-bill popup. Create → Publish → Report appears here with its true status.</small></div></div>';return}
  getAccess().then(function(acc){
   list.innerHTML="";
   recs.forEach(function(rec){
@@ -822,7 +823,7 @@ function renderWork(){
     '<div class="draftbox">'+esc(rec.draft)+'</div><div class="row">'+createBtn+
     '<button class="btn ghost" type="button" data-copy="'+rec.id+'">Copy draft</button></div></div></div>'+
     '<div class="stage"><span class="n">2</span><div><b>Publish — '+esc(rec.publish)+'</b>'+
-    '<small>Channel plan SCMS se jayega. Approval sirf do jagah: total bill start me (paid only), content + payment end me aik saath. Channel live na ho to Coming Soon — ye record kabhi jhoota Published nahi kehta.</small>'+
+    '<small>The channel plan goes through SCMS. Approval only twice: total bill at the start (paid only), content + payment together at the end. If the channel is not live it says Coming Soon — this record never falsely says Published.</small>'+
     '<div class="row">'+pubBtn+'</div></div></div>'+
     '<div class="stage"><span class="n">3</span><div><b>Report</b><small>Made: draft + plan above. Goes to: '+esc(rec.apps.join(", "))+
     '. Result: '+esc(rec.result)+' Cost: '+esc(rec.cost)+'</small>'+
@@ -977,11 +978,13 @@ function exportChat(){
  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast("⬇ Exported");}
 document.addEventListener("keydown",function(e){
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
-  $("shell").classList.remove("closed");$("chatSearch").focus()}
+  if(document.body.classList.contains("guest"))return;$("shell").classList.remove("closed");$("chatSearch").focus()}
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="o"){e.preventDefault();newChat()}});
 $("authBtn").onclick=function(){location.href="/login.html"};
 BranleashOne.session().then(function(s){
  if(s&&s.user){
+  document.body.classList.remove("guest");
+  if(window.innerWidth>860&&localStorage.getItem("branleash_ai_side")!=="closed")$("shell").classList.remove("closed");
   $("authBtn").textContent="✓ Signed in";$("authBtn").classList.remove("solid");
   $("authBtn").onclick=openDrawer;
   $("profileName").textContent=(s.user.email||"Owner").split("@")[0];

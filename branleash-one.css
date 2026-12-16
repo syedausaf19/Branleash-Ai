@@ -22,7 +22,7 @@ a{color:var(--green)}button{font:inherit;cursor:pointer}
 .badge.lock{background:#fff3d6;color:#8a5a00}.badge.free{background:#e8efff;color:#2456a6}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:16px 0}
 .panel h2{margin-top:0}.muted{color:var(--muted);line-height:1.6}
-input,select,textarea{width:100%;padding:13px 14px;border:1px solid #cbd8d0;border-radius:12px;font:inherit;background:#fff}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #cbd8d0;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 label{font-weight:700;display:block;margin:14px 0 6px}
 table{width:100%;border-collapse:collapse}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .footer{color:var(--muted);text-align:center;padding:28px;font-size:14px}
@@ -86,3 +86,23 @@ body.dark .bl-langwrap select{color:#ecefec!important}
 .int-note{color:var(--muted);font-size:12px;line-height:1.4}
 .int-copyrow{display:flex;gap:10px;flex-wrap:wrap}.int-copyrow input{flex:1;min-width:220px}
 @media(max-width:560px){.int-grid{grid-template-columns:1fr}.int-copyrow .btn{width:100%;justify-content:center}}
+
+/* v24: white-on-white guard (guide/header/hero controls + native dropdown
+   options), pricing anchor scroll under sticky header, plan prices. */
+html{scroll-behavior:smooth}
+section[id],div[id="pricing"],.panel[id]{scroll-margin-top:118px}
+.top{background:rgba(255,255,255,.96);color:var(--ink)}
+.top .logo,.top .nav a{color:var(--ink)}
+.panel{color:var(--ink)}
+.panel h1,.panel h2,.panel h3{color:var(--ink)}
+.hero .btn.ghost{background:#fff;color:#0b2e21;border-color:#fff}
+.hero label{color:#fff}
+.hero select,.hero input,.hero textarea{background:#fff;color:#14201a}
+select option{background:#fff;color:#14201a}
+body.dark .top{background:rgba(23,26,24,.96);color:var(--ink)}
+body.dark .panel{color:var(--ink)}
+body.dark .hero .btn.ghost{background:#fff;color:#0b2e21}
+body.dark select option{background:#fff;color:#14201a}
+.plan-price{font-size:34px;font-weight:900;color:var(--green);line-height:1.1}
+.plan-price small{font-size:15px;color:var(--muted);font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

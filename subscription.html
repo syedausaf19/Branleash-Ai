@@ -13,7 +13,7 @@
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
 <nav class="nav"><a href="/home.html"><span data-i18n="softwares">Softwares</span></a><a href="/ai.html">Branleash AI</a><a href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a class="on" href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/login.html">Sign In</a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="pricing">
 <section class="hero"><span class="pill">One subscription · All five softwares</span>
 <h1 data-i18n="sub_h">One pack. SCMS + SCCMS + GADMS + BMS + CMS.</h1>
 <p>One download, one login, one subscription — every software opens. Branleash AI is a complementary service included with every software — no separate AI subscription. Prefer only one software? Subscribe to that one only and Branleash AI still comes with it; the other four stay locked, and free services remain free.</p>
@@ -22,6 +22,7 @@
 </section>
 
 <div class="grid" id="plans"></div>
+<p class="muted" id="pricingNote">Prices in USD. The final price and full calculation are shown before payment. Yearly discount, where offered, is shown before payment.</p>
 <p id="msg" role="status" class="muted"></p>
 
 <section class="panel"><h2 data-i18n="what_opens">What opens with what</h2>
@@ -29,20 +30,20 @@
 <tr><td><b>Pack subscription</b></td><td>All five softwares + complementary Branleash AI</td><td>Nothing in the pack</td></tr>
 <tr><td>One software subscription</td><td>That software + complementary Branleash AI</td><td>The other four paid features (free services still open)</td></tr>
 <tr><td>No subscription</td><td>Free services + trial inside each software + complementary Branleash AI for those free services</td><td>Paid features</td></tr></table>
-<p class="muted">Final pack price is set by the owner and shown in full before you pay — no hidden charges. Branleash AI itself has no separate subscription. Message / supporting-AI usage, where it applies, is prepaid wallet based: full calculation first, your approval, then deduction per use. Payment processor connection is the remaining launch step; until then checkout starts a 14-day trial and no card is charged.</p></section>
-<section class="panel" id="pricingTruth"><h2 data-i18n="trust_pricing_h">Pricing — clear and owner-set</h2><ul><li data-i18n="trust_price_default">Default prices (USD/month): Base $72, Advance $149, Pro $199. Owner-adjustable, not final.</li><li data-i18n="trust_price_final">The final price is shown before payment. Price changes apply to future purchases and renewals.</li><li data-i18n="trust_trial_rule">14-day free trial: card required, limited features, broadcast locked, small test-message cap.</li><li data-i18n="trust_per_msg">Per-message price depends on destination country and channel: provider cost plus owner markup, shown in the bill popup before approval.</li><li data-i18n="trust_no_charge">Nothing is sent and no wallet amount is deducted before you approve the total bill.</li><li data-i18n="trust_wallet_usd">Wallet currency is USD and prepaid: recharge first, then spend from credits.</li><li data-i18n="trust_team_unlimited">Unlimited team users are included in every plan.</li><li data-i18n="trust_film_premium">Film and animated work is high-paid premium work, priced per project before approval.</li></ul><p><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a> · <a href="/terms.html"><span data-i18n="trust_read_policy">Read Terms, Privacy &amp; Refund Policy</span></a></p></section>
+<p class="muted">The pack price is shown in full before you pay — no hidden charges. Branleash AI itself has no separate subscription. Message / supporting-AI usage, where it applies, is prepaid wallet based: full calculation first, your approval, then deduction per use. Payment processor connection is the remaining launch step; until then checkout starts a 14-day trial and no card is charged.</p></section>
+<section class="panel" id="pricingTruth"><h2 data-i18n="trust_pricing_h">Pricing — clear, shown before payment</h2><ul><li data-i18n="trust_price_default">Prices (USD/month): Base $72, Advance $149, Pro $199. The final price is shown before payment.</li><li data-i18n="trust_price_final">The final price is shown before payment. Price changes apply to future purchases and renewals.</li><li data-i18n="trust_trial_rule">14-day free trial: card required, limited features, broadcast locked, small test-message cap.</li><li data-i18n="trust_per_msg">Per-message price depends on destination country and channel: provider cost plus owner markup, shown in the bill popup before approval.</li><li data-i18n="trust_no_charge">Nothing is sent and no wallet amount is deducted before you approve the total bill.</li><li data-i18n="trust_wallet_usd">Wallet currency is USD and prepaid: recharge first, then spend from credits.</li><li data-i18n="trust_team_unlimited">Unlimited team users are included in every plan.</li><li data-i18n="trust_film_premium">Film and animated work is high-paid premium work, priced per project before approval.</li></ul><p><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a> · <a href="/terms.html"><span data-i18n="trust_read_policy">Read Terms, Privacy &amp; Refund Policy</span></a></p></section>
 </main>
 <footer class="footer">Branleash by HiFive Matrix</footer>
 <script src="/branleash-one.js"></script>
 <script>
 var PLANS=[
- {id:"base",name:"Base Pack",desc:"All five softwares for one business. Core tools, complementary Branleash AI, unlimited team users."},
- {id:"advance",name:"Advance Pack",desc:"Everything in Base, plus automation, segmentation, templates and per-channel dashboards."},
- {id:"pro",name:"Pro Pack",desc:"Everything in Advance, plus full AI (24/7 chatbot, sales qualification), API / webhooks and priority tools."}];
+ {id:"base",name:"Base Pack",price:72,desc:"All five softwares for one business. Core tools, complementary Branleash AI, unlimited team users."},
+ {id:"advance",name:"Advance Pack",price:149,desc:"Everything in Base, plus automation, segmentation, templates and per-channel dashboards."},
+ {id:"pro",name:"Pro Pack",price:199,desc:"Everything in Advance, plus full AI (24/7 chatbot, sales qualification), API / webhooks and priority tools."}];
 var g=document.getElementById("plans");
 PLANS.forEach(function(p){
  var d=document.createElement("div");d.className="card";
- d.innerHTML="<span class='badge'>All 5 softwares</span><b>"+p.name+"</b><span>"+p.desc+"</span>"+
+ d.innerHTML="<span class='badge'>All 5 softwares</span><b>"+p.name+"</b><span class='plan-price'>$"+p.price+" <small>/ month</small></span><span>"+p.desc+"</span>"+
   "<span>📣 SCMS · 🎬 SCCMS · 🎮 GADMS · 🏢 BMS · 🤝 CMS · ✨ Branleash AI</span>"+
   "<span data-i18n=\"price_note\">"+BranleashOne.t("price_note")+"</span>";
  var b=document.createElement("button");b.className="btn";b.type="button";
