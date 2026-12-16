@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai26"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
@@ -23,8 +23,8 @@
 <p class="muted" id="count"></p><div id="list"></div></section>
 </main>
 <footer class="footer"><span data-i18n="know_footer">Branleash by HiFive Matrix · Sending / spending always needs your approval</span></footer>
-<script src="/branleash-knowledge.js"></script>
-<script src="/branleash-one.js"></script>
+<script src="/branleash-knowledge.js?v=bai26"></script>
+<script src="/branleash-one.js?v=bai26"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -36,9 +36,14 @@ function render(q){
   var pages=BranleashKB.pages[app].filter(function(p){return !q||p[1].toLowerCase().indexOf(q)>-1});
   if(q&&!intents.length&&!pages.length)return;
   n+=pages.length;
-  html+="<h2>"+a.icon+" "+app+" — "+esc(k.full)+"</h2><p class='muted'>"+esc(k.does)+"<br><b>Honest:</b> "+esc(k.honest)+"</p>";
+  var roman=false; try{roman=(localStorage.getItem("branleash_lang")||"en")==="roman-ur";}catch(e){}
+  var ke=(!roman&&BranleashKB.appsEn&&BranleashKB.appsEn[app])||k;
+  html+="<h2>"+a.icon+" "+app+" — "+esc(k.full)+"</h2><p class='muted'>"+esc(ke.does)+"<br><b>"+(roman?"Sach:":"Honest:")+"</b> "+esc(ke.honest)+"</p>";
   if(intents.length)html+="<p>"+intents.map(function(it){
-    return "<a class='chip' style='display:inline-block;margin:3px;text-decoration:none' href='"+BranleashOne.appUrl(app,it[1])+"'>"+esc(it[2])+"</a>"}).join("")+"</p>";
+    var title=it[2];
+    if(!roman){ if(/scoring/i.test(it[2])) title="Lead scoring / hot leads";
+      else if(BranleashOne.kbEn&&BranleashOne.kbEn[app+"/"+it[1]]) title=BranleashOne.kbEn[app+"/"+it[1]][0]; }
+    return "<a class='chip' style='display:inline-block;margin:3px;text-decoration:none' href='"+BranleashOne.appUrl(app,it[1])+"'>"+esc(title)+"</a>"}).join("")+"</p>";
   html+="<p class='muted'>"+pages.map(function(p){
     return "<a href='"+BranleashOne.appUrl(app,p[0])+"'>"+esc(p[1])+"</a>"}).join(" · ")+"</p>";
  });
@@ -48,4 +53,4 @@ function render(q){
 }
 render("");$("q").addEventListener("input",function(){render(this.value)});
 document.addEventListener("branleash-lang",function(){render($("q").value)});
-</script></body></html>
+</script><script src="/pro.js?v=bai26"></script></body></html>

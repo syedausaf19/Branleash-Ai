@@ -87,7 +87,8 @@ body.dark .bl-langwrap select{color:#ecefec!important}
 .int-copyrow{display:flex;gap:10px;flex-wrap:wrap}.int-copyrow input{flex:1;min-width:220px}
 @media(max-width:560px){.int-grid{grid-template-columns:1fr}.int-copyrow .btn{width:100%;justify-content:center}}
 
-/* v24: white-on-white guard (guide/header/hero controls + native dropdown
+/* v25: contrast headings, bottom spacing, dark-mode prices.
+   (v24 white-on-white guard kept below.) (guide/header/hero controls + native dropdown
    options), pricing anchor scroll under sticky header, plan prices. */
 html{scroll-behavior:smooth}
 section[id],div[id="pricing"],.panel[id]{scroll-margin-top:118px}
@@ -106,3 +107,14 @@ body.dark select option{background:#fff;color:#14201a}
 .plan-price{font-size:34px;font-weight:900;color:var(--green);line-height:1.1}
 .plan-price small{font-size:15px;color:var(--muted);font-weight:700}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* v25 re-test fixes */
+h1,h2,h3,h4{color:var(--ink)}
+.hero h1,.hero h2,.hero h3,.hero p{color:#fff}
+.hero{background:linear-gradient(135deg,#043d27,#065f3c 70%)}
+.wrap{padding-bottom:110px}
+body.dark a{color:#7ee2b8}
+body.dark .plan-price{color:#7ee2b8}
+body.dark .nav a:hover,body.dark .nav a.on{color:#7ee2b8}
+.card b,.int-card b{color:var(--ink)}
+@media(max-width:820px){.wrap{padding-bottom:130px}.topin{flex-wrap:wrap}.nav{margin-left:0}}

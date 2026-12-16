@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai26"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash<small>Business, On Your Command.</small></a>
@@ -30,11 +30,11 @@
 <tr><td><b>Pack subscription</b></td><td>All five softwares + complementary Branleash AI</td><td>Nothing in the pack</td></tr>
 <tr><td>One software subscription</td><td>That software + complementary Branleash AI</td><td>The other four paid features (free services still open)</td></tr>
 <tr><td>No subscription</td><td>Free services + trial inside each software + complementary Branleash AI for those free services</td><td>Paid features</td></tr></table>
-<p class="muted">The pack price is shown in full before you pay — no hidden charges. Branleash AI itself has no separate subscription. Message / supporting-AI usage, where it applies, is prepaid wallet based: full calculation first, your approval, then deduction per use. Payment processor connection is the remaining launch step; until then checkout starts a 14-day trial and no card is charged.</p></section>
+<p class="muted">The pack price is shown in full before you pay — no hidden charges. Branleash AI itself has no separate subscription. Message / supporting-AI usage, where it applies, is prepaid wallet based: full calculation first, your approval, then deduction per use. Card payment is Coming Soon; until then checkout starts a 14-day trial and no card is charged.</p></section>
 <section class="panel" id="pricingTruth"><h2 data-i18n="trust_pricing_h">Pricing — clear, shown before payment</h2><ul><li data-i18n="trust_price_default">Prices (USD/month): Base $72, Advance $149, Pro $199. The final price is shown before payment.</li><li data-i18n="trust_price_final">The final price is shown before payment. Price changes apply to future purchases and renewals.</li><li data-i18n="trust_trial_rule">14-day free trial: card required, limited features, broadcast locked, small test-message cap.</li><li data-i18n="trust_per_msg">Per-message price depends on destination country and channel: provider cost plus owner markup, shown in the bill popup before approval.</li><li data-i18n="trust_no_charge">Nothing is sent and no wallet amount is deducted before you approve the total bill.</li><li data-i18n="trust_wallet_usd">Wallet currency is USD and prepaid: recharge first, then spend from credits.</li><li data-i18n="trust_team_unlimited">Unlimited team users are included in every plan.</li><li data-i18n="trust_film_premium">Film and animated work is high-paid premium work, priced per project before approval.</li></ul><p><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a> · <a href="/terms.html"><span data-i18n="trust_read_policy">Read Terms, Privacy &amp; Refund Policy</span></a></p></section>
 </main>
 <footer class="footer">Branleash by HiFive Matrix</footer>
-<script src="/branleash-one.js"></script>
+<script src="/branleash-one.js?v=bai26"></script>
 <script>
 var PLANS=[
  {id:"base",name:"Base Pack",price:72,desc:"All five softwares for one business. Core tools, complementary Branleash AI, unlimited team users."},
@@ -80,4 +80,4 @@ async function subscribe(plan,btn){
   setTimeout(function(){location.href="/home.html";},900);
  }catch(e){msg.textContent="❌ "+(e.message||e);Array.prototype.forEach.call(document.querySelectorAll(".trialBtn"),function(x){x.disabled=false});}
 }
-</script></body></html>
+</script><script src="/pro.js?v=bai26"></script></body></html>
