@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a7d4f"><title>Voice Call &amp; Webinar — Branleash AI</title>
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-branleash-180.png"><link rel="stylesheet" href="/branleash-one.css?v=bai32">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-branleash-180.png"><link rel="stylesheet" href="/branleash-one.css?v=bai37">
 <style>:root{--brand:#0a7d4f}</style><style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:var(--brand-soft,#f2f7f4);margin:0;color:#17251e}
 .wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vw-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 h1{color:var(--brand,#0a7d4f);font-size:28px;margin:8px 0}h3{color:var(--brand,#0a7d4f);margin-top:0}
 .panel{background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin:16px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -31,24 +31,24 @@ body.dark a{color:#8fe8bc}
 <nav class="nav"><a href="/home.html"><span data-i18n="softwares">Software</span></a><a href="/ai.html">Branleash AI</a><a href="/integrations.html"><span data-i18n="integrations">🔌 Integrations</span></a><a href="/subscription.html"><span data-i18n="one_sub">One Subscription</span></a><a href="/knowledge.html"><span data-i18n="ai_knowledge">AI Knowledge</span></a><a href="/guide.html"><span data-i18n="guide">Guide</span></a><a href="/trust.html"><span data-i18n="trust_trust_nav">Trust &amp; Pricing</span></a></nav>
 </div></header>
 <main class="wrap">
-<div class="top"><a class="btn ghost" href="/ai.html" data-i18n="vw_dash">← Dashboard</a><b>Branleash AI</b></div>
+<div class="vw-top"><a class="btn ghost" href="/ai.html" data-i18n="vw_dash">← Dashboard</a><b>Branleash AI</b></div>
 <h1 data-i18n="vw_title">Voice Call &amp; Webinar</h1>
 <p class="muted" data-i18n="vw_sub">Build, preview and download. Saved on this device.</p>
 
 <p><span class="badge">Coming Soon</span> <span class="muted" data-i18n="vw_soon">Coming Soon — connection needed before this can go live.</span></p>
 <div class="grid"><section class="panel"><h3 data-i18n="vw_voice_h">Voice Call / IVR</h3>
-<label data-i18n="vw_biz">Business name</label><input id="bn2">
-<label data-i18n="vw_script">Script</label><textarea id="sc" rows="3">Assalam-o-Alaikum, welcome. Press 1 for sales, press 2 for support.</textarea>
+<label for="bn2" data-i18n="vw_biz">Business name</label><input id="bn2">
+<label for="sc" data-i18n="vw_script">Script</label><textarea id="sc" rows="3">Assalam-o-Alaikum, welcome. Press 1 for sales, press 2 for support.</textarea>
 <h3 data-i18n="vw_ivr">IVR menu</h3>
 <div class="row"><input id="key" data-i18n-ph="vw_press" placeholder="Press" maxlength="2"><input id="act" data-i18n-ph="vw_tlabel" placeholder="Title"><button onclick="addIvr()" data-i18n="vw_add">Add</button></div>
 <div id="ivr"></div>
 <button onclick="saveVoice()" data-i18n="vw_save">Save</button><p id="msg" role="status"></p></section>
 <section class="panel"><h3 data-i18n="vw_webinar">Webinar</h3>
-<label data-i18n="vw_tlabel">Title</label><input id="wt"><label data-i18n="vw_date">Date</label><input id="wd" type="datetime-local">
-<label data-i18n="vw_link">Link</label><input id="wl" placeholder="https://">
+<label for="wt" data-i18n="vw_tlabel">Title</label><input id="wt"><label for="wd" data-i18n="vw_date">Date</label><input id="wd" type="datetime-local">
+<label for="wl" data-i18n="vw_link">Link</label><input id="wl" placeholder="https://">
 <button onclick="saveWebinar()" data-i18n="vw_save">Save</button>
 <h3 data-i18n="vw_regs">Registrations</h3>
-<label data-i18n="vw_name">Name</label><input id="rn"><label data-i18n="vw_phone">Phone</label><input id="rp">
+<label for="rn" data-i18n="vw_name">Name</label><input id="rn"><label for="rp" data-i18n="vw_phone">Phone</label><input id="rp">
 <button onclick="addReg()" data-i18n="vw_register">Register</button><div id="regs"></div>
 <button class="ghost" onclick="exportRegs()" data-i18n="vw_export">Export</button></section></div>
 
@@ -81,4 +81,4 @@ var w=load('bl_webinar',null);if(w){$('wt').value=w.t;$('wd').value=w.d;$('wl').
 drawIvr();drawRegs();
 document.addEventListener('branleash-lang',function(){drawIvr();drawRegs()});
 
-</script><script src="/branleash-one.js?v=bai32"></script><script src="/pro.js?v=bai32"></script></body></html>
+</script><script src="/branleash-one.js?v=bai37"></script><script src="/pro.js?v=bai37"></script><script src="/sidebar-fix.js?v=bai37" defer></script></body></html>

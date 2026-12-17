@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#0a7d4f">
 <link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/icon-branleash-180.png">
 <style>
@@ -15,7 +16,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-s
 button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a{color:var(--green);text-decoration:none}
 :focus-visible{outline:2px solid var(--green2);outline-offset:2px;border-radius:8px}
 .shell{display:flex;height:100vh;height:100dvh;overflow:hidden}
-body.guest .side,body.guest #burger{display:none!important}
+/* v36: guest ko bhi sidebar + aik Menu dikhta hai (profile me Sign In hai) */
 /* ---------- sidebar: ChatGPT/Claude pattern, one job ---------- */
 .side{width:268px;flex:0 0 268px;background:var(--side);display:flex;flex-direction:column;padding:14px 12px;gap:6px;transition:margin .22s;z-index:80}
 .shell.closed .side{margin-left:-268px}
@@ -201,6 +202,17 @@ body.dark :focus-visible{outline-color:#8fe8bc}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 body.dark .btn.ghost{background:var(--card);color:var(--ink)}
 html[dir="rtl"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;line-height:2}html[dir="rtl"] .task,html[dir="rtl"] .approw,html[dir="rtl"] .msg,html[dir="rtl"] .nav,html[dir="rtl"] .chip,html[dir="rtl"] .pillbtn{line-height:1.95}html[dir="rtl"] h1,html[dir="rtl"] h3{line-height:1.9;letter-spacing:0}
+#burger{display:inline-flex;align-items:center;gap:8px;width:auto;padding:0 14px;font-weight:750;color:var(--ink);border:1px solid var(--line);background:var(--card)}
+@media(hover:none){.acts{opacity:1}}
+html[dir="rtl"] .shell.closed .side{margin-left:0;margin-right:-268px}
+html[dir="rtl"] .drawer{inset:0 auto 0 0;border-left:0;border-right:1px solid var(--line);transform:translateX(-105%)}
+html[dir="rtl"] .drawer.open{transform:none}
+html[dir="rtl"] .menu{left:auto;right:0}
+html[dir="rtl"] .menu.right{right:auto;left:0}
+html[dir="rtl"] .newchat{text-align:right}
+html[dir="rtl"] .newchat .k{margin-left:0;margin-right:auto}
+html[dir="rtl"] .nav,html[dir="rtl"] .profile,html[dir="rtl"] .conv{text-align:right}
+@media(max-width:860px){html[dir="rtl"] .side{inset:0 0 0 auto}}
 </style></head>
 <body class="guest">
 <div class="shell closed" id="shell">
@@ -222,7 +234,7 @@ html[dir="rtl"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system
 <button class="profile" id="profileBtn" type="button" aria-haspopup="menu" aria-expanded="false">
 <span class="ava" id="profileAva">B</span>
 <span><b id="profileName" data-i18n="guest">Guest</b><small id="profileSub" data-i18n="sign_sub">Sign in — one account, five software</small></span>
-<span style="margin-left:auto;color:var(--muted)">▾</span></button>
+<span style="margin-inline-start:auto;color:var(--muted)">▾</span></button>
 <div class="menu up" id="profileMenu" role="menu" style="min-width:262px"></div>
 </div>
 </div>
@@ -232,7 +244,7 @@ html[dir="rtl"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system
 <main class="main">
 <div class="offline" id="offline" data-i18n="offline_msg">📴 Offline — chats saved on this device, AI replies need internet.</div>
 <div class="topbar">
-<button class="iconbtn" id="burger" type="button" aria-label="Toggle sidebar" title="Sidebar">☰</button>
+<button class="iconbtn" id="burger" type="button" aria-label="Open menu" aria-expanded="true" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 <div class="menuwrap">
 <button class="model" id="modelBtn" type="button" aria-haspopup="menu" aria-expanded="false"><span class="dot"></span><span id="modelName">Branleash AI</span><small id="modelSub">Auto</small><span style="color:var(--muted)">▾</span></button>
 <div class="menu" id="modelMenu" role="menu"></div>
@@ -313,8 +325,8 @@ html[dir="rtl"] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system
 </aside>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
-<script src="/branleash-knowledge.js?v=bai32"></script>
-<script src="/branleash-one.js?v=bai32"></script>
+<script src="/branleash-knowledge.js?v=bai37"></script>
+<script src="/branleash-one.js?v=bai37"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -397,9 +409,10 @@ document.addEventListener("click",function(e){if(!e.target.closest(".menuwrap"))
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMenus();closeDrawer();closeWork();
  if(window.innerWidth<=860){$("shell").classList.add("closed");$("scrim").classList.remove("show")}}});
 /* ---------- sidebar / drawer / theme / language ---------- */
-if(window.innerWidth<=860||localStorage.getItem("branleash_ai_side")==="closed")$("shell").classList.add("closed");
+if(window.innerWidth<=860||localStorage.getItem("branleash_ai_side")==="closed"){$("shell").classList.add("closed");$("burger").setAttribute("aria-expanded","false");}
 $("burger").onclick=function(){
  var closed=$("shell").classList.toggle("closed");
+ $("burger").setAttribute("aria-expanded",closed?"false":"true");
  localStorage.setItem("branleash_ai_side",closed?"closed":"open");
  $("scrim").classList.toggle("show",!closed&&window.innerWidth<=860)};
 $("scrim").onclick=function(){$("shell").classList.add("closed");$("scrim").classList.remove("show");closeDrawer();closeWork()};
@@ -1131,10 +1144,12 @@ document.addEventListener("keydown",function(e){
   if(document.body.classList.contains("guest"))return;$("shell").classList.remove("closed");$("chatSearch").focus()}
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="o"){e.preventDefault();newChat()}});
 $("authBtn").onclick=function(){location.href="/login.html?next=/ai.html"};
+/* v36: desktop par sidebar guest ko bhi khula dikhta hai; Menu band/kholta hai */
+if(window.innerWidth>860&&localStorage.getItem("branleash_ai_side")!=="closed"){
+ $("shell").classList.remove("closed");$("burger").setAttribute("aria-expanded","true");}
 BranleashOne.session().then(function(s){
  if(s&&s.user){
   document.body.classList.remove("guest");
-  if(window.innerWidth>860&&localStorage.getItem("branleash_ai_side")!=="closed")$("shell").classList.remove("closed");
   $("authBtn").textContent=T("signed_in_short");$("authBtn").classList.remove("solid");
   $("authBtn").onclick=openDrawer;
   $("profileName").dataset.email=s.user.email||"";$("profileName").textContent=(s.user.email||"Owner").split("@")[0];
@@ -1143,4 +1158,4 @@ BranleashOne.session().then(function(s){
   renderProfileMenu(true,s.user.email);
  }}).catch(function(){});
 applyStatic();renderModes();renderTools();renderTarget();renderConvs();renderMsgs();renderTasks();loadDraft();
-</script><script src="/pro.js?v=bai32"></script><script src="/branleash-top5.js?v=bai32"></script></body></html>
+</script><script src="/pro.js?v=bai37"></script><script src="/branleash-top5.js?v=bai37"></script><script src="/sidebar-fix.js?v=bai37" defer></script></body></html>

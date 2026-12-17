@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai32">
+<link rel="stylesheet" href="/branleash-one.css?v=bai37">
 <style>
 .int-status{font-size:13px;font-weight:650;color:var(--muted);line-height:1.45}
 .int-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .btn.danger{background:#fff;color:#b3261e;border:1px solid #e3b3b0}
 body.dark .btn.danger{background:var(--card);color:#ff9d97;border-color:#6b3431}
-.badge.ok{background:#e7f3ec;color:#0a7d4f}
+.badge.ok{background:#e7f3ec;color:#065f3c}
 body.dark .badge.ok{background:#173d2c;color:#7ee2b8}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;align-items:center;justify-content:center;padding:18px}
 .modal-bg.open{display:flex}
@@ -58,33 +58,33 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <section class="panel"><h2 data-i18n="int_ch_h">📣 Channels</h2>
 <p class="muted" data-i18n="int_ch_p">Connect your own business accounts once, here; SCMS publishes and messages from them, SCCMS content flows to them, and CMS/BMS follow-ups use the same channels. Opt-in only, no bulk DM, warm-up limits respected. Anything not connected yet is honestly labelled Coming Soon — never shown as live.</p>
 <div class="int-grid" id="chGrid"></div></section>
-<section class="panel"><h2>🔗 MCP / API — command Branleash from Claude or ChatGPT</h2>
-<p class="muted"><b>MCP is live for read, draft and approval requests.</b> Generate your API key below, right here in Branleash AI, then add Branleash as a custom connector in Claude or ChatGPT. Sending and spending still need your approval inside Branleash.</p>
-<p class="muted">Add Branleash as a custom connector in Claude (or ChatGPT where your plan allows custom connectors) and command your software from there. MCP tools are <b>read / draft / approval only</b> — there is no sending or spending tool; anything that sends or spends still needs your approval inside Branleash.</p>
-<label for="mcpUrl">MCP server URL</label>
+<section class="panel"><h2 data-i18n="mcp_h">🔗 MCP / API — command Branleash from Claude or ChatGPT</h2>
+<p class="muted" data-i18n="mcp_p1"><b>MCP is live for read, draft and approval requests.</b> Generate your API key below, right here in Branleash AI, then add Branleash as a custom connector in Claude or ChatGPT. Sending and spending still need your approval inside Branleash.</p>
+<p class="muted" data-i18n="mcp_p2">Add Branleash as a custom connector in Claude (or ChatGPT where your plan allows custom connectors) and command your software from there. MCP tools are <b>read / draft / approval only</b> — there is no sending or spending tool; anything that sends or spends still needs your approval inside Branleash.</p>
+<label for="mcpUrl" data-i18n="mcp_url">MCP server URL</label>
 <div class="int-copyrow"><input id="mcpUrl" type="text" readonly value="https://knobvpnvbvdgogkmldby.supabase.co/functions/v1/branleash-mcp">
-<button class="btn" id="mcpCopy" type="button">Copy URL</button></div>
+<button class="btn" id="mcpCopy" type="button" data-i18n="mcp_copy">Copy URL</button></div>
 <p class="muted" id="mcpMsg" role="status"></p>
 <ol class="muted" style="line-height:1.7">
-<li>Generate your own <b>brl_live_</b> API key below, on this page. Never share your key in chat or with anyone.</li>
-<li>In Claude: Settings → Connectors → Add custom connector → paste the MCP URL above → add extra header <b>x-api-key</b> and paste your full key as its value (57 characters, starts with brl_live_).</li>
-<li>Ask Claude to read your software or draft work; approve inside Branleash before anything is sent or spent.</li>
-<li>Revoke the key anytime below to disconnect instantly.</li>
-<li><b>Changing your key?</b> Delete the old connector in your AI app and add it again with the new key — disconnect/reconnect keeps the old key. After generating, do not press Generate again, or this key is revoked.</li>
+<li data-i18n="mcp_s1">Generate your own <b>brl_live_</b> API key below, on this page. Never share your key in chat or with anyone.</li>
+<li data-i18n="mcp_s2">In Claude: Settings → Connectors → Add custom connector → paste the MCP URL above → add extra header <b>x-api-key</b> and paste your full key as its value (57 characters, starts with brl_live_).</li>
+<li data-i18n="mcp_s3">Ask Claude to read your software or draft work; approve inside Branleash before anything is sent or spent.</li>
+<li data-i18n="mcp_s4">Revoke the key anytime below to disconnect instantly.</li>
+<li data-i18n="mcp_s5"><b>Changing your key?</b> Delete the old connector in your AI app and add it again with the new key — disconnect/reconnect keeps the old key. After generating, do not press Generate again, or this key is revoked.</li>
 </ol>
-<h3 style="margin:18px 0 4px">🔑 Your API key — generate here in Branleash AI</h3>
-<p class="muted">Only the key's hash is saved on the server; the full key is shown once, with a copy button. Generating a new key revokes the old one. Revoke here anytime. Spending and sending always need your own approval — no key can do that alone.</p>
+<h3 style="margin:18px 0 4px" data-i18n="mcp_key_h">🔑 Your API key — generate here in Branleash AI</h3>
+<p class="muted" data-i18n="mcp_key_p">Only the key's hash is saved on the server; the full key is shown once, with a copy button. Generating a new key revokes the old one. Revoke here anytime. Spending and sending always need your own approval — no key can do that alone.</p>
 <label class="check"><input type="checkbox" id="permReports" checked> View reports</label>
 <label class="check"><input type="checkbox" id="permContacts" checked> Manage contacts</label>
 <label class="check"><input type="checkbox" id="permTeam" checked> Manage team</label>
 <label class="check"><input type="checkbox" id="permCampaigns" checked> Create campaigns</label>
 <label class="check"><input type="checkbox" id="permApprove"> Approve plans</label>
-<div class="int-row"><button class="btn int-btn" id="apiKeyGen" type="button">🔑 Generate API key</button>
-<button class="btn danger int-btn" id="apiKeyRevoke" type="button">🚫 Revoke key</button></div>
+<div class="int-row"><button class="btn int-btn" id="apiKeyGen" type="button" data-i18n="mcp_gen">🔑 Generate API key</button>
+<button class="btn danger int-btn" id="apiKeyRevoke" type="button" data-i18n="mcp_revoke">🚫 Revoke key</button></div>
 <div id="apiKeyBox" style="display:none">
 <p class="muted"><b>Copy your key now — it is shown only once.</b> Keep it secret, like a password. Never share it in chat or email.</p>
 <code class="keybox" id="apiKeyValue"></code>
-<button class="btn int-btn" id="apiKeyCopy" type="button">📋 Copy key</button></div>
+<button class="btn int-btn" id="apiKeyCopy" type="button" data-i18n="mcp_copykey">📋 Copy key</button></div>
 <p class="muted" id="apiKeyStatus" role="status"></p></section>
 <section class="panel"><h2 data-i18n="int_more_h">🗂️ Folder, cloud backup &amp; optional tools</h2>
 <div class="int-grid">
@@ -100,13 +100,13 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 </ul></section>
 <section class="panel"><h2 data-i18n="int_trust_h">🔒 Trust rules — always</h2>
 <ul class="muted" style="line-height:1.7">
-<li>Tokens and API keys are encrypted on the server, never stored in your browser and never shown in links.</li>
-<li>Disconnect anytime — one disconnect removes the connection from every software at once.</li>
-<li>Sending / publishing / spending needs your approval after the full calculation. Nothing is charged silently.</li>
-<li>Locked software paid features stay locked; integration does not unlock a subscription.</li>
-<li>Not connected = Coming Soon. We never show a fake “Connected”.</li>
+<li data-i18n="trust_r1">Tokens and API keys are encrypted on the server, never stored in your browser and never shown in links.</li>
+<li data-i18n="trust_r2">Disconnect anytime — one disconnect removes the connection from every software at once.</li>
+<li data-i18n="trust_r3">Sending / publishing / spending needs your approval after the full calculation. Nothing is charged silently.</li>
+<li data-i18n="trust_r4">Locked software paid features stay locked; integration does not unlock a subscription.</li>
+<li data-i18n="trust_r5">Not connected = Coming Soon. We never show a fake “Connected”.</li>
 </ul>
-<p><a class="btn" href="/home.html">Open my software</a> <a class="btn ghost" href="/guide.html">Read the guide</a></p></section>
+<p><a class="btn" href="/home.html" data-i18n="int_open_soft">Open my software</a> <a class="btn ghost" href="/guide.html" data-i18n="int_read_guide">Read the guide</a></p></section>
 <div id="intMsg" role="status"></div>
 </main>
 <footer class="footer">Branleash AI by HiFive Matrix · SCMS · SCCMS · GADMS · BMS · CMS</footer>
@@ -124,7 +124,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <div class="modal"><h2 id="infoTitle">Info</h2><div id="infoBody"></div>
 <div class="row" id="infoActions"></div>
 <div class="row"><button class="btn ghost" id="infoClose" type="button">Close</button></div></div></div>
-<script src="/branleash-one.js?v=bai32"></script>
+<script src="/branleash-one.js?v=bai37"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -178,7 +178,8 @@ function updateHealth(){
   if(b.classList.contains("ok"))ok++;
   else if(b.classList.contains("lock"))soon++;
   else notc++});
- var el=$("intHealth");if(el)el.textContent="● "+ok+" · Coming Soon "+soon+" · ○ "+notc;}
+ var el=$("intHealth");var ur=false;try{ur=localStorage.getItem("branleash_lang")==="ur"}catch(e){}
+ if(el)el.textContent="● "+ok+" · "+(ur?"جلد آ رہا ہے":"Coming Soon")+" "+soon+" · ○ "+notc;}
 function setState(id,connected,statusText,badgeText){
  var b=$("badge-"+id),btn=$("btn-"+id),disc=$("disc-"+id),st=$("status-"+id);
  if(b){b.textContent=badgeText||(connected?"● Connected":"Not connected");b.className="badge"+(connected?" ok":"")}
@@ -472,7 +473,9 @@ function intFilter(){
  Array.prototype.forEach.call(document.querySelectorAll(".int-card"),function(c){
   total++;var hit=!q||c.textContent.toLowerCase().indexOf(q)>-1||(c.getAttribute("data-name")||"").indexOf(q)>-1;
   c.style.display=hit?"":"none";if(hit)shown++});
- $("intCount").textContent=q?(shown+" of "+total+" integrations match your search."):(total+" integrations — connect once, here, works in every software.")}
+ var ur=false;try{ur=localStorage.getItem("branleash_lang")==="ur"}catch(e){}
+ $("intCount").textContent=ur?(q?(total+" میں سے "+shown+" انٹیگریشنز آپ کی تلاش سے ملتی ہیں۔"):(total+" انٹیگریشنز — یہاں ایک بار جوڑیں، ہر سافٹ ویئر میں کام کرے۔"))
+  :(q?(shown+" of "+total+" integrations match your search."):(total+" integrations — connect once, here, works in every software."))}
 $("intSearch").addEventListener("input",intFilter);intFilter();updateHealth();
 if($("intRefresh"))$("intRefresh").onclick=async function(){
  this.disabled=true;
@@ -481,4 +484,4 @@ if($("intRefresh"))$("intRefresh").onclick=async function(){
  $("intChecked").textContent=BranleashOne.t("int_checked")+": "+new Date().toLocaleTimeString();
  this.disabled=false;};
 acctMsg();
-</script><script src="/pro.js?v=bai32"></script><script src="/branleash-top5.js?v=bai32"></script></body></html>
+</script><script src="/pro.js?v=bai37"></script><script src="/branleash-top5.js?v=bai37"></script><script src="/sidebar-fix.js?v=bai37" defer></script></body></html>

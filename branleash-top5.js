@@ -1,4 +1,4 @@
-/* Branleash AI v32 — top-5 level layer: Business Memory (Projects/Memory pattern),
+/* Branleash AI v33 — top-5 level layer: Business Memory (Projects/Memory pattern),
    Routines (scheduled tasks pattern), size-wise Command Library (Skills pattern),
    Work analytics, keyboard shortcuts. Honest limits: memory + routines live on
    this device; a routine runs when Branleash AI is open (server scheduling is

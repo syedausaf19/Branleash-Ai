@@ -259,7 +259,7 @@ body.dark input:focus,body.dark select:focus,body.dark textarea:focus{border-col
 html[dir="rtl"] .task,html[dir="rtl"] .approw{line-height:2}
 html[dir="rtl"] .badge,html[dir="rtl"] .pill{padding-top:6px;padding-bottom:6px}
 
-/* ===== v32 audit fix: one-row header, visible disabled states,
+/* ===== v33 audit fix: one-row header, visible disabled states,
    hero/header/CTA contrast in light AND dark, Nastaliq room ===== */
 .topin{flex-wrap:nowrap;gap:10px;padding:10px 16px;max-width:1240px}
 .logo{flex:none;white-space:nowrap;font-size:19px}
@@ -297,4 +297,24 @@ html[dir="rtl"] .bl-hub a span:last-child{direction:ltr;unicode-bidi:isolate;tex
   .topin{padding:8px 10px;gap:6px}
   .nav a{padding:7px 8px;font-size:14px}
   .hero{padding:26px 18px}
+}
+
+/* ===== v36 screen audit: one Menu + sidebar har page, contrast AA ===== */
+/* Sidebar hi navigation hai — duplicate top nav band (flash bhi nahi) */
+body.pro-has-rail .top .nav{display:none!important}
+.pro-rail .ps,.sidebar .brandsub{opacity:1!important}
+.pro-rail a:hover,.sidebar a:hover{background:rgba(0,0,0,.22)!important}
+.hero .pill{background:#0b2e21!important;border-color:#7ee2b8!important;color:#fff!important;opacity:1!important}
+.hero p{opacity:1!important}
+.badge.ok{background:#e7f3ec;color:#065f3c}
+body.dark .badge.ok{background:#173d2c;color:#a7f0c9}
+.pro-item small{color:#43564b!important}
+body.dark .pro-item small{color:#d3ddd6!important}
+@media(max-width:900px){
+  body.pro-has-rail .topin{padding-inline-start:128px!important}
+  body.pro-has-rail{padding-left:0!important;padding-right:0!important}
+}
+@media(min-width:901px){
+  body.bl-rail-closed.pro-has-rail{padding-left:0!important;padding-right:0!important}
+  body.bl-rail-closed .topin{padding-inline-start:128px!important}
 }

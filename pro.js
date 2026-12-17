@@ -65,9 +65,9 @@ var CSS=[
 ".sidebar a{border-radius:10px!important;font-size:14.5px!important}.sidebar a.active{box-shadow:0 4px 14px rgba(0,0,0,.18)}",
 ".pro-rail{position:fixed;inset:0 auto 0 0;width:216px;z-index:60;background:linear-gradient(180deg,var(--brand,#0a7d4f),#063d29);color:#fff;padding:20px 14px;overflow-y:auto;box-shadow:4px 0 24px rgba(6,61,41,.18)}",
 ".pro-rail .pb{font-weight:900;font-size:18px;text-align:center}.pro-rail .ps{font-size:11.5px;text-align:center;opacity:.85;margin:3px 0 18px}",
-".pro-rail a{display:block;color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;margin:3px 0;font-size:14.5px;font-weight:600}.pro-rail a:hover{background:rgba(255,255,255,.15)}.pro-rail a.on{background:#fff;color:var(--brand,#0a7d4f)}",
+".pro-rail a{display:block;color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;margin:3px 0;font-size:14.5px;font-weight:600}.pro-rail a:hover{background:rgba(0,0,0,.22)}.pro-rail a.on{background:#fff;color:var(--brand,#0a7d4f)}",
 "body.pro-has-rail{padding-left:216px}",
-"@media(max-width:820px){.pro-rail{inset:0 0 auto 0;width:auto;height:auto;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:10px}.pro-rail .pb,.pro-rail .ps{display:none}.pro-rail a{white-space:nowrap;margin:0}body.pro-has-rail{padding-left:0;padding-top:58px}}",
+"@media(max-width:900px){.pro-rail{inset:0 auto 0 0;width:min(300px,88vw);transform:translateX(-110%);transition:transform .22s ease;z-index:99990;padding-top:72px}html[dir=rtl] .pro-rail{inset:0 0 0 auto;transform:translateX(110%)}.pro-rail.bl-open{transform:translateX(0)}body.pro-has-rail{padding-left:0;padding-right:0}}",
 ".pro-panel{background:#fff;border:1px solid #e2eae5;border-radius:18px;box-shadow:0 10px 32px rgba(10,60,40,.09);padding:22px;margin:20px 0;text-align:left}",
 ".pro-panel h2{margin:0;color:var(--brand,#0a7d4f);font-size:21px}.pro-sub{color:#52655a;margin:6px 0 4px;line-height:1.55;font-size:14.5px}",
 ".pro-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}",
@@ -97,12 +97,31 @@ function stripEmoji(){
     el.childNodes.forEach(function(n){if(n.nodeType===3&&re.test(n.textContent))n.textContent=n.textContent.replace(re,"");});
   });
 }
+var RAIL_ICONS={"home.html":'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>',
+"ai.html":'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/>',
+"integrations.html":'<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5"/>',
+"knowledge.html":'<path d="M9 4a3 3 0 0 0-3 3c-1.7.5-3 2-3 4a4 4 0 0 0 2 3.5A4 4 0 0 0 9 20V4zM15 4a3 3 0 0 1 3 3c1.7.5 3 2 3 4a4 4 0 0 1-2 3.5A4 4 0 0 1 15 20V4zM12 4v16"/>',
+"subscription.html":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',
+"guide.html":'<path d="M5 3h14v18H5zM5 3v18M9 7h6"/>',
+"voice-webinar.html":'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+"trust.html":'<path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3zM9 12l2 2 4-4"/>'};
+function railIcon(href){
+  return '<span class="bl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+   'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+
+   (RAIL_ICONS[href]||RAIL_ICONS["home.html"])+'</svg></span>';
+}
 function ensureRail(){
-  if(SKIP.indexOf(page)>=0)return;
-  if(document.querySelector(".sidebar,.pro-rail,.drawer"))return;
+  /* v36 screen audit: sidebar har page par (ai.html ka apna .side hai;
+     oauth-connect standalone consent hai, wahan static menu hai).
+     SKIP sirf pro workspace panel ke liye hai, rail ke liye nahi. */
+  if(page==="ai.html"||page==="oauth-connect.html")return;
+  if(document.querySelector(".sidebar,.pro-rail"))return;
   var nav=document.createElement("nav");nav.className="pro-rail";nav.setAttribute("aria-label",APP.name+" menu");
   nav.innerHTML='<div class="pb">'+esc(APP.brand)+'</div><div class="ps">'+esc(APP.tagline)+'</div>'+
-    NAV.map(function(l){return '<a href="/'+l[0]+'"'+(l[0]===page?' class="on"':'')+'>'+esc(l[1])+"</a>";}).join("");
+    NAV.map(function(l){
+      var label=l[1].replace(/^[\s\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F]+/u,"");
+      return '<a href="/'+l[0]+'"'+(l[0]===page?' class="on" aria-current="page"':'')+'>'+
+        railIcon(l[0])+'<span class="rail-label">'+esc(label)+'</span></a>';}).join("");
   document.body.appendChild(nav);document.body.classList.add("pro-has-rail");
 }
 function download(name,text){
@@ -529,7 +548,9 @@ var UR={
 "Good answer":"اچھا جواب","Branleash Hub — all software, one place":"Branleash Hub — تمام سافٹ ویئر ایک ہی جگہ",
 "Each software opens on its own landing page. Branleash AI comes with every software.":"ہر سافٹ ویئر اپنے اصل صفحے پر کھلتا ہے۔ Branleash AI ہر سافٹ ویئر کے ساتھ آتا ہے۔",
 "Complete Pack":"مکمل پیک","Branleash AI — included":"Branleash AI — شامل ہے","No separate AI subscription":"الگ AI سبسکرپشن نہیں",
-"See its own price":"اس کی اپنی قیمت دیکھیں","Yearly billing":"سالانہ بلنگ"
+"See its own price":"اس کی اپنی قیمت دیکھیں","Yearly billing":"سالانہ بلنگ","Included":"شامل ہے",
+"Own subscription":"اپنی سبسکرپشن","All 5 software":"پانچوں سافٹ ویئر","/ month":"/ مہینہ",
+"Base Pack":"بیس پیک","Advance Pack":"ایڈوانس پیک","Pro Pack":"پرو پیک"
 };
 var orig=new WeakMap(),origPh=new WeakMap();
 function translate(root){
@@ -553,7 +574,9 @@ function translate(root){
    el.placeholder=(ur&&UR[raw.trim()])?UR[raw.trim()]:raw;
  });
 }
-/* ---- internal-note cleaner (customer view only, specific phrases) ---- */
+/* ---- internal-note cleaner (customer view only, specific phrases).
+   v36: "owner-adjustable default" pricing wording customer ko dikhna hai,
+   is liye woh scrub hata diya gaya hai. ---- */
 function cleanNotes(root){
  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
@@ -561,13 +584,8 @@ function cleanNotes(root){
    if(skipEl(node.parentElement))return;
    var t=node.nodeValue;
    t=t.replace(/provider cost plus owner markup/gi,"shown in full");
-   t=t.replace(/owner-adjustable defaults/gi,"shown in full before payment");
-   t=t.replace(/owner-adjustable/gi,"shown before payment");
-   t=t.replace(/Credit rates are owner-adjustable\.\s*/gi,"");
-   t=t.replace(/Prices are owner-adjustable defaults\.\s*/gi,"Prices are shown in full before payment. ");
    t=t.replace(/Draft policy — lawyer review required before public launch\.\s*/gi,"");
    t=t.replace(/\(?proposed[^)]*owner decision pending\)?:?\s*/gi,"");
-   t=t.replace(/owner-set defaults?/gi,"shown in full before payment");
    t=t.replace(/,?\s*not final\b/gi,"");
    if(t!==node.nodeValue){node.nodeValue=t;if(orig.has(node))orig.set(node,t);}
  });
@@ -576,6 +594,10 @@ function cleanNotes(root){
 function fixLinks(){
  document.querySelectorAll("a[href]").forEach(function(a){
    var h=a.getAttribute("href")||"";
+   /* v36: Integrations Branleash AI ke andar khulta hai, Sign In yahin land
+      karta hai — kisi doosre software (SCMS waghera) ka page kabhi nahi. */
+   if(/^https:\/\/[a-z0-9-]+\.vercel\.app\/integrations\.html/i.test(h)){a.href="/integrations.html";h="/integrations.html";}
+   if(/^https:\/\/[a-z0-9-]+\.vercel\.app\/login\.html/i.test(h)){a.href="/login.html";h="/login.html";}
    var m=h.match(/^https:\/\/([a-z0-9-]+\.vercel\.app)(\/dashboard\.html)?\/?$/i);
    if(m)a.href="https://"+m[1]+"/";
    if(a.classList.contains("approw")||a.closest("#apps")){
@@ -598,7 +620,7 @@ function hubStrip(){
    "</div>";
  main.appendChild(sec);
 }
-var UR_TITLES={"Branleash AI — Business, On Your Command": "Branleash AI — کاروبار، آپ کی کمانڈ پر", "Guide — Branleash One": "رہنما — Branleash One", "My Software — Branleash One": "میرے سافٹ ویئر — Branleash One", "Branleash One — Five Software, One Download, One Subscription": "Branleash One — پانچ سافٹ ویئر، ایک ڈاؤن لوڈ، ایک سبسکرپشن", "Integrations — Connect Once, Works in Every Software | Branleash": "انٹیگریشنز — ایک بار جوڑیں، ہر سافٹ ویئر میں کام کرے | Branleash", "Branleash AI Knowledge — Every Software, Every Feature": "Branleash AI معلومات — ہر سافٹ ویئر، ہر خصوصیت", "Sign In / Create Account — Branleash": "سائن ان / اکاؤنٹ بنائیں — Branleash", "One Subscription — All Five Software | Branleash": "ایک سبسکرپشن — پانچوں سافٹ ویئر | Branleash", "Terms, Privacy & Refunds — Branleash": "شرائط، پرائیویسی اور واپسی — Branleash", "Trust, Pricing & Security — Branleash": "اعتماد، قیمتیں اور سیکیورٹی — Branleash", "Voice Call & Webinar — Branleash AI by Branleash": "وائس کال اور ویبینار — Branleash AI از Branleash"};var origTitle=document.title;
+var UR_TITLES={"Guide — Branleash AI":"رہنما — Branleash AI","My Software — Branleash AI":"میرے سافٹ ویئر — Branleash AI","Branleash AI — Five Software, One Window, One Command":"Branleash AI — پانچ سافٹ ویئر، ایک ونڈو، ایک کمانڈ","Integrations — Connect Once, Works in Every Software | Branleash AI":"انٹیگریشنز — ایک بار جوڑیں، ہر سافٹ ویئر میں کام کرے | Branleash AI","Sign In / Create Account — Branleash AI":"سائن ان / اکاؤنٹ بنائیں — Branleash AI","One Subscription — All Five Software | Branleash AI":"ایک سبسکرپشن — پانچوں سافٹ ویئر | Branleash AI","Terms, Privacy & Refunds — Branleash AI":"شرائط، پرائیویسی اور واپسی — Branleash AI","Trust, Pricing & Security — Branleash AI":"اعتماد، قیمتیں اور سیکیورٹی — Branleash AI","Voice Call & Webinar — Branleash AI":"وائس کال اور ویبینار — Branleash AI","Branleash AI — Business, On Your Command": "Branleash AI — کاروبار، آپ کی کمانڈ پر", "Guide — Branleash One": "رہنما — Branleash One", "My Software — Branleash One": "میرے سافٹ ویئر — Branleash One", "Branleash One — Five Software, One Download, One Subscription": "Branleash One — پانچ سافٹ ویئر، ایک ڈاؤن لوڈ، ایک سبسکرپشن", "Integrations — Connect Once, Works in Every Software | Branleash": "انٹیگریشنز — ایک بار جوڑیں، ہر سافٹ ویئر میں کام کرے | Branleash", "Branleash AI Knowledge — Every Software, Every Feature": "Branleash AI معلومات — ہر سافٹ ویئر، ہر خصوصیت", "Sign In / Create Account — Branleash": "سائن ان / اکاؤنٹ بنائیں — Branleash", "One Subscription — All Five Software | Branleash": "ایک سبسکرپشن — پانچوں سافٹ ویئر | Branleash", "Terms, Privacy & Refunds — Branleash": "شرائط، پرائیویسی اور واپسی — Branleash", "Trust, Pricing & Security — Branleash": "اعتماد، قیمتیں اور سیکیورٹی — Branleash", "Voice Call & Webinar — Branleash AI by Branleash": "وائس کال اور ویبینار — Branleash AI از Branleash"};var origTitle=document.title;
 function paintTitle(){document.title=(lang()==="ur"&&UR_TITLES[origTitle])?UR_TITLES[origTitle]:origTitle;}
 function run(){paintTitle();
  addStyle();cleanNotes(document.body);translate(document.body);iconize(document.body);fixLinks();hubStrip();
@@ -614,8 +636,10 @@ function run(){paintTitle();
    if(p&&p.textContent!==(ur?"ہر سافٹ ویئر اپنے اصل صفحے پر کھلتا ہے۔ Branleash AI سب کے ساتھ اضافی سروس ہے۔":"Each software opens on its own landing page. Branleash AI comes with every software."))p.textContent=ur?"ہر سافٹ ویئر اپنے اصل صفحے پر کھلتا ہے۔ Branleash AI سب کے ساتھ اضافی سروس ہے۔":"Each software opens on its own landing page. Branleash AI comes with every software.";
  }
 }
-var busy=false,timer=null;
-function schedule(){if(busy)return;clearTimeout(timer);timer=setTimeout(function(){busy=true;try{run()}catch(e){}busy=false;},120);}
+var busy=false,timer=null,pending=false;
+function schedule(){if(busy){pending=true;return;}clearTimeout(timer);timer=setTimeout(function(){
+  busy=true;try{run()}catch(e){}busy=false;
+  if(pending){pending=false;schedule();}},120);}
 document.addEventListener("branleash-lang",schedule);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",schedule);else schedule();
 setTimeout(schedule,600);setTimeout(schedule,1600);
