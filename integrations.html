@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai37">
+<link rel="stylesheet" href="/branleash-one.css?v=bai38">
 <style>
 .int-status{font-size:13px;font-weight:650;color:var(--muted);line-height:1.45}
 .int-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
@@ -53,7 +53,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <button class="btn ghost" type="button" id="intRefresh" data-i18n="int_refresh">↻ Refresh statuses</button>
 <span id="intChecked"></span></p></section>
 <section class="panel"><h2 data-i18n="int_ai_h">🤖 AI engines</h2>
-<p class="muted" data-i18n="int_ai_p">Branleash AI is your built-in champion and is Live. Your own AI keys are supporting engines — connect once here, and Branleash AI calls them for you in every software. Keys stay encrypted on the server and never reach the browser after saving.</p>
+<p class="muted" data-i18n="int_ai_p">Branleash AI is your built-in champion: chat, plan, draft, formulas and report work right here; live AI engines and sending open after sign-in and connection. Your own AI keys are supporting engines — connect once here, and Branleash AI calls them for you in every software. Keys stay encrypted on the server and never reach the browser after saving.</p>
 <div class="int-grid" id="aiGrid"></div></section>
 <section class="panel"><h2 data-i18n="int_ch_h">📣 Channels</h2>
 <p class="muted" data-i18n="int_ch_p">Connect your own business accounts once, here; SCMS publishes and messages from them, SCCMS content flows to them, and CMS/BMS follow-ups use the same channels. Opt-in only, no bulk DM, warm-up limits respected. Anything not connected yet is honestly labelled Coming Soon — never shown as live.</p>
@@ -113,7 +113,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <div class="modal-bg" id="aiKeyModal" role="dialog" aria-modal="true" aria-labelledby="aiKeyTitle">
 <div class="modal"><h2 id="aiKeyTitle">Connect AI</h2>
 <p class="muted">Paste your own key. It is tested and saved encrypted on the server — never stored in this browser, never shown again, and cleared from this box after saving. Never share your key in chat.</p>
-<p class="muted">Get a key: <a id="aiKeyLink" href="#" target="_blank" rel="noopener">provider key page</a></p>
+<p class="muted">Get a key: <a id="aiKeyLink" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">provider key page</a></p>
 <label for="aiKeyInput">Your API key</label>
 <input id="aiKeyInput" type="password" autocomplete="off" placeholder="Paste key here">
 <p class="muted" id="aiKeyMsg" role="status"></p>
@@ -124,7 +124,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <div class="modal"><h2 id="infoTitle">Info</h2><div id="infoBody"></div>
 <div class="row" id="infoActions"></div>
 <div class="row"><button class="btn ghost" id="infoClose" type="button">Close</button></div></div></div>
-<script src="/branleash-one.js?v=bai37"></script>
+<script src="/branleash-one.js?v=bai38"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -161,12 +161,12 @@ var SOON=[
  {n:"LINE",ic:"🟩",d:"Messaging for LINE regions, opt-in only.",grid:"chGrid"}];
 function cardHTML(id,ic,n,d){
  return '<div class="int-card" data-name="'+esc(n.toLowerCase())+'" id="card-'+id+'"><span class="int-ic" aria-hidden="true">'+ic+'</span><b>'+esc(n)+'</b>'+
- '<span class="int-desc">'+esc(d)+'</span><span class="badge" id="badge-'+id+'">Not connected</span>'+
+ '<span class="int-desc">'+esc(d)+'</span><span class="badge" id="badge-'+id+'">'+esc(BranleashOne.t("v38_checking"))+'</span>'+
  '<span class="int-status" id="status-'+id+'"></span>'+
  '<div class="int-row"><button class="btn int-btn" id="btn-'+id+'" type="button">Connect</button>'+
  '<button class="btn danger int-btn" id="disc-'+id+'" type="button" style="display:none">Disconnect</button></div>'+
  '<span class="int-note">Connects here on this page — same account, same business, works in every software.</span></div>'}
-$("aiGrid").innerHTML='<div class="int-card" data-name="branleash ai"><span class="int-ic" aria-hidden="true">✨</span><b>Branleash AI</b><span class="int-desc">Your built-in champion AI. Works in every software on your command — no key needed.</span><span class="badge ok">● Live — built in</span></div>'+
+$("aiGrid").innerHTML='<div class="int-card" data-name="branleash ai"><span class="int-ic" aria-hidden="true">✨</span><b>Branleash AI</b><span class="int-desc">Your built-in champion AI. Works in every software on your command — no key needed.</span><span class="badge ok">● Built in — chat, plan, draft &amp; report work here</span></div>'+
  AI.map(function(a){return cardHTML("ai-"+a.p,a.ic,a.n,a.d)}).join("");
 $("chGrid").innerHTML=CH.map(function(a){return cardHTML("ch-"+a.c,a.ic,a.n,a.d)}).join("");
 SOON.forEach(function(s){var d=document.createElement("div");d.className="int-card";d.setAttribute("data-name",s.n.toLowerCase());
@@ -207,7 +207,7 @@ async function edge(fn,payload){
  return out}
 async function acctMsg(){
  var c=await ctx();
- if(!c.session){$("acctStatus").innerHTML="You are not signed in yet. <a href='/login.html?next=/integrations.html' style='color:#fff;font-weight:800'>Sign in once</a> — then every Connect below works right here, on this page.";return}
+ if(!c.session){document.querySelectorAll(".int-card .badge").forEach(function(b){if(b.textContent===BranleashOne.t("v38_checking"))b.textContent=BranleashOne.t("v38_status_unknown")});updateHealth();$("acctStatus").innerHTML="You are not signed in yet. <a href='/login.html?next=/integrations.html' style='color:#fff;font-weight:800'>Sign in once</a> — then every Connect below works right here, on this page.";return}
  $("acctStatus").textContent=c.bid?"✅ Signed in — one account, one business. Connections you make here work automatically in every software you have open."
   :"✅ Signed in. Finish your business setup in any software once, then connections here work in all of them.";
  if(c.bid)loadStatuses()}
@@ -231,8 +231,11 @@ async function loadStatuses(){
    setState("ch-facebook",!!ms,ms?(ms.display_name||""):"");
    setState("ch-instagram",!!ig,ig?(ig.display_name||""):"")})];
  var r=await Promise.allSettled(jobs);
- if(r.some(function(x){return x.status==="rejected"}))
-  say("Some connection statuses could not load just now. Connect buttons still work here — try again in a moment.")}
+ if(r.some(function(x){return x.status==="rejected"})){
+  document.querySelectorAll(".int-card .badge").forEach(function(b){
+   if(b.textContent===BranleashOne.t("v38_checking"))b.textContent=BranleashOne.t("v38_status_unknown")});
+  updateHealth();
+  say("Some connection statuses could not load just now. Connect buttons still work here — try again in a moment.")}}
 var curProvider=null;
 function openAiKey(a){curProvider=a;$("aiKeyTitle").textContent="Connect "+a.n;
  $("aiKeyLink").href=a.url;$("aiKeyLink").textContent=a.n+" key page";
@@ -362,7 +365,7 @@ document.querySelectorAll(".modal-bg").forEach(function(m){
  m.addEventListener("click",function(e){if(e.target===m){m.classList.remove("open");$("aiKeyInput").value=""}})});
 function folderStatus(){
  var n="";try{n=localStorage.getItem("branleash_folder_name")||""}catch(e){}
- $("folderStatus").textContent=n?("📁 Folder on this device: "+n+" — SCCMS exports here, SCMS publishes from here.")
+ $("folderStatus").textContent=n?("📁 Folder name remembered on this device: "+n+" — choose the same folder inside SCCMS when exporting; browsers do not share folder access between sites.")
   :"No folder chosen on this device yet."}
 folderStatus();
 $("folderBtn").onclick=async function(){
@@ -373,7 +376,7 @@ $("folderBtn").onclick=async function(){
   return}
  try{var h=await window.showDirectoryPicker();
   try{localStorage.setItem("branleash_folder_name",h.name)}catch(e){}
-  folderStatus();say("📁 Folder chosen: "+h.name+". Content stays on your device by default.");
+  folderStatus();say("📁 Folder chosen: "+h.name+". Name remembered here; choose the same folder inside SCCMS when exporting. Content stays on your device by default.");
  }catch(e){if(e&&e.name!=="AbortError")say("Folder was not chosen. You can try again anytime.")}};
 $("cloudBtn").onclick=function(){
  openInfo("Cloud backup — optional, your choice",
@@ -455,7 +458,8 @@ $("apiKeyGen").onclick=async function(){
  $("apiKeyValue").textContent=key;$("apiKeyBox").style.display="block";apiKeyStatus();
  say("✅ API key generated and verified on the server. Copy the full 57-character key now and put it in your AI connector. Your old key keeps working for 7 days, so nothing breaks. Do not press Generate again.")};
 $("apiKeyCopy").onclick=function(){
- var v=$("apiKeyValue").textContent;
+ var v=$("apiKeyValue").textContent.trim();
+ if(!v){say(BranleashOne.t("v38_no_key"));return}
  if(navigator.clipboard)navigator.clipboard.writeText(v);
  say("📋 Key copied. Paste it only inside your AI connector settings.")};
 $("apiKeyRevoke").onclick=async function(){
@@ -463,8 +467,9 @@ $("apiKeyRevoke").onclick=async function(){
  if(!rec){say("No API key to revoke.");return}
  if(!confirm("Revoke this API key? Your AI will stop working with it immediately."))return;
  try{var sb=await BranleashOne.client();
-  if(rec.hash)await sb.from("api_keys").update({revoked:true}).eq("key_hash",rec.hash);
- }catch(e){}
+  if(rec.hash){var rv=await sb.from("api_keys").update({revoked:true}).eq("key_hash",rec.hash).select("key_hash");
+   if(rv.error)throw rv.error;}
+ }catch(e){say("❌ Key could not be revoked on the server just now — it may still be active. Please try again in a moment.");return}
  try{localStorage.removeItem("lm_api_key")}catch(e){}
  $("apiKeyBox").style.display="none";$("apiKeyValue").textContent="";apiKeyStatus();
  say("🚫 API key revoked on the server. Generate a new one anytime, here in Branleash AI.")};
@@ -484,4 +489,4 @@ if($("intRefresh"))$("intRefresh").onclick=async function(){
  $("intChecked").textContent=BranleashOne.t("int_checked")+": "+new Date().toLocaleTimeString();
  this.disabled=false;};
 acctMsg();
-</script><script src="/pro.js?v=bai37"></script><script src="/branleash-top5.js?v=bai37"></script><script src="/sidebar-fix.js?v=bai37" defer></script></body></html>
+</script><script src="/pro.js?v=bai38"></script><script src="/branleash-top5.js?v=bai38"></script><script src="/sidebar-fix.js?v=bai38" defer></script></body></html>

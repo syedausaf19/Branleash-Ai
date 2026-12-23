@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a7d4f"><title>Voice Call &amp; Webinar — Branleash AI</title>
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-branleash-180.png"><link rel="stylesheet" href="/branleash-one.css?v=bai37">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-branleash-180.png"><link rel="stylesheet" href="/branleash-one.css?v=bai38">
 <style>:root{--brand:#0a7d4f}</style><style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:var(--brand-soft,#f2f7f4);margin:0;color:#17251e}
 .wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
@@ -42,11 +42,11 @@ body.dark a{color:#8fe8bc}
 <h3 data-i18n="vw_ivr">IVR menu</h3>
 <div class="row"><input id="key" data-i18n-ph="vw_press" placeholder="Press" maxlength="2"><input id="act" data-i18n-ph="vw_tlabel" placeholder="Title"><button onclick="addIvr()" data-i18n="vw_add">Add</button></div>
 <div id="ivr"></div>
-<button onclick="saveVoice()" data-i18n="vw_save">Save</button><p id="msg" role="status"></p></section>
+<button onclick="saveVoice()" data-i18n="vw_save">Save</button><button class="ghost" onclick="downloadVoice()" data-i18n="v38_dl_script">Download script</button><p id="msg" role="status"></p></section>
 <section class="panel"><h3 data-i18n="vw_webinar">Webinar</h3>
 <label for="wt" data-i18n="vw_tlabel">Title</label><input id="wt"><label for="wd" data-i18n="vw_date">Date</label><input id="wd" type="datetime-local">
 <label for="wl" data-i18n="vw_link">Link</label><input id="wl" placeholder="https://">
-<button onclick="saveWebinar()" data-i18n="vw_save">Save</button>
+<button onclick="saveWebinar()" data-i18n="vw_save">Save</button><button class="ghost" onclick="downloadWebinar()" data-i18n="v38_dl_plan">Download plan</button>
 <h3 data-i18n="vw_regs">Registrations</h3>
 <label for="rn" data-i18n="vw_name">Name</label><input id="rn"><label for="rp" data-i18n="vw_phone">Phone</label><input id="rp">
 <button onclick="addReg()" data-i18n="vw_register">Register</button><div id="regs"></div>
@@ -67,7 +67,7 @@ function T(k,d){try{return (window.BranleashOne&&BranleashOne.t(k))||d}catch(e){
 
 var ivr=load('bl_ivr',[{k:'1',a:'Sales'},{k:'2',a:'Support'}]),regs=load('bl_webinar_regs',[]);
 function drawIvr(){$('ivr').innerHTML=ivr.map(function(x,i){return '<div class="item"><b>'+esc(T('vw_press','Press'))+' '+esc(x.k)+'</b> — '+esc(x.a)+' <button class="ghost" onclick="delIvr('+i+')">'+esc(T('vw_delete','Delete'))+'</button></div>'}).join('')}
-function addIvr(){if(!$('key').value||!$('act').value)return;ivr.push({k:$('key').value,a:$('act').value});save('bl_ivr',ivr);$('key').value='';$('act').value='';drawIvr()}
+function addIvr(){if(!$('key').value.trim()||!$('act').value.trim()){msg(T('v38_fill_both','Fill both boxes first.'));return}ivr.push({k:$('key').value,a:$('act').value});save('bl_ivr',ivr);$('key').value='';$('act').value='';drawIvr()}
 function delIvr(i){ivr.splice(i,1);save('bl_ivr',ivr);drawIvr()}
 function saveVoice(){save('bl_voice',{bn:$('bn2').value,sc:$('sc').value});msg(T('vw_saved','Saved.'))}
 function saveWebinar(){save('bl_webinar',{t:$('wt').value,d:$('wd').value,l:$('wl').value});msg(T('vw_saved','Saved.'))}
@@ -75,10 +75,14 @@ function drawRegs(){$('regs').innerHTML=regs.map(function(r,i){return '<div clas
 function addReg(){if(!$('rn').value.trim()||!$('rp').value.trim()){msg(T('vw_name','Name')+' / '+T('vw_phone','Phone'));return}
 regs.push({name:$('rn').value.trim(),phone:$('rp').value.trim()});save('bl_webinar_regs',regs);$('rn').value='';$('rp').value='';drawRegs()}
 function delReg(i){regs.splice(i,1);save('bl_webinar_regs',regs);drawRegs()}
-function exportRegs(){download('webinar-registrations.csv','name,phone\n'+regs.map(function(r){return r.name+','+r.phone}).join('\n'),'text/csv')}
+function exportRegs(){if(!regs.length){msg(T('v38_no_regs','No registrations yet.'));return}
+ var q=function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'};
+ download('webinar-registrations.csv','name,phone\n'+regs.map(function(r){return q(r.name)+','+q(r.phone)}).join('\n'),'text/csv')}
+function downloadVoice(){saveVoice();download('voice-call-script.txt',($('bn2').value||'Business')+'\n\n'+$('sc').value+'\n\nIVR:\n'+ivr.map(function(x){return 'Press '+x.k+' — '+x.a}).join('\n')+'\n\nReal calls: Coming Soon (provider connection).','text/plain')}
+function downloadWebinar(){saveWebinar();download('webinar-plan.txt',($('wt').value||'Webinar')+'\nDate: '+$('wd').value+'\nLink: '+$('wl').value+'\nRegistrations: '+regs.length+'\n\nLive webinar: Coming Soon (provider connection).','text/plain')}
 var v=load('bl_voice',null);if(v){$('bn2').value=v.bn;$('sc').value=v.sc}
 var w=load('bl_webinar',null);if(w){$('wt').value=w.t;$('wd').value=w.d;$('wl').value=w.l}
 drawIvr();drawRegs();
 document.addEventListener('branleash-lang',function(){drawIvr();drawRegs()});
 
-</script><script src="/branleash-one.js?v=bai37"></script><script src="/pro.js?v=bai37"></script><script src="/sidebar-fix.js?v=bai37" defer></script></body></html>
+</script><script src="/branleash-one.js?v=bai38"></script><script src="/pro.js?v=bai38"></script><script src="/sidebar-fix.js?v=bai38" defer></script></body></html>

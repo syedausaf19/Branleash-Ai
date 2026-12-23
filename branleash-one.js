@@ -4,6 +4,9 @@
    No password or token is ever put in a link. */
 (function () {
 "use strict";
+/* v38: Roman Urdu is a command language only, never an interface language.
+   A stored roman-ur interface choice migrates to Urdu script. */
+try{if(localStorage.getItem("branleash_lang")==="roman-ur")localStorage.setItem("branleash_lang","ur")}catch(e){}
 (function(){try{if(!/integrations\.html$/i.test(location.pathname))return;var ok=false;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-.*-auth-token$/.test(k)&&(localStorage.getItem(k)||"").indexOf("access_token")>-1){ok=true;break;}}if(!ok){document.documentElement.style.visibility="hidden";location.replace("/login.html?next=/integrations.html");}}catch(e){}})();
 /* v12: subscription operate-gate. v10: dark theme every page — same key ai.html uses (branleash_ai_theme),
    system preference when nothing saved. */
@@ -257,7 +260,85 @@ function blTimeout(promise, ms){
   return Promise.race([promise, new Promise(function(_,rej){
     setTimeout(function(){rej(new Error("timeout"))}, ms); })]);
 }
+
+/* v38 Ask AI formulas: plain-language maths answered locally, instantly,
+   before any plan routing or network call. Roman Urdu command -> Roman
+   Urdu reply; Urdu script -> Urdu reply; interface language unchanged. */
+function formulaAnswer(prompt, lang){
+  var raw=String(prompt||""); var t=" "+raw.toLowerCase().replace(/,/g,"")+" ";
+  var roman=lang==="roman-ur"||/ (banao|karo|kitna|kitne|kitnay|hoga|chahiye|mujhe|mera|meri|batao|dikhao) /.test(t);
+  var urdu=lang==="ur"||/[ٹڈڑےھں]/.test(raw);
+  function num(x){return parseFloat(String(x).replace(/[^0-9.]/g,""))}
+  function fmt(n){return (Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})}
+  function money(n){return "$"+fmt(n)}
+  function out(en,ur,ro){return urdu?ur:(roman?ro:en)}
+  var m;
+  /* discount: 200 par 15% discount / 15% off 200 */
+  m=t.match(/(\d+(?:\.\d+)?)\s*%\s*(?:discount|off|chhoot)/)&&t.match(/(\d+(?:\.\d+)?)/g);
+  if(/discount|%\s*off|chhoot/.test(t)){var ns=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    var pct=(t.match(/(\d+(?:\.\d+)?)\s*%/)||[])[1];
+    if(pct&&ns.length>=2){var price=ns.filter(function(n){return n!==Number(pct)})[0]||ns[0];
+      var off=price*Number(pct)/100,fin=price-off;
+      return out("**Discount:** "+fmt(pct)+"% of "+money(price)+" = "+money(off)+"\n**Final price:** "+money(price)+" − "+money(off)+" = **"+money(fin)+"**",
+        "**رعایت:** "+money(price)+" کا "+fmt(pct)+"% = "+money(off)+"\n**آخری قیمت:** "+money(price)+" − "+money(off)+" = **"+money(fin)+"**",
+        "**Discount:** "+money(price)+" ka "+fmt(pct)+"% = "+money(off)+"\n**Final price:** "+money(price)+" − "+money(off)+" = **"+money(fin)+"**");}}
+  /* conversion: 45 orders out of 1000 clicks */
+  m=t.match(/(\d+(?:\.\d+)?)\s*(?:conversions?|orders?|leads?|sales?|signups?)?\s*(?:out of|from|of|\/)\s*(\d+(?:\.\d+)?)\s*(?:clicks?|visits?|views?|people|customers?)/);
+  if(m||/conversion/.test(t)){var ns2=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    if(ns2.length>=2&&ns2[1]>0){var rate=ns2[0]/ns2[1]*100;
+      return out("**Conversion rate:** "+fmt(ns2[0])+" ÷ "+fmt(ns2[1])+" × 100 = **"+fmt(rate)+"%**",
+        "**تبدیلی کی شرح:** "+fmt(ns2[0])+" ÷ "+fmt(ns2[1])+" × 100 = **"+fmt(rate)+"%**",
+        "**Conversion rate:** "+fmt(ns2[0])+" ÷ "+fmt(ns2[1])+" × 100 = **"+fmt(rate)+"%**");}}
+  /* ROI: revenue/sales R, cost/spend C */
+  if(/\broi\b|return on/.test(t)){var ns3=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    if(ns3.length>=2){var rev=Math.max(ns3[0],ns3[1]),cost=Math.min(ns3[0],ns3[1]);
+      if(cost>0){var roi=(rev-cost)/cost*100;
+      return out("**ROI:** ("+money(rev)+" − "+money(cost)+") ÷ "+money(cost)+" × 100 = **"+fmt(roi)+"%**\nProfit: **"+money(rev-cost)+"**",
+        "**ROI:** ("+money(rev)+" − "+money(cost)+") ÷ "+money(cost)+" × 100 = **"+fmt(roi)+"%**\nمنافع: **"+money(rev-cost)+"**",
+        "**ROI:** ("+money(rev)+" − "+money(cost)+") ÷ "+money(cost)+" × 100 = **"+fmt(roi)+"%**\nProfit: **"+money(rev-cost)+"**");}}}
+  /* cost per lead/order */
+  if(/cost per|per lead|per order|per customer/.test(t)){var ns4=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    if(ns4.length>=2&&ns4[1]>0){var cpl=ns4[0]/ns4[1];
+      return out("**Cost per result:** "+money(ns4[0])+" ÷ "+fmt(ns4[1])+" = **"+money(cpl)+"**",
+        "**فی نتیجہ لاگت:** "+money(ns4[0])+" ÷ "+fmt(ns4[1])+" = **"+money(cpl)+"**",
+        "**Cost per result:** "+money(ns4[0])+" ÷ "+fmt(ns4[1])+" = **"+money(cpl)+"**");}}
+  /* messages/contacts x rate */
+  m=t.match(/(\d+(?:\.\d+)?)\s*(?:whatsapp\s*)?(?:messages?|contacts?|customers?|people|recipients?|sms|emails?)[^0-9$]*\$?\s*(\d+(?:\.\d+)?)/);
+  if(m&&(parseFloat(m[2])<10||/rate|per|at|\$/.test(t))){var total=Number(m[1])*Number(m[2]);
+    return out("**Calculation:** "+fmt(m[1])+" × "+money(m[2])+" = **"+money(total)+"**\nThis is an estimate. The exact total, wallet balance and wallet-after are shown for your approval before anything is sent or charged.",
+      "**حساب:** "+fmt(m[1])+" × "+money(m[2])+" = **"+money(total)+"**\nیہ اندازہ ہے۔ اصل کل رقم، والیٹ بیلنس اور بعد کا بیلنس بھیجنے یا کٹوتی سے پہلے آپ کی منظوری کے لیے دکھایا جاتا ہے۔",
+      "**Hisaab:** "+fmt(m[1])+" × "+money(m[2])+" = **"+money(total)+"**\nYe estimate hai. Exact total, wallet balance aur wallet-after approval se pehle dikhaya jata hai — approval ke baghair kuch send ya charge nahi hota.");}
+  /* percent of */
+  m=t.match(/(\d+(?:\.\d+)?)\s*(?:%|percent|فیصد)\s*(?:of|ka|ki|کا|کی)?\s*\$?\s*(\d+(?:\.\d+)?)/);
+  if(m){var v=Number(m[1])/100*Number(m[2]);
+    return out("**"+fmt(m[1])+"% of "+fmt(m[2])+"** = "+fmt(m[2])+" × "+fmt(m[1])+" ÷ 100 = **"+fmt(v)+"**",
+      "**"+fmt(m[2])+" کا "+fmt(m[1])+"%** = "+fmt(m[2])+" × "+fmt(m[1])+" ÷ 100 = **"+fmt(v)+"**",
+      "**"+fmt(m[2])+" ka "+fmt(m[1])+"%** = "+fmt(m[2])+" × "+fmt(m[1])+" ÷ 100 = **"+fmt(v)+"**");}
+  /* growth from A to B */
+  m=t.match(/(?:growth|increase|barh|بڑھ)[^0-9]*(\d+(?:\.\d+)?)[^0-9]+(?:to|se|سے)?\s*(\d+(?:\.\d+)?)/)||t.match(/(\d+(?:\.\d+)?)\s*(?:se|from)\s*(\d+(?:\.\d+)?)\s*(?:growth|increase|barh)/);
+  if(m&&Number(m[1])>0){var g=(Number(m[2])-Number(m[1]))/Number(m[1])*100;
+    return out("**Growth:** ("+fmt(m[2])+" − "+fmt(m[1])+") ÷ "+fmt(m[1])+" × 100 = **"+fmt(g)+"%**",
+      "**اضافہ:** ("+fmt(m[2])+" − "+fmt(m[1])+") ÷ "+fmt(m[1])+" × 100 = **"+fmt(g)+"%**",
+      "**Growth:** ("+fmt(m[2])+" − "+fmt(m[1])+") ÷ "+fmt(m[1])+" × 100 = **"+fmt(g)+"%**");}
+  /* average / sum of a list */
+  if(/average|mean|ausat|اوسط/.test(t)){var ns5=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    if(ns5.length>=2){var av=ns5.reduce(function(a,b){return a+b},0)/ns5.length;
+      return out("**Average:** ("+ns5.map(fmt).join(" + ")+") ÷ "+ns5.length+" = **"+fmt(av)+"**",
+        "**اوسط:** ("+ns5.map(fmt).join(" + ")+") ÷ "+ns5.length+" = **"+fmt(av)+"**",
+        "**Average:** ("+ns5.map(fmt).join(" + ")+") ÷ "+ns5.length+" = **"+fmt(av)+"**");}}
+  /* safe arithmetic: 250*4+100, 900 divided by 3 */
+  var expr=t.replace(/plus|jama/g,"+").replace(/minus|manfi/g,"-").replace(/times|multiplied by|guna/g,"*")
+    .replace(/divided by|divide|taqseem/g,"/").replace(/[x×]/g,"*").replace(/÷/g,"/")
+    .replace(/[^0-9+\-*/(). ]/g," ").replace(/\s+/g," ").trim();
+  if(/^[\d.+\-*/() ]+$/.test(expr)&&/\d\s*[-+*/]\s*\d/.test(expr)){
+    try{var val=Function('"use strict";return('+expr+')')();
+      if(typeof val==="number"&&isFinite(val))
+        return out("**"+expr+" = "+fmt(val)+"**","**"+expr+" = "+fmt(val)+"**","**"+expr+" = "+fmt(val)+"**");
+    }catch(e){}}
+  return null;
+}
 function localAnswer(prompt, lang){
+  var fx=formulaAnswer(prompt,lang); if(fx) return fx;
   var t=" "+String(prompt||"").toLowerCase().replace(/[^a-z0-9 ]/g," ")+" ";
   var roman = lang==="roman-ur" || / (bhai|kya|kitnay|kitne|tum|aap|hai|hain|batao) /.test(t);
   function pick(en,ur){ return roman?ur:en; }
@@ -843,6 +924,22 @@ Object.assign(BL_I18N.ur,{
  trust_r4:"لاک سافٹ ویئر کے پیڈ فیچرز لاک رہتے ہیں؛ انٹیگریشن سبسکرپشن نہیں کھولتی۔",
  trust_r5:"منسلک نہیں = جلد آ رہا ہے۔ ہم کبھی جعلی منسلک نہیں دکھاتے۔",
  int_open_soft:"میرے سافٹ ویئر کھولیں",int_read_guide:"رہنما پڑھیں"});
+/* v38 functional labels — all 15 interface languages */
+if(BL_I18N["en"])Object.assign(BL_I18N["en"],{"v38_subscribe": "🔒 Subscribe to unlock", "v38_open_free": "Open free services", "v38_open": "Open", "v38_copy_draft": "Copy draft", "v38_download_report": "Download report", "v38_work_reports": "Work & Reports", "v38_local_saved": "✅ Draft + report saved on this device", "v38_hub": "Hub", "v38_checking": "Checking status…", "v38_status_unknown": "Status unknown — refresh", "v38_no_key": "Generate a key first, then copy it.", "v38_photo_big": "Photo is larger than 2 MB.", "v38_file_big": "Text file is larger than 300 KB.", "v38_fill_both": "Fill both boxes first.", "v38_no_regs": "No registrations yet — add one first.", "v38_dl_script": "Download script", "v38_dl_plan": "Download plan"});
+if(BL_I18N["ur"])Object.assign(BL_I18N["ur"],{"v38_subscribe": "🔒 کھولنے کے لیے سبسکرائب کریں", "v38_open_free": "مفت خدمات کھولیں", "v38_open": "کھولیں", "v38_copy_draft": "مسودہ کاپی کریں", "v38_download_report": "رپورٹ ڈاؤن لوڈ کریں", "v38_work_reports": "کام اور رپورٹس", "v38_local_saved": "✅ مسودہ + رپورٹ اس ڈیوائس پر محفوظ ہے", "v38_hub": "Hub", "v38_checking": "حالت جانچی جا رہی ہے…", "v38_status_unknown": "حالت معلوم نہیں — تازہ کریں", "v38_no_key": "پہلے کی بنائیں، پھر کاپی کریں۔", "v38_photo_big": "تصویر 2 MB سے بڑی ہے۔", "v38_file_big": "متن فائل 300 KB سے بڑی ہے۔", "v38_fill_both": "پہلے دونوں خانے بھریں۔", "v38_no_regs": "ابھی کوئی رجسٹریشن نہیں — پہلے ایک شامل کریں۔", "v38_dl_script": "اسکرپٹ ڈاؤن لوڈ کریں", "v38_dl_plan": "منصوبہ ڈاؤن لوڈ کریں"});
+if(BL_I18N["ar"])Object.assign(BL_I18N["ar"],{"v38_subscribe": "🔒 اشترك لفتح الميزات", "v38_open_free": "فتح الخدمات المجانية", "v38_open": "فتح", "v38_copy_draft": "نسخ المسودة", "v38_download_report": "تنزيل التقرير", "v38_work_reports": "العمل والتقارير", "v38_local_saved": "✅ تم حفظ المسودة + التقرير على هذا الجهاز", "v38_hub": "Hub", "v38_checking": "جارٍ التحقق من الحالة…", "v38_status_unknown": "الحالة غير معروفة — حدّث", "v38_no_key": "أنشئ مفتاحًا أولًا ثم انسخه.", "v38_photo_big": "الصورة أكبر من 2 MB.", "v38_file_big": "الملف النصي أكبر من 300 KB.", "v38_fill_both": "املأ المربعين أولًا.", "v38_no_regs": "لا تسجيلات بعد — أضف واحدًا أولًا.", "v38_dl_script": "تنزيل النص", "v38_dl_plan": "تنزيل الخطة"});
+if(BL_I18N["fa"])Object.assign(BL_I18N["fa"],{"v38_subscribe": "🔒 برای باز کردن اشتراک بگیرید", "v38_open_free": "باز کردن خدمات رایگان", "v38_open": "باز کردن", "v38_copy_draft": "کپی پیش‌نویس", "v38_download_report": "دانلود گزارش", "v38_work_reports": "کار و گزارش‌ها", "v38_local_saved": "✅ پیش‌نویس + گزارش روی این دستگاه ذخیره شد", "v38_hub": "Hub", "v38_checking": "در حال بررسی وضعیت…", "v38_status_unknown": "وضعیت نامشخص — تازه‌سازی کنید", "v38_no_key": "نخست کلید بسازید، سپس کپی کنید.", "v38_photo_big": "عکس بزرگ‌تر از 2 MB است.", "v38_file_big": "فایل متنی بزرگ‌تر از 300 KB است.", "v38_fill_both": "نخست هر دو کادر را پر کنید.", "v38_no_regs": "هنوز ثبتی نیست — نخست یکی اضافه کنید.", "v38_dl_script": "دانلود متن", "v38_dl_plan": "دانلود برنامه"});
+if(BL_I18N["hi"])Object.assign(BL_I18N["hi"],{"v38_subscribe": "🔒 अनलॉक करने के लिए सदस्यता लें", "v38_open_free": "मुफ़्त सेवाएँ खोलें", "v38_open": "खोलें", "v38_copy_draft": "ड्राफ़्ट कॉपी करें", "v38_download_report": "रिपोर्ट डाउनलोड करें", "v38_work_reports": "कार्य और रिपोर्ट", "v38_local_saved": "✅ ड्राफ़्ट + रिपोर्ट इस डिवाइस पर सहेजा गया", "v38_hub": "Hub", "v38_checking": "स्थिति जाँच रहे हैं…", "v38_status_unknown": "स्थिति अज्ञात — ताज़ा करें", "v38_no_key": "पहले कुंजी बनाएँ, फिर कॉपी करें।", "v38_photo_big": "फ़ोटो 2 MB से बड़ी है।", "v38_file_big": "टेक्स्ट फ़ाइल 300 KB से बड़ी है।", "v38_fill_both": "पहले दोनों बॉक्स भरें।", "v38_no_regs": "अभी कोई पंजीकरण नहीं — पहले एक जोड़ें।", "v38_dl_script": "स्क्रिप्ट डाउनलोड करें", "v38_dl_plan": "योजना डाउनलोड करें"});
+if(BL_I18N["bn"])Object.assign(BL_I18N["bn"],{"v38_subscribe": "🔒 আনলক করতে সাবস্ক্রাইব করুন", "v38_open_free": "বিনামূল্যের সেবা খুলুন", "v38_open": "খুলুন", "v38_copy_draft": "খসড়া কপি করুন", "v38_download_report": "রিপোর্ট ডাউনলোড করুন", "v38_work_reports": "কাজ ও রিপোর্ট", "v38_local_saved": "✅ খসড়া + রিপোর্ট এই ডিভাইসে সংরক্ষিত", "v38_hub": "Hub", "v38_checking": "অবস্থা যাচাই হচ্ছে…", "v38_status_unknown": "অবস্থা অজানা — রিফ্রেশ করুন", "v38_no_key": "আগে কী তৈরি করুন, তারপর কপি করুন।", "v38_photo_big": "ছবি 2 MB-এর চেয়ে বড়।", "v38_file_big": "টেক্সট ফাইল 300 KB-এর চেয়ে বড়।", "v38_fill_both": "আগে দুটি বাক্স পূরণ করুন।", "v38_no_regs": "এখনো কোনো নিবন্ধন নেই — আগে একটি যোগ করুন।", "v38_dl_script": "স্ক্রিপ্ট ডাউনলোড করুন", "v38_dl_plan": "পরিকল্পনা ডাউনলোড করুন"});
+if(BL_I18N["es"])Object.assign(BL_I18N["es"],{"v38_subscribe": "🔒 Suscríbete para desbloquear", "v38_open_free": "Abrir servicios gratuitos", "v38_open": "Abrir", "v38_copy_draft": "Copiar borrador", "v38_download_report": "Descargar informe", "v38_work_reports": "Trabajo e informes", "v38_local_saved": "✅ Borrador + informe guardados en este dispositivo", "v38_hub": "Hub", "v38_checking": "Comprobando estado…", "v38_status_unknown": "Estado desconocido — actualiza", "v38_no_key": "Genera una clave primero y luego cópiala.", "v38_photo_big": "La foto supera 2 MB.", "v38_file_big": "El archivo de texto supera 300 KB.", "v38_fill_both": "Completa primero ambos campos.", "v38_no_regs": "Aún no hay registros: añade uno primero.", "v38_dl_script": "Descargar guion", "v38_dl_plan": "Descargar plan"});
+if(BL_I18N["fr"])Object.assign(BL_I18N["fr"],{"v38_subscribe": "🔒 Abonnez-vous pour débloquer", "v38_open_free": "Ouvrir les services gratuits", "v38_open": "Ouvrir", "v38_copy_draft": "Copier le brouillon", "v38_download_report": "Télécharger le rapport", "v38_work_reports": "Travail et rapports", "v38_local_saved": "✅ Brouillon + rapport enregistrés sur cet appareil", "v38_hub": "Hub", "v38_checking": "Vérification de l'état…", "v38_status_unknown": "État inconnu — actualisez", "v38_no_key": "Générez d'abord une clé, puis copiez-la.", "v38_photo_big": "La photo dépasse 2 Mo.", "v38_file_big": "Le fichier texte dépasse 300 Ko.", "v38_fill_both": "Remplissez d'abord les deux champs.", "v38_no_regs": "Aucune inscription — ajoutez-en une d'abord.", "v38_dl_script": "Télécharger le script", "v38_dl_plan": "Télécharger le plan"});
+if(BL_I18N["pt"])Object.assign(BL_I18N["pt"],{"v38_subscribe": "🔒 Assine para desbloquear", "v38_open_free": "Abrir serviços gratuitos", "v38_open": "Abrir", "v38_copy_draft": "Copiar rascunho", "v38_download_report": "Baixar relatório", "v38_work_reports": "Trabalho e relatórios", "v38_local_saved": "✅ Rascunho + relatório salvos neste dispositivo", "v38_hub": "Hub", "v38_checking": "Verificando status…", "v38_status_unknown": "Status desconhecido — atualize", "v38_no_key": "Gere uma chave primeiro e depois copie.", "v38_photo_big": "A foto é maior que 2 MB.", "v38_file_big": "O arquivo de texto é maior que 300 KB.", "v38_fill_both": "Preencha os dois campos primeiro.", "v38_no_regs": "Ainda sem registros — adicione um primeiro.", "v38_dl_script": "Baixar roteiro", "v38_dl_plan": "Baixar plano"});
+if(BL_I18N["tr"])Object.assign(BL_I18N["tr"],{"v38_subscribe": "🔒 Kilidi açmak için abone olun", "v38_open_free": "Ücretsiz hizmetleri aç", "v38_open": "Aç", "v38_copy_draft": "Taslağı kopyala", "v38_download_report": "Raporu indir", "v38_work_reports": "İş ve Raporlar", "v38_local_saved": "✅ Taslak + rapor bu cihaza kaydedildi", "v38_hub": "Hub", "v38_checking": "Durum denetleniyor…", "v38_status_unknown": "Durum bilinmiyor — yenileyin", "v38_no_key": "Önce anahtar oluşturun, sonra kopyalayın.", "v38_photo_big": "Fotoğraf 2 MB'den büyük.", "v38_file_big": "Metin dosyası 300 KB'den büyük.", "v38_fill_both": "Önce iki kutuyu da doldurun.", "v38_no_regs": "Henüz kayıt yok — önce bir tane ekleyin.", "v38_dl_script": "Metni indir", "v38_dl_plan": "Planı indir"});
+if(BL_I18N["id"])Object.assign(BL_I18N["id"],{"v38_subscribe": "🔒 Berlangganan untuk membuka", "v38_open_free": "Buka layanan gratis", "v38_open": "Buka", "v38_copy_draft": "Salin draf", "v38_download_report": "Unduh laporan", "v38_work_reports": "Pekerjaan & Laporan", "v38_local_saved": "✅ Draf + laporan tersimpan di perangkat ini", "v38_hub": "Hub", "v38_checking": "Memeriksa status…", "v38_status_unknown": "Status tidak diketahui — segarkan", "v38_no_key": "Buat kunci dulu, lalu salin.", "v38_photo_big": "Foto lebih besar dari 2 MB.", "v38_file_big": "Berkas teks lebih besar dari 300 KB.", "v38_fill_both": "Isi kedua kotak dulu.", "v38_no_regs": "Belum ada pendaftaran — tambahkan satu dulu.", "v38_dl_script": "Unduh skrip", "v38_dl_plan": "Unduh rencana"});
+if(BL_I18N["zh"])Object.assign(BL_I18N["zh"],{"v38_subscribe": "🔒 订阅以解锁", "v38_open_free": "打开免费服务", "v38_open": "打开", "v38_copy_draft": "复制草稿", "v38_download_report": "下载报告", "v38_work_reports": "工作与报告", "v38_local_saved": "✅ 草稿 + 报告已保存在此设备上", "v38_hub": "Hub", "v38_checking": "正在检查状态…", "v38_status_unknown": "状态未知 — 请刷新", "v38_no_key": "请先生成密钥，再复制。", "v38_photo_big": "照片大于 2 MB。", "v38_file_big": "文本文件大于 300 KB。", "v38_fill_both": "请先填写两个框。", "v38_no_regs": "暂无报名 — 请先添加一个。", "v38_dl_script": "下载脚本", "v38_dl_plan": "下载计划"});
+if(BL_I18N["ru"])Object.assign(BL_I18N["ru"],{"v38_subscribe": "🔒 Подпишитесь, чтобы открыть", "v38_open_free": "Открыть бесплатные услуги", "v38_open": "Открыть", "v38_copy_draft": "Копировать черновик", "v38_download_report": "Скачать отчёт", "v38_work_reports": "Работа и отчёты", "v38_local_saved": "✅ Черновик + отчёт сохранены на этом устройстве", "v38_hub": "Hub", "v38_checking": "Проверка статуса…", "v38_status_unknown": "Статус неизвестен — обновите", "v38_no_key": "Сначала создайте ключ, затем скопируйте.", "v38_photo_big": "Фото больше 2 МБ.", "v38_file_big": "Текстовый файл больше 300 КБ.", "v38_fill_both": "Сначала заполните оба поля.", "v38_no_regs": "Регистраций пока нет — сначала добавьте одну.", "v38_dl_script": "Скачать сценарий", "v38_dl_plan": "Скачать план"});
+if(BL_I18N["de"])Object.assign(BL_I18N["de"],{"v38_subscribe": "🔒 Zum Entsperren abonnieren", "v38_open_free": "Kostenlose Dienste öffnen", "v38_open": "Öffnen", "v38_copy_draft": "Entwurf kopieren", "v38_download_report": "Bericht herunterladen", "v38_work_reports": "Arbeit & Berichte", "v38_local_saved": "✅ Entwurf + Bericht auf diesem Gerät gespeichert", "v38_hub": "Hub", "v38_checking": "Status wird geprüft…", "v38_status_unknown": "Status unbekannt — aktualisieren", "v38_no_key": "Zuerst einen Schlüssel erstellen, dann kopieren.", "v38_photo_big": "Das Foto ist größer als 2 MB.", "v38_file_big": "Die Textdatei ist größer als 300 KB.", "v38_fill_both": "Bitte zuerst beide Felder ausfüllen.", "v38_no_regs": "Noch keine Anmeldungen — zuerst eine hinzufügen.", "v38_dl_script": "Skript herunterladen", "v38_dl_plan": "Plan herunterladen"});
+if(BL_I18N["ja"])Object.assign(BL_I18N["ja"],{"v38_subscribe": "🔒 ロック解除するには登録", "v38_open_free": "無料サービスを開く", "v38_open": "開く", "v38_copy_draft": "下書きをコピー", "v38_download_report": "レポートをダウンロード", "v38_work_reports": "作業とレポート", "v38_local_saved": "✅ 下書き + レポートをこの端末に保存しました", "v38_hub": "Hub", "v38_checking": "状態を確認中…", "v38_status_unknown": "状態不明 — 更新してください", "v38_no_key": "先にキーを生成してからコピーしてください。", "v38_photo_big": "写真が2 MBを超えています。", "v38_file_big": "テキストファイルが300 KBを超えています。", "v38_fill_both": "まず両方の欄に入力してください。", "v38_no_regs": "登録はまだありません — まず1件追加してください。", "v38_dl_script": "スクリプトをダウンロード", "v38_dl_plan": "プランをダウンロード"});
 function blT(key){var code="en";try{code=localStorage.getItem("branleash_lang")||"en"}catch(e){}
   var d=BL_I18N[code]||BL_I18N.en; return d[key]||BL_I18N.en[key]||key;}
 function blApplyI18n(){
@@ -950,7 +1047,7 @@ else blTopActions();
 window.BranleashOne = { sbUrl:SB_URL, sbKey:SB_KEY, apps:APPS, appUrl:appUrl, hubLinks:HUB_LINKS, client:client, session:session,
   businessId:businessId, access:access, route:route, plan:plan, detectLang:detectLang,
   langs:LANGS, kbEn:KB_EN, knowledgeSummary:knowledgeSummary, saveCommand:saveCommand,
-  askAI:askAI, localAnswer:localAnswer, install:install, t:blT, applyI18n:blApplyI18n };
+  askAI:askAI, localAnswer:localAnswer, formulaAnswer:formulaAnswer, install:install, t:blT, applyI18n:blApplyI18n };
 })();
 
 /* v36: voice-webinar link sidebar rail me hai; purana injector ai.html ke

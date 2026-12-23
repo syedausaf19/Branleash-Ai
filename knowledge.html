@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai37"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai38"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
@@ -23,8 +23,8 @@
 <p class="muted" id="count"></p><div id="list"></div></section>
 </main>
 <footer class="footer"><span data-i18n="know_footer">Branleash AI by HiFive Matrix · Sending / spending always needs your approval</span></footer>
-<script src="/branleash-knowledge.js?v=bai37"></script>
-<script src="/branleash-one.js?v=bai37"></script>
+<script src="/branleash-knowledge.js?v=bai38"></script>
+<script src="/branleash-one.js?v=bai38"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -32,24 +32,24 @@ var accessCache=null;
 function render(q){
  q=(q||"").toLowerCase();var html="",n=0;
  var lang="en";try{lang=localStorage.getItem("branleash_lang")||"en"}catch(e){}
- var ur=lang==="ur",roman=lang==="roman-ur";
+ var ur=lang==="ur",roman=false;
  Object.keys(BranleashKB.apps).forEach(function(app){
   var a=BranleashOne.apps[app],k=BranleashKB.apps[app];
   var intents=BranleashKB.intents.filter(function(it){return it[0]===app&&(!q||(it[2]+" "+it[4]).toLowerCase().indexOf(q)>-1)});
   var pages=BranleashKB.pages[app].filter(function(p){return !q||p[1].toLowerCase().indexOf(q)>-1});
   if(q&&!intents.length&&!pages.length)return;
   n+=pages.length;
-  var ke=ur?(BranleashKB.appsUr[app]||k):(!roman&&BranleashKB.appsEn&&BranleashKB.appsEn[app])||k;
+  var ke=ur?(BranleashKB.appsUr[app]||k):(BranleashKB.appsEn&&BranleashKB.appsEn[app])||k;
   var full=ur?(BranleashKB.appsUr[app].full):k.full;
-  html+="<h2>"+a.icon+" "+app+" — "+esc(full)+"</h2><p class='muted'>"+esc(ke.does)+"<br><b>"+(ur?"سچ:":roman?"Sach:":"Honest:")+"</b> "+esc(ke.honest)+"</p>";
+  html+="<h2>"+a.icon+" "+app+" — "+esc(full)+"</h2><p class='muted'>"+esc(ke.does)+"<br><b>"+(ur?"سچ:":"Honest:")+"</b> "+esc(ke.honest)+"</p>";
   if(intents.length)html+="<p>"+intents.map(function(it){
     var title=it[2];
     if(ur){ title=/scoring/i.test(it[2])?"لیڈ اسکورنگ / گرم لیڈز":(BranleashKB.intentUr[app+"/"+it[1]]||title); }
-    else if(!roman){ if(/scoring/i.test(it[2])) title="Lead scoring / hot leads";
+    else { if(/scoring/i.test(it[2])) title="Lead scoring / hot leads";
       else if(BranleashOne.kbEn&&BranleashOne.kbEn[app+"/"+it[1]]) title=BranleashOne.kbEn[app+"/"+it[1]][0]; }
     var locked=accessCache&&accessCache.signedIn&&!accessCache.apps[app];
     var gate=it[3]==="send"?"📨":it[3]==="spend"?"💳":it[3]==="publish"?"🚀":it[3]==="draft"?"✏️":"✅";
-    var href=(it[1]==="integrations.html"||it[1]==="login.html")?"/"+it[1]:BranleashOne.appUrl(app,it[1]); /* Integrations + Sign In hamesha Branleash AI ke andar */
+    var href="/ai.html?command="+encodeURIComponent(title+" in "+app);
     return "<a class='chip' style='display:inline-block;margin:3px;text-decoration:none' href='"+(locked?"/subscription.html":href)+"'>"+(locked?"🔒 ":"")+gate+" "+esc(title)+"</a>"}).join("")+"</p>";
   html+="<p class='muted'>"+pages.map(function(p){
     var label=ur?(BranleashKB.pageUr[p[1]]||p[1]):p[1];
@@ -60,6 +60,6 @@ function render(q){
  var ic=BranleashKB.intents.filter(function(it){return !q||(it[2]+" "+it[4]).toLowerCase().indexOf(q)>-1}).length;
  $("count").textContent=ur?(n+" صفحات · "+ic+" کمانڈ فیچرز · 5 سافٹ ویئر"):(n+" pages · "+ic+" command features · 5 software");
 }
-render("");$("q").addEventListener("input",function(){render(this.value)});
+render("");BranleashOne.access().then(function(a){accessCache=a;render($("q").value)}).catch(function(){});$("q").addEventListener("input",function(){render(this.value)});
 document.addEventListener("branleash-lang",function(){render($("q").value)});
-</script><script src="/pro.js?v=bai37"></script><script src="/branleash-top5.js?v=bai37"></script><script src="/sidebar-fix.js?v=bai37" defer></script></body></html>
+</script><script src="/pro.js?v=bai38"></script><script src="/branleash-top5.js?v=bai38"></script><script src="/sidebar-fix.js?v=bai38" defer></script></body></html>

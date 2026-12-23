@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=bai37"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=bai38"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
@@ -28,17 +28,20 @@
 <p><a class="btn" href="/subscription.html" data-i18n="home_sub_btn">One subscription — all five software</a></p></section>
 </main>
 <footer class="footer">Branleash AI by HiFive Matrix</footer>
-<script src="/branleash-one.js?v=bai37"></script>
+<script src="/branleash-one.js?v=bai38"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function render(acc){
  var g=$("apps");g.innerHTML="";
  Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
   var open=acc.apps[k];
-  var el=document.createElement("a");el.className="card";el.href=BranleashOne.appUrl(k);
+  var el=document.createElement("div");el.className="card";
   el.innerHTML="<span class='ic'>"+a.icon+"</span><b>"+a.name+"</b><span>"+a.full+"</span>"+
    (open?"<span class='badge'>"+BranleashOne.t("subscribed_open")+"</span>":"<span class='badge free'>"+BranleashOne.t("free_open")+"</span><span class='badge lock'>"+BranleashOne.t("paid_locked")+"</span>")+
-   "<span>"+a.free.join(" · ")+"</span>";
+   "<span>"+a.free.join(" · ")+"</span>"+
+   "<span style='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px'>"+
+   "<a class='btn ghost' href='"+BranleashOne.appUrl(k)+"'>"+BranleashOne.t(open?"v38_open":"v38_open_free")+" ↗</a>"+
+   (open?"":"<a class='btn' href='/subscription.html'>"+BranleashOne.t("v38_subscribe")+"</a>")+"</span>";
   g.appendChild(el);});
  var ai=document.createElement("a");ai.className="card";ai.href="/ai.html";
  ai.innerHTML="<span class='ic'>✨</span><b>Branleash AI</b><span>"+BranleashOne.t("ai_card_sub")+"</span><span class='badge'>"+BranleashOne.t("always_here")+"</span>";
@@ -57,4 +60,4 @@ BranleashOne.access().then(render).catch(function(){});
 BranleashOne.session().then(function(s){if(s){$("hello").removeAttribute("data-i18n");$("hello").textContent=BranleashOne.t("welcome_back");}});
 document.addEventListener("branleash-lang",function(){if(window.__lastAcc)render(window.__lastAcc);
  if(!$("hello").hasAttribute("data-i18n"))$("hello").textContent=BranleashOne.t("welcome_back");});
-</script><script src="/pro.js?v=bai37"></script><script src="/branleash-top5.js?v=bai37"></script><script src="/sidebar-fix.js?v=bai37" defer></script></body></html>
+</script><script src="/pro.js?v=bai38"></script><script src="/branleash-top5.js?v=bai38"></script><script src="/sidebar-fix.js?v=bai38" defer></script></body></html>

@@ -325,14 +325,14 @@ html[dir="rtl"] .nav,html[dir="rtl"] .profile,html[dir="rtl"] .conv{text-align:r
 </aside>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
-<script src="/branleash-knowledge.js?v=bai37"></script>
-<script src="/branleash-one.js?v=bai37"></script>
+<script src="/branleash-knowledge.js?v=bai38"></script>
+<script src="/branleash-one.js?v=bai38"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
 function T(k){return BranleashOne.t(k)}
-function curLang(){return localStorage.getItem("branleash_lang")||"en"}
-function pickP(o){var l=curLang();if(l==="roman-ur")return o.prompt||o.p;if(l==="ur"&&o.pUr)return o.pUr;return o.promptEn||o.pEn||o.prompt||o.p}
+function curLang(){var l=localStorage.getItem("branleash_lang")||"en";return BranleashOne.langs.some(function(x){return x.code===l})?l:"en"}
+function pickP(o){var l=curLang();if(l==="ur"&&o.pUr)return o.pUr;return o.promptEn||o.pEn||o.prompt||o.p}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var toastTimer=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
@@ -369,7 +369,7 @@ function renderTarget(){
  if(!targetApp){c.className="targetchip";c.innerHTML="";return}
  var a=BranleashOne.apps[targetApp];
  c.className="targetchip show";
- c.innerHTML=a.icon+" "+esc(targetApp)+' <button type="button" aria-label="Clear software" title="Auto par wapas">✕</button>';
+ c.innerHTML=a.icon+" "+esc(targetApp)+' <button type="button" aria-label="Clear software" title="Auto">✕</button>';
  c.querySelector("button").onclick=function(){targetApp="";renderTarget()};
 }
 var TOOLS=[
@@ -382,7 +382,7 @@ var TOOLS=[
  {icon:"🤝",nameK:"tool_leads",descK:"tool_leads_d",prompt:"Hot leads kis ko call karun? Pipeline forecast dikhao",promptEn:"Which hot leads should I call? Show pipeline forecast",pUr:"کن گرم لیڈز کو کال کروں؟ پائپ لائن پیش گوئی دکھائیں"},
  {icon:"🔬",nameK:"tool_research",descK:"tool_research_d",prompt:"Mere competitors ka analysis karo — gaps kahan hain, hum kaisay behtar hon?",promptEn:"Analyse my competitors — where are the gaps, how can we be better?",pUr:"میرے حریفوں کا تجزیہ کریں — خلا کہاں ہے، ہم کیسے بہتر ہوں؟"},
  {icon:"✍️",nameK:"tool_script",descK:"tool_script_d",prompt:"Meri product ke liye script aur caption likho, Urdu aur English dono me",promptEn:"Write a script and caption for my product, in Urdu and English",pUr:"میری مصنوعات کے لیے اردو اور انگریزی دونوں میں اسکرپٹ اور کیپشن لکھیں"},
- {icon:"🌐",nameK:"tool_search",descK:"tool_search_d",act:"soon"}];
+ {icon:"🌐",nameK:"tool_search",descK:"tool_search_d",promptEn:"Research my market: competitors, prices and gaps — make a plan and report",pUr:"میری مارکیٹ کی تحقیق کریں: حریف، قیمتیں اور خلا — منصوبہ اور رپورٹ بنائیں"}];
 function renderTools(){
  var apps=Object.keys(BranleashOne.apps).map(function(k){var a=BranleashOne.apps[k];
   return '<button type="button" data-app="'+k+'"><span style="font-size:19px">'+a.icon+'</span><span><b>'+k+'</b><small>'+esc(a.full)+'</small></span>'+(targetApp===k?'<span class="tick">✓</span>':'')+"</button>"}).join("");
@@ -392,7 +392,6 @@ function renderTools(){
  $("plusMenu").querySelectorAll("[data-tool]").forEach(function(b){
   b.onclick=function(){var t=TOOLS[+b.getAttribute("data-tool")];closeMenus();
    if(t.act==="attach"){$("fileInput").click();return}
-   if(t.act==="soon"){toast(T("search_soon"));return}
    setInput(pickP(t))};});
  $("plusMenu").querySelectorAll("[data-app]").forEach(function(b){
   b.onclick=function(){var k=b.getAttribute("data-app");
@@ -642,6 +641,23 @@ function planCard(b,plan,prompt,msgRef,fresh){
  var chain=(plan.chain&&plan.chain.length?plan.chain:[plan]).slice();
  var started=!!(msgRef&&(msgRef.approved||msgRef.flowStarted));
  var stepsBox=document.createElement("div");b.appendChild(stepsBox);
+ /* v38 local-first: plan+draft+report exist on this device right away */
+ var localRec=null;
+ if(msgRef&&msgRef.workId)localRec=workRecords().filter(function(x){return x.id===msgRef.workId})[0]||null;
+ if(!localRec){localRec=createWorkRecord(plan,prompt,chain,null);
+  if(msgRef){msgRef.workId=localRec.id;saveChats()}}
+ if(localRec){var lb=document.createElement("div");lb.className="plan";
+  lb.innerHTML="<b>"+esc(T("v38_local_saved"))+"</b><div class='draftbox' style='white-space:pre-wrap;margin:8px 0'>"+esc(localRec.draft)+"</div>";
+  var lr=document.createElement("div");lr.className="row";lr.style.display="flex";lr.style.gap="9px";lr.style.flexWrap="wrap";
+  var cp=document.createElement("button");cp.type="button";cp.className="btn ghost";cp.textContent=T("v38_copy_draft");
+  cp.onclick=function(){var r=workRecords().filter(function(x){return x.id===localRec.id})[0]||localRec;
+   if(navigator.clipboard)navigator.clipboard.writeText(r.draft).then(function(){toast(T("copied"))},function(){toast(T("copy_fail"))});else toast(T("copy_fail"))};
+  var dl=document.createElement("button");dl.type="button";dl.className="btn ghost";dl.textContent=T("v38_download_report");
+  dl.onclick=function(){var r=workRecords().filter(function(x){return x.id===localRec.id})[0]||localRec;
+   downloadText("branleash-work-report.md",reportText(r));toast("⬇ "+T("v38_download_report"))};
+  var wr=document.createElement("button");wr.type="button";wr.className="btn ghost";wr.textContent="📊 "+T("v38_work_reports");
+  wr.onclick=function(){openWork()};
+  lr.appendChild(cp);lr.appendChild(dl);lr.appendChild(wr);lb.appendChild(lr);b.appendChild(lb);}
  var lockNote=document.createElement("div");lockNote.className="plan";lockNote.style.display="none";b.appendChild(lockNote);
  var row2=document.createElement("div");row2.className="row";row2.style.marginTop="14px";
  row2.style.display="flex";row2.style.gap="9px";row2.style.flexWrap="wrap";row2.style.alignItems="center";
@@ -652,8 +668,8 @@ function planCard(b,plan,prompt,msgRef,fresh){
   chain.forEach(function(c,i){
    var p=document.createElement("div");p.className="plan";
    var a=BranleashOne.apps[c.app]||{icon:"⬢"};
-   var lg=curLang(),ttl=lg==="roman-ur"?c.title:(c.titleEn||c.title);
-   var stps=lg==="roman-ur"?(c.steps||[]):lg==="en"?(c.stepsEn||c.steps||[]):
+   var lg=curLang(),ttl=(c.titleEn||c.title);
+   var stps=lg==="en"?(c.stepsEn||c.steps||[]):
      [T("gstep1").replace("{app}",c.app),T("gstep2"),T("gstep3")];
    p.innerHTML='<div class="ph"><span class="stepno">'+(i+1)+"</span>"+a.icon+" "+esc(ttl)+
     ' <span style="color:var(--muted);font-weight:650">· '+esc(c.app)+" · "+esc(T("step"))+" "+(i+1)+"/"+chain.length+"</span></div><ol>"+
@@ -678,12 +694,19 @@ function planCard(b,plan,prompt,msgRef,fresh){
   BranleashOne.saveCommand(runPlan,prompt+(window.BranleashTop5?BranleashTop5.context():""),bill||null).then(function(){
    if(msgRef){msgRef.approved=true;saveChats()}
    flow.textContent="✅ "+T("sent_hub");
-   addTask(runnable.map(function(c){return curLang()==="roman-ur"?c.title:(c.titleEn||c.title)}).join(" → "),T("hub_wait"));
-   createWorkRecord(runPlan,prompt,runnable,bill);
+   addTask(runnable.map(function(c){return c.titleEn||c.title}).join(" → "),T("hub_wait"));
+   if(localRec)updateWorkRecord(localRec.id,{status:"Handed to software Hub — waiting approval",
+     publish:"End approval: content + payment together (Work & Reports)",
+     result:"Saved in Hub. Not sent/published yet — no confirmation received.",
+     billEstimate:bill?bill.estimate:null,billCap:bill?bill.cap:null,
+     cost:bill?("Estimate "+money(bill.estimate)+" · Cap "+money(bill.cap)):T("bill_free")});
+   else createWorkRecord(runPlan,prompt,runnable,bill);
    var msg=T("plan_started");pushMsg("ai",msg);bubble("ai",msg);speak(msg);
   }).catch(function(e){
    if(msgRef){msgRef.flowStarted=false;saveChats()}
    started=false;flow.textContent="";
+   if(localRec)updateWorkRecord(localRec.id,{status:"Draft ready on this device — not handed over yet",
+     result:"Plan + draft + report saved locally. Nothing sent, published or charged."});
    bubble("ai",/^LOCKED:/.test(String(e.message||e))?("🔒 "+String(e.message).slice(7)+" — "+T("plan_locked_note")):/sign in/i.test(String(e.message||e))?T("signin_first"):"⚠️ "+String(e.message||e));
    refreshGate();});
  }
@@ -731,7 +754,7 @@ function planCard(b,plan,prompt,msgRef,fresh){
   var ed=document.createElement("button");ed.type="button";ed.className="btn ghost";ed.textContent=T("plan_edit");
   ed.onclick=function(){setInput(prompt||"")};row2.appendChild(ed);
   var cx=document.createElement("button");cx.type="button";cx.className="btn ghost";cx.textContent=T("cancel");
-  cx.onclick=function(){if(msgRef){msgRef.cancelled=true;saveChats()}refreshGate()};row2.appendChild(cx);
+  cx.onclick=function(){if(msgRef){msgRef.cancelled=true;saveChats()}if(localRec)updateWorkRecord(localRec.id,{status:"Cancelled by you",publish:"Cancelled — nothing sent",result:"Cancelled by you. Nothing sent, nothing spent."});refreshGate()};row2.appendChild(cx);
  }
  renderSteps();refreshGate();
 }
@@ -782,7 +805,7 @@ async function showBillPopup(chain,paidSteps,onApprove){
      if(r!=null){amt=r;label=money(r)}
      else{unknown=true;label=T("bill_rate_end")}}
    if(amt!=null)total+=amt;
-   rows+='<div class="billrow"><span>'+esc(c.app)+" — "+esc(curLang()==="roman-ur"?c.title:(c.titleEn||c.title))+"</span><b>"+esc(label)+"</b></div>";});
+   rows+='<div class="billrow"><span>'+esc(c.app)+" — "+esc(c.titleEn||c.title)+"</span><b>"+esc(label)+"</b></div>";});
   if(hasSend&&fit!=null)rows+='<label class="sub" style="display:block;margin-top:10px">'+esc(T("bill_audience"))+
    ' <input type="number" min="0" max="'+fit+'" step="1" value="'+audience+'" data-audience style="width:110px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)"></label>';
   rows+='<div class="billrow"><span><b>'+esc(T("trust_estimate"))+"</b></span><b>"+(unknown?money(total)+" + ?":money(total))+"</b></div>";
@@ -797,6 +820,7 @@ async function showBillPopup(chain,paidSteps,onApprove){
   if(unknown&&!(cap>0))warn=T("bill_unknown");
   else if(!(cap>0))warn=T("bill_cap_hint");
   else if(cap<total)warn=T("bill_cap_hint");
+  else if(wallet==null)warn=T("bill_insufficient");
   else if(wallet!=null&&cap>wallet)warn=T("bill_insufficient");
   else{var v=capViolation(cap);
    if(v)warn=T("cost_over").replace("{which}",v.which).replace("{cap}",money(v.cap));}
@@ -816,20 +840,75 @@ async function showBillPopup(chain,paidSteps,onApprove){
 /* ---------- v13 work pipeline + reports (creator/worker/executor) ---------- */
 function workRecords(){try{return JSON.parse(localStorage.getItem("branleash_ai_work")||"[]")}catch(e){return[]}}
 function saveWork(r){try{localStorage.setItem("branleash_ai_work",JSON.stringify(r.slice(0,50)))}catch(e){}}
-function createWorkRecord(plan,prompt,chain,bill){
+/* v38: every command creates a REAL local plan + draft + report on this
+   device immediately — guest, locked or signed-in. Operating a software,
+   sending and spending stay approval/subscription gated; nothing is
+   claimed sent, published or charged without server confirmation. */
+function draftText(prompt,chain){
+ var p=String(prompt||""),t=p.toLowerCase();
+ var roman=/\b(banao|karo|bhejo|chahiye|mujhe|mera|meri|likho|dikhao)\b/.test(t);
+ var urdu=/[ٹڈڑےھں]/.test(p);
+ function pick(en,ur,ro){return urdu?ur:(roman?ro:en)}
+ if(/welcome|خوش آمدید/.test(t))return pick(
+  "Assalam-o-Alaikum [Name], welcome to [Business Name]! Thank you for contacting us. Tell us what you need and we will reply with price and details. Reply STOP to opt out.",
+  "السلام علیکم [نام]، [کاروبار کا نام] میں خوش آمدید! رابطے کا شکریہ۔ بتائیے آپ کو کیا چاہیے، ہم قیمت اور تفصیل بھیج دیں گے۔ بند کرنے کے لیے STOP لکھیں۔",
+  "Assalam-o-Alaikum [Name], [Business Name] me khush aamdeed! Rabtay ka shukriya. Bataein aap ko kya chahiye, hum price aur detail bhej dein ge. Band karne ke liye STOP likhein.");
+ if(/cart|abandon/.test(t))return pick(
+  "Assalam-o-Alaikum [Name], you left [Product] in your cart at [Business Name]. Complete your order here: [link]. Need help? Reply to this message. Reply STOP to opt out.",
+  "السلام علیکم [نام]، آپ نے [پروڈکٹ] کارٹ میں چھوڑی ہے۔ آرڈر یہاں مکمل کریں: [لنک]۔ مدد چاہیے تو اسی پیغام کا جواب دیں۔",
+  "Assalam-o-Alaikum [Name], aap ne [Product] cart me chhori hai. Order yahan complete karein: [link]. Madad chahiye to isi message ka reply karein.");
+ if(/order update|order status/.test(t))return pick(
+  "Assalam-o-Alaikum [Name], your order [Order ID] from [Business Name] is [confirmed / packed / on the way]. Expected delivery: [date]. Reply here for help.",
+  "السلام علیکم [نام]، آپ کا آرڈر [آرڈر نمبر] [تصدیق شدہ / پیک / روانہ] ہے۔ متوقع ڈیلیوری: [تاریخ]۔ مدد کے لیے یہیں جواب دیں۔",
+  "Assalam-o-Alaikum [Name], aap ka order [Order ID] [confirmed / packed / on the way] hai. Expected delivery: [date]. Madad ke liye yahin reply karein.");
+ if(/faq|price reply|price.*reply|jawab/.test(t))return pick(
+  "Assalam-o-Alaikum, thank you for asking. [Product/Service] is [price]. Delivery is [delivery detail] and payment is [payment detail]. Shall I book it for you?",
+  "السلام علیکم، پوچھنے کا شکریہ۔ [پروڈکٹ/خدمت] کی قیمت [قیمت] ہے۔ ڈیلیوری [تفصیل] اور ادائیگی [تفصیل] ہے۔ کیا میں آپ کے لیے بک کر دوں؟",
+  "Assalam-o-Alaikum, poochne ka shukriya. [Product/Service] ki price [price] hai. Delivery [detail] aur payment [detail] hai. Kya main aap ke liye book kar doon?");
+ if(/invoice|bill banao|رسید|انوائس/.test(t))return pick(
+  "INVOICE — [Business Name]\nCustomer: [Name] · Date: [date]\n1) [Item] × [qty] = [amount]\nSubtotal: [amount] · Tax/discount: [amount]\nTOTAL: [amount]\nPayment: [method]. Thank you!",
+  "انوائس — [کاروبار کا نام]\nکسٹمر: [نام] · تاریخ: [تاریخ]\n1) [آئٹم] × [تعداد] = [رقم]\nذیلی کل: [رقم] · ٹیکس/رعایت: [رقم]\nکل: [رقم]\nادائیگی: [طریقہ]۔ شکریہ!",
+  "INVOICE — [Business Name]\nCustomer: [Name] · Date: [date]\n1) [Item] × [qty] = [amount]\nSubtotal: [amount] · Tax/discount: [amount]\nTOTAL: [amount]\nPayment: [method]. Shukriya!");
+ if(/post|caption|eid|offer|sale|پوسٹ/.test(t))return pick(
+  "[Headline: your offer]\n[One line: what the customer gets + price/offer]\nVisit [Business Name], [area] — or message us to order.\n#[Business] #[City] #Offer",
+  "[سرخی: آپ کی پیشکش]\n[ایک سطر: کسٹمر کو کیا ملے گا + قیمت/پیشکش]\n[کاروبار کا نام]، [علاقہ] آئیں — یا آرڈر کے لیے پیغام بھیجیں۔",
+  "[Headline: aap ki offer]\n[Ek line: customer ko kya mile ga + price/offer]\n[Business Name], [area] aayein — ya order ke liye message karein.");
+ if(/campaign|whatsapp|message bhej|پیغام/.test(t))return pick(
+  "Assalam-o-Alaikum [Name], [Business Name] has [offer] for our customers until [date]. Reply YES for details, or STOP to opt out. (Opt-in customers only.)",
+  "السلام علیکم [نام]، [کاروبار کا نام] کی طرف سے [تاریخ] تک [پیشکش] ہے۔ تفصیل کے لیے YES، بند کرنے کے لیے STOP لکھیں۔ (صرف اجازت دینے والے کسٹمرز۔)",
+  "Assalam-o-Alaikum [Name], [Business Name] ki taraf se [date] tak [offer] hai. Detail ke liye YES, band karne ke liye STOP likhein. (Sirf opt-in customers.)");
+ var steps=chain.map(function(c,i){return (i+1)+") "+c.app+" — "+(c.titleEn||c.title)+": "+((c.stepsEn||c.steps||[]).join("; "))}).join("\n");
+ return pick("DRAFT PLAN\nCommand: "+p+"\n"+steps+"\nNext: open the software, check this draft, approve before sending/spending.",
+  "مسودہ منصوبہ\nکمانڈ: "+p+"\n"+steps+"\nاگلا قدم: سافٹ ویئر کھولیں، مسودہ جانچیں، بھیجنے/خرچ سے پہلے منظوری دیں۔",
+  "DRAFT PLAN\nCommand: "+p+"\n"+steps+"\nNext: software kholein, draft check karein, bhejne/kharch se pehle approve karein.");
+}
+function reportText(rec){
+ return "# Branleash AI — Work Report\nDate: "+new Date(rec.ts).toISOString()+"\nCommand: "+rec.prompt+
+  "\nSoftware: "+(rec.apps||[]).join(" → ")+"\nWork: "+(rec.titles||[]).join(" → ")+
+  "\nStatus: "+rec.status+"\nPublish/send: "+rec.publish+"\nResult: "+rec.result+
+  "\nCost: "+rec.cost+"\n\n## Draft\n"+rec.draft+"\n";
+}
+function downloadText(name,text,type){
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/markdown"}));
+ a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);}
+function createWorkRecord(plan,prompt,chain,bill,opts){
+ opts=opts||{};
  var apps=chain.map(function(c){return c.app});
  var titles=chain.map(function(c){return c.titleEn||c.title});
- var draft="Draft prepared by Branleash AI for: \u201C"+String(prompt||"").slice(0,220)+"\u201D\n"+
-  "Plan: "+chain.map(function(c,i){return (i+1)+") "+c.app+" — "+(c.titleEn||c.title)}).join("  ")+"\n"+
-  "Next: design/content and handoff in one flow — no approval in between. Content + payment approval together at the end.";
- var rec={id:"w"+Date.now(),ts:Date.now(),prompt:String(prompt||"").slice(0,400),apps:apps,titles:titles,
-  draft:draft,status:apps.indexOf("SCMS")>-1?"Handed to SCMS":"Draft ready",
-  publish:"End approval: content + payment together (Work & Reports)",
-  result:"Not published yet — no publish confirmation received.",
+ var rec={id:opts.id||("w"+Date.now()+Math.floor(Math.random()*999)),ts:Date.now(),
+  prompt:String(prompt||"").slice(0,400),apps:apps,titles:titles,
+  draft:draftText(prompt,chain),
+  status:opts.status||"Draft ready on this device",
+  publish:opts.publish||"Not sent/published — approval first, live channel only",
+  result:opts.result||"Plan + draft + report created locally. Nothing sent, published or charged.",
   billEstimate:bill?bill.estimate:null,billCap:bill?bill.cap:null,
-  cost:bill?("Estimate "+money(bill.estimate)+" · Cap "+money(bill.cap)):T("bill_free")};
+  cost:bill?("Estimate "+money(bill.estimate)+" · Cap "+money(bill.cap)):(chain.some(function(c){return ["send","spend","publish"].indexOf(c.approval)>-1})?"Not calculated yet — total bill popup before approval; nothing charged":T("bill_free"))};
  var r=workRecords();r.unshift(rec);saveWork(r);renderWork();
- toast("📊 Work record created — see Work & Reports");}
+ return rec;}
+function updateWorkRecord(id,patch){
+ if(!id)return null;var r=workRecords(),rec=null;
+ r.forEach(function(x){if(x.id===id){Object.assign(x,patch);rec=x}});
+ if(rec){saveWork(r);renderWork()}return rec;}
 
 /* ---------- v15 server approvals: MCP drafts (ai_approvals) ---------- */
 var apprCache={};
@@ -931,7 +1010,7 @@ async function decideServerApproval(id,ok,btn){
    titles:[rec.a.title||"AI approval"],
    draft:(rec.camp?(rec.camp.message_text||""):(rec.a.detail||"")),
    status:ok?"Approved by you":"Rejected by you",
-   publish:ok?"Content + payment approved — sending sirf live channel par":"Rejected — nothing sent",
+   publish:ok?"Content + payment approved — sending only on a live channel":"Rejected — nothing sent",
    result:ok?"Not sent yet — no publish confirmation received.":"Rejected by you. Nothing sent, nothing spent.",
    cost:"Estimate "+money(rec.total)+"; actual cost unknown until it really runs in SCMS."});
   saveWork(wr);renderWork();
@@ -1040,12 +1119,12 @@ var attachments=[];
 function addFiles(files){
  Array.prototype.forEach.call(files,function(f){
   if(f.type.indexOf("image/")===0){
-   if(f.size>2000000){toast(f.name+" — photo 2MB tak");return}
+   if(f.size>2000000){toast(f.name+" — "+T("v38_photo_big"));return}
    var rd=new FileReader();rd.onload=function(){attachments.push({name:f.name,img:rd.result});renderAtts();autoGrow()};
    rd.readAsDataURL(f);}
   else if(f.size<300000){f.text().then(function(t){
    attachments.push({name:f.name,text:t.slice(0,4000)});renderAtts();autoGrow()}).catch(function(){toast(T("copy_fail"))})}
-  else toast(f.name+" — text file 300KB tak");});}
+  else toast(f.name+" — "+T("v38_file_big"));});}
 $("fileInput").addEventListener("change",function(){addFiles(this.files);this.value=""});
 ["dragenter","dragover"].forEach(function(ev){$("composerBox").addEventListener(ev,function(e){
  e.preventDefault();$("composerBox").classList.add("drag")})});
@@ -1092,6 +1171,21 @@ async function sendText(raw,isRetry){
  var fileCtx=atts.filter(function(a){return a.text}).map(function(a){
   return "\n\n[Attached file: "+a.name+"]\n"+a.text}).join("");
  var chosen=targetApp;
+ /* v38: formulas first (never misrouted to a software plan) */
+ var fx=BranleashOne.formulaAnswer?BranleashOne.formulaAnswer(text,BranleashOne.detectLang(text)):null;
+ if(fx){pushMsg("ai",fx);var fr=bubble("ai",fx);followUps(fr.wrap);speak(fx);autoGrow();return}
+ /* v38: work report from real local records */
+ if(/(work report|report of my work|my work.*report|meri report|report banao|رپورٹ بنائیں|کام کی رپورٹ)/i.test(text)){
+  var recs=workRecords();
+  var rep=recs.length?("# Work Report\nRecords: "+recs.length+"\nApproved cap total: "+money(recs.reduce(function(a,r){return a+(parseFloat(r.billCap)||0)},0))+"\n\n"+recs.slice(0,10).map(function(r,i){return (i+1)+". "+r.titles.join(" → ")+" — "+r.status+" · "+r.result}).join("\n"))
+   :"No work records yet on this device. Give a command — for example a post, campaign, invoice or leads — and the plan, draft and report are created here immediately.";
+  pushMsg("ai",rep);var rr2=bubble("ai",rep);
+  var rb=document.createElement("div");rb.className="row";rb.style.display="flex";rb.style.gap="9px";rb.style.flexWrap="wrap";rb.style.marginTop="10px";
+  var db=document.createElement("button");db.type="button";db.className="btn ghost";db.textContent=T("v38_download_report");
+  db.onclick=function(){downloadText("branleash-work-report.md",rep+"\n\n"+workRecords().map(reportText).join("\n---\n"))};
+  var wb=document.createElement("button");wb.type="button";wb.className="btn ghost";wb.textContent="📊 "+T("v38_work_reports");
+  wb.onclick=function(){openWork()};rb.appendChild(db);rb.appendChild(wb);rr2.bubble.appendChild(rb);
+  speak(rep);autoGrow();return}
  var plan=BranleashOne.plan(text,chosen||null);
  if(chosen&&!plan)plan={app:chosen,page:"dashboard.html",title:"Work in "+chosen,approval:"draft",
   chain:[{app:chosen,page:"dashboard.html",title:"Work in "+chosen,approval:"draft",
@@ -1103,6 +1197,17 @@ async function sendText(raw,isRetry){
   var pm=pushMsg("ai",intro,{plan:plan,prompt:text});
   var r=bubble("ai",intro);planCard(r.bubble,plan,text,pm,true);
   speak(intro.replace(/\*/g,""));autoGrow();return}
+ if(/(draft|write|likho|banao|مسودہ|لکھیں)/i.test(text)){
+  var dchain=[{app:chosen||"SCMS",page:"composer.html",title:"Draft",titleEn:"Draft",approval:"draft",stepsEn:["Check the draft","Approve before sending"]}];
+  var drec=createWorkRecord({chain:dchain},text,dchain,null);
+  var dmsg=T("v38_local_saved")+"\n\n"+drec.draft;
+  var dm=pushMsg("ai",dmsg);var dr=bubble("ai",dmsg);
+  var drow=document.createElement("div");drow.className="row";drow.style.display="flex";drow.style.gap="9px";drow.style.flexWrap="wrap";drow.style.marginTop="10px";
+  var dcp=document.createElement("button");dcp.type="button";dcp.className="btn ghost";dcp.textContent=T("v38_copy_draft");
+  dcp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(drec.draft).then(function(){toast(T("copied"))})};
+  var ddl=document.createElement("button");ddl.type="button";ddl.className="btn ghost";ddl.textContent=T("v38_download_report");
+  ddl.onclick=function(){downloadText("branleash-work-report.md",reportText(drec))};
+  drow.appendChild(dcp);drow.appendChild(ddl);dr.bubble.appendChild(drow);autoGrow();return}
  busy=true;$("sendBtn").textContent="■";$("sendBtn").disabled=false;$("sendBtn").title="Stop";
  var myReq=++reqSeq,t0=Date.now();
  var th=document.createElement("div");th.className="thinking";th.id="thinking";
@@ -1158,4 +1263,6 @@ BranleashOne.session().then(function(s){
   renderProfileMenu(true,s.user.email);
  }}).catch(function(){});
 applyStatic();renderModes();renderTools();renderTarget();renderConvs();renderMsgs();renderTasks();loadDraft();
-</script><script src="/pro.js?v=bai37"></script><script src="/branleash-top5.js?v=bai37"></script><script src="/sidebar-fix.js?v=bai37" defer></script></body></html>
+try{var _cmd=new URLSearchParams(location.search).get("command")||new URLSearchParams(location.search).get("q");
+ if(_cmd){history.replaceState(null,"","/ai.html");setTimeout(function(){sendText(_cmd.slice(0,400))},350)}}catch(e){}
+</script><script src="/pro.js?v=bai38"></script><script src="/branleash-top5.js?v=bai38"></script><script src="/sidebar-fix.js?v=bai38" defer></script></body></html>

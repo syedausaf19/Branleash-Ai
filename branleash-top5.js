@@ -43,7 +43,7 @@ de:["🧠 Geschäftsgedächtnis","Einmal sagen — wird in jedem Befehl genutzt.
 ja:["🧠 ビジネスメモリ","一度伝えるだけ — すべてのコマンドで使われます。","ビジネス名","業界 / 販売するもの","都市 / エリア","お客様","ブランドトーン","主なオファー / 価格","決して言わない / 避ける","ビジネス規模","小規模","中規模","大規模","メモリを保存","✅ メモリを保存しました","クリア","⏰ ルーチン","繰り返しコマンド — 毎日または毎週。","コマンド","毎日","毎週","＋ ルーチンを追加","▶ 今すぐ実行","削除","⏰ ルーチンの時間","📚 コマンドライブラリ","ビジネス規模に合った既製コマンド。タップ — 編集 — 送信。","⌨️ ショートカット","閉じる","📈 作業分析","作業記録","承認上限の合計","ソフトウェア別","このデバイスにのみ保存されます。顧客データは学習に決して使われません。","ルーチンはリマインドし、Branleash AI が開いているときに実行されます。常時サーバースケジュールは近日公開 — 承認なしに送信や支出はされません。","ルーチンはまだありません。","あらゆるビジネス規模に","一人 / 一店舗：毎日の投稿、価格返信、請求書＋在庫、リードフォロー — 1コマンド、費用の前に承認。","成長チーム：週間コンテンツ計画、キャンペーン計算、売上レポート＋予測、レビュー、承認を一つのデスクで。","複数店舗 / 代理店：店舗・顧客レポート、月次予算、チームタスク、競合計画 — 上限と監査が先。","エディタに入力しました — 編集して送信してください。","曜日","時間",
 "今日の投稿","価格返信の下書き","請求書＋在庫確認","週間オファー動画","リードフォロー","週間コンテンツ計画","計算付きキャンペーン","売上＋予測","レビュー返信","ゲーム / アプリ宣伝","複数店舗レポート","代理店顧客レポート","月次予算計画","タスク＋承認","競合＋市場計画"]
 };
-function lang(){try{return localStorage.getItem("branleash_lang")||"en"}catch(e){return "en"}}
+function lang(){try{var l=localStorage.getItem("branleash_lang")||"en";return l==="roman-ur"?"ur":l}catch(e){return "en"}}
 function T(k){var i=KEYS.indexOf(k),a=L[lang()]||L.en;return (i>-1&&a[i])||L.en[i]||k}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}}
@@ -174,7 +174,7 @@ function renderLibrary(){
   b.querySelectorAll("[data-size]").forEach(function(x){x.onclick=function(){size=x.getAttribute("data-size");paint()}});
   b.querySelectorAll("[data-tpl]").forEach(function(x){x.onclick=function(){
    var t=TPL.filter(function(y){return y.t===x.getAttribute("data-tpl")})[0];
-   libD.classList.remove("open");fillComposer(lang()==="roman-ur"?t.ur:(lang()==="ur"&&t.us?t.us:t.en),false)}})}
+   libD.classList.remove("open");fillComposer(lang()==="ur"&&t.us?t.us:t.en,false)}})}
  paint()}
 /* ---------- Shortcuts ---------- */
 var scD=null;
