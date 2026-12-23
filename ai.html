@@ -325,8 +325,8 @@ html[dir="rtl"] .nav,html[dir="rtl"] .profile,html[dir="rtl"] .conv{text-align:r
 </aside>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
-<script src="/branleash-knowledge.js?v=v39"></script>
-<script src="/branleash-one.js?v=v39"></script>
+<script src="/branleash-knowledge.js?v=v40"></script>
+<script src="/branleash-one.js?v=v40"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -400,6 +400,7 @@ function renderTools(){
 function setInput(t){$("input").value=t;$("input").focus();autoGrow();saveDraft()}
 function closeMenus(){["modelMenu","plusMenu","profileMenu"].forEach(function(id){$(id).classList.remove("open")})}
 function toggleMenu(id,btn){var m=$(id),was=m.classList.contains("open");closeMenus();
+ ["modelBtn","plusBtn","profileBtn"].forEach(function(i){var b=$(i);if(b)b.setAttribute("aria-expanded","false")});
  if(!was){m.classList.add("open");if(btn)btn.setAttribute("aria-expanded","true")}}
 $("modelBtn").onclick=function(e){e.stopPropagation();toggleMenu("modelMenu",this)};
 $("plusBtn").onclick=function(e){e.stopPropagation();renderTools();toggleMenu("plusMenu",this)};
@@ -415,8 +416,8 @@ $("burger").onclick=function(){
  localStorage.setItem("branleash_ai_side",closed?"closed":"open");
  $("scrim").classList.toggle("show",!closed&&window.innerWidth<=860)};
 $("scrim").onclick=function(){$("shell").classList.add("closed");$("scrim").classList.remove("show");closeDrawer();closeWork()};
-function openDrawer(){renderTasks();$("drawer").classList.add("open");$("scrim").classList.add("show")}
-function closeDrawer(){$("drawer").classList.remove("open");
+function openDrawer(){renderTasks();$("drawer").classList.add("open");$("scrim").classList.add("show");$("appsBtn").setAttribute("aria-expanded","true")}
+function closeDrawer(){$("drawer").classList.remove("open");$("appsBtn").setAttribute("aria-expanded","false");
  if($("shell").classList.contains("closed"))$("scrim").classList.remove("show")}
 $("appsBtn").onclick=openDrawer;$("drawerClose").onclick=closeDrawer;
 Object.keys(BranleashOne.apps).forEach(function(k){var a=BranleashOne.apps[k];
@@ -434,7 +435,8 @@ function addTask(title,sub){var t=[];try{t=JSON.parse(localStorage.getItem("bran
 var langSel=$("langSel");
 BranleashOne.langs.forEach(function(l){var o=document.createElement("option");o.value=l.code;o.textContent=l.label;langSel.appendChild(o)});
 langSel.value=curLang();
-langSel.onchange=function(){localStorage.setItem("branleash_lang",langSel.value);
+langSel.onchange=function(){if(BranleashOne.applyLang)BranleashOne.applyLang(langSel.value,true);
+ else localStorage.setItem("branleash_lang",langSel.value);
  renderModes();renderTools();renderConvs();renderMsgs();renderTasks();applyStatic();renderProfileMenu(!document.body.classList.contains("guest"),$("profileName").dataset.email||"");toast("🌐 "+langSel.options[langSel.selectedIndex].text)};
 function applyStatic(){
  document.querySelectorAll("[data-i18n]").forEach(function(el){if(!document.body.classList.contains("guest")&&(el.id==="profileName"||el.id==="profileSub"))return;el.textContent=T(el.getAttribute("data-i18n"))});
@@ -490,7 +492,7 @@ if(!chats.length){try{(JSON.parse(localStorage.getItem("branleash_ai_chats")||"[
 function cur(){return chats.filter(function(c){return c.id===curId})[0]||null}
 function saveDraft(){try{localStorage.setItem("branleash_ai_draft_"+(curId||"new"),$("input").value)}catch(e){}}
 function loadDraft(){try{$("input").value=localStorage.getItem("branleash_ai_draft_"+(curId||"new"))||""}catch(e){$("input").value=""}autoGrow()}
-function newChat(){saveDraft();curId=null;renderConvs();renderMsgs();loadDraft();$("input").focus();
+function newChat(){saveDraft();curId=null;renderConvs();renderMsgs();loadDraft();$("input").focus();toast(T("new_chat"));
  if(window.innerWidth<=860){$("shell").classList.add("closed");$("scrim").classList.remove("show")}}
 $("newChat").onclick=newChat;
 function groupLabel(ts){var d=new Date(ts||Date.now()),now=new Date();
@@ -1054,7 +1056,7 @@ function renderWork(){
   list.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
    saveWork(workRecords().filter(function(x){return x.id!==b.getAttribute("data-del")}));renderWork()}});
  });}
-function openWork(){renderWork();loadServerApprovals();$("workDrawer").classList.add("open");$("scrim").classList.add("show")}
+function openWork(){renderWork();loadServerApprovals();$("workDrawer").classList.add("open");$("scrim").classList.add("show");$("workBtnTop").setAttribute("aria-expanded","true")}
 function closeWork(){$("workDrawer").classList.remove("open");
  if($("shell").classList.contains("closed"))$("scrim").classList.remove("show")}
 $("approvalRefresh").onclick=loadServerApprovals;
@@ -1265,4 +1267,4 @@ BranleashOne.session().then(function(s){
 applyStatic();renderModes();renderTools();renderTarget();renderConvs();renderMsgs();renderTasks();loadDraft();
 try{var _cmd=new URLSearchParams(location.search).get("command")||new URLSearchParams(location.search).get("q");
  if(_cmd){history.replaceState(null,"","/ai.html");setTimeout(function(){sendText(_cmd.slice(0,400))},350)}}catch(e){}
-</script><script src="/pro.js?v=v39"></script><script src="/branleash-top5.js?v=v39"></script><script src="/sidebar-fix.js?v=v39" defer></script><footer class="footer">Branleash AI by HiFive Matrix — v39 · © 2026 HiFive Matrix. All rights reserved.</footer></body></html>
+</script><script src="/pro.js?v=v40"></script><script src="/branleash-top5.js?v=v40"></script><script src="/sidebar-fix.js?v=v40" defer></script><footer class="footer"><span data-i18n="v40_footer">Branleash AI by HiFive Matrix — v40 · © 2026 HiFive Matrix. All rights reserved.</span></footer></body></html>

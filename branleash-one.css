@@ -319,9 +319,62 @@ body.dark .pro-item small{color:#d3ddd6!important}
   body.bl-rail-closed .topin{padding-inline-start:128px!important}
 }
 
-/* v39 sidebar/language overlap fix */
+/* v40 sidebar/language overlap fix */
 .bl-langwrap,.langwrap{position:static!important;inset:auto!important;float:none!important;display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:6px 0}
 .bl-langwrap select,.langwrap select{width:auto!important;max-width:150px;min-width:0}
 .sidebar,.pro-rail{overflow-x:hidden}
 .sidebar .bl-langwrap,.pro-rail .bl-langwrap,.sidebar .langwrap,.pro-rail .langwrap{width:100%;box-sizing:border-box;padding-inline:12px}
 @media(max-width:820px){.bl-langwrap select,.langwrap select{max-width:118px}}
+
+/* ===== v40: ?lang= Urdu fix companion — no horizontal overflow,
+   language pill never clipped, fixed Hub/Support never cover hero/CTA ===== */
+html,body{overflow-x:clip;max-width:100%}
+img,video,table{max-width:100%}
+.topin{flex-wrap:wrap!important;row-gap:8px}
+.topin .logo{min-width:0;flex:0 1 auto}
+.topin .nav{flex:1 1 200px;min-width:0}
+.bl-topactions{flex-wrap:wrap!important;max-width:100%;min-width:0}
+.bl-langwrap{max-width:min(210px,72vw);box-sizing:border-box}
+.bl-langwrap select{max-width:150px!important;min-width:0;text-overflow:ellipsis}
+.wrap{padding-bottom:170px}
+.footer{padding-bottom:110px}
+.hero .btn{margin:4px 6px 4px 0}
+@media(max-width:900px){
+  body.pro-has-rail .topin{padding-inline-start:118px!important}
+  .bl-langwrap{max-width:min(190px,62vw)}
+  .bl-langwrap select{max-width:128px!important}
+  .bl-dl,.bl-si{padding:8px 11px!important;font-size:13.5px}
+  .wrap{padding-bottom:190px}
+}
+@media(max-width:560px){
+  .topin{padding:8px 10px;gap:6px}
+  body.pro-has-rail .topin{padding-inline-start:112px!important}
+  .logo{font-size:16px}.logo img{width:30px;height:30px}
+  .bl-langwrap{padding:4px 8px;max-width:58vw}
+  .bl-langwrap select{max-width:104px!important;font-size:13.5px}
+  .hero{padding:24px 18px}
+  .hero .btn{display:inline-flex;margin:4px 4px 4px 0}
+  .price-cards{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .price-card{padding:12px 10px}.plan-price{font-size:24px}
+}
+/* v40 mobile header: logo never collapses, actions wrap inside viewport */
+.topin .logo{flex:0 0 auto}
+@media(min-width:901px){html body .pro-rail{padding-top:76px!important}}
+@media(max-width:900px){
+  .topin .nav{flex:1 1 auto;min-width:0}
+  body.pro-has-rail .topin .nav{display:none!important}
+  .bl-topactions{flex:1 0 100%!important;min-width:0;max-width:100%;justify-content:flex-start}
+  .bl-langwrap select{max-width:122px!important}
+}
+@media(max-width:560px){
+  #blInstallTop{display:none!important}
+  .bl-topactions{gap:6px}
+  .bl-langwrap{max-width:168px}
+  .bl-langwrap select{max-width:122px!important}
+}
+@media(max-width:900px){
+  html body.pro-has-rail .topin{padding-inline-start:10px!important;padding-inline-end:10px!important}
+  .topin .logo{margin-inline-start:108px}
+  .bl-langwrap{max-width:158px}
+  .bl-langwrap select{max-width:112px!important}
+}

@@ -290,7 +290,8 @@ function addStyle(){
  "body.dark .pro-panel,body.dark .pro-box,body.dark .pro-item{background:#222825!important;color:#f2f6f3!important;border-color:#46524b!important}",
  "body.dark .pro-box h3,body.dark .pro-item b,body.dark .pro-panel h2{color:#f2f6f3!important}",
  "body.dark .pro-box label{color:#d3ddd6!important}",
- ".topin{flex-wrap:nowrap!important}.nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.bl-topactions{flex-wrap:nowrap!important}",
+ ".topin{flex-wrap:wrap!important}.nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.bl-topactions{flex-wrap:wrap!important}",
+ "@media(min-width:901px){.topin{flex-wrap:nowrap!important}.bl-topactions{flex-wrap:nowrap!important}}",
  "body.dark th{color:#d3ddd6!important;border-bottom-color:#46524b!important}",
  ".pro-rail a .bl-ic,.side a .bl-ic,.side button .bl-ic{color:inherit;width:1.2em;height:1.2em}",
  ".cbtn .bl-ic,.iconbtn .bl-ic{width:20px;height:20px;color:inherit}",
@@ -319,8 +320,8 @@ function addStyle(){
  "html[dir='rtl'] .plan-price{direction:ltr;unicode-bidi:isolate}",
  "html[dir='rtl'] .btn,html[dir='rtl'] .badge,html[dir='rtl'] .pill{line-height:1.9}",
  "html[dir='rtl'] .side{border-left:1px solid var(--line,#e6ebe8)}",
- ".wrap{padding-bottom:120px}.footer{padding-bottom:96px}",
- "@media(max-width:820px){.nav{width:100%;overflow-x:auto;flex-wrap:nowrap!important;padding-bottom:4px}.wrap{padding-bottom:130px}}",
+ ".wrap{padding-bottom:170px}.footer{padding-bottom:120px}",
+ "@media(max-width:820px){.nav{width:100%;overflow-x:auto;flex-wrap:nowrap!important;padding-bottom:4px} .wrap{padding-bottom:190px}}",
  "body.dark th{color:#d3ddd6!important;border-bottom-color:#46524b!important}body.dark td{border-bottom-color:#2e3531!important}",
  "body.dark .pro-del{color:#ff9d97!important}",
  "body.dark .pro-box input,body.dark .pro-box select,body.dark .pro-box textarea{background:#1d211e!important;color:#f2f6f3!important;border-color:#5a6b60!important}",
@@ -635,9 +636,20 @@ function hubFloat(){
  if(!btn){
   btn=document.createElement("button");btn.type="button";btn.id="blHubBtn";
   btn.setAttribute("aria-haspopup","true");btn.setAttribute("aria-expanded","false");
-  btn.style.cssText="position:fixed;right:18px;left:auto;bottom:"+(page==="ai.html"?"96px":"18px")+";z-index:99995;background:#065c39;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.3)";
+  btn.style.cssText="position:fixed;right:14px;left:auto;bottom:"+(page==="ai.html"?"96px":"14px")+";z-index:99995;background:#065c39;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.3)";
+  var sup=document.createElement("a");sup.id="blSupportBtn";sup.href="/guide.html";
+  sup.style.cssText="position:fixed;right:14px;left:auto;bottom:"+(page==="ai.html"?"150px":"68px")+";z-index:99995;background:#fff;color:#065c39;border:2px solid #065c39;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+  document.body.appendChild(sup);
+  /* v40 mobile: stack hides at scroll top (hero/CTA/heading clear),
+     appears once the customer scrolls; physical right in EN and UR. */
+  function stackVis(){var mob=window.innerWidth<=820,hide=mob&&window.scrollY<200&&page!=="ai.html";
+    [btn,sup].forEach(function(el){el.style.opacity=hide?"0":"1";el.style.pointerEvents=hide?"none":"auto";
+      el.style.visibility=hide?"hidden":"visible";});
+    if(hide&&panel)panel.style.display="none";}
+  window.addEventListener("scroll",stackVis,{passive:true});
+  window.addEventListener("resize",stackVis);setTimeout(stackVis,50);
   panel=document.createElement("div");panel.id="blHubPanel";panel.setAttribute("role","menu");
-  panel.style.cssText="position:fixed;right:18px;left:auto;bottom:"+(page==="ai.html"?"154px":"76px")+";z-index:99995;width:min(320px,calc(100vw - 36px));background:#fff;color:#101a14;border:1px solid #cfddd3;border-radius:18px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.32);display:none;max-height:70vh;overflow:auto";
+  panel.style.cssText="position:fixed;right:14px;left:auto;bottom:"+(page==="ai.html"?"204px":"122px")+";z-index:99995;width:min(320px,calc(100vw - 36px));background:#fff;color:#101a14;border:1px solid #cfddd3;border-radius:18px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.32);display:none;max-height:70vh;overflow:auto";
   document.body.appendChild(panel);document.body.appendChild(btn);
   btn.onclick=function(){var open=panel.style.display!=="block";
    panel.style.display=open?"block":"none";btn.setAttribute("aria-expanded",open?"true":"false")};
@@ -648,6 +660,8 @@ function hubFloat(){
    panel.style.display="none";btn.setAttribute("aria-expanded","false")}});
  }
  btn.textContent="⬢ "+(window.BranleashOne?BranleashOne.t("v38_hub"):"Hub");
+ var _sup=document.getElementById("blSupportBtn");
+ if(_sup)_sup.textContent="💬 "+(window.BranleashOne?BranleashOne.t("v40_support"):"Support");
  panel.innerHTML="<b style='display:block;margin-bottom:10px'>"+
   (ur?"Branleash Hub — تمام سافٹ ویئر ایک ہی جگہ":"Branleash Hub — all software, one place")+"</b>"+
   HUB.map(function(h){

@@ -8,7 +8,7 @@
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-branleash-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=v39"></head>
+<link rel="stylesheet" href="/branleash-one.css?v=v40"></head>
 <body>
 <header class="top"><div class="topin">
 <a class="logo" href="/index.html"><img src="/icon-branleash-192.png" alt="">Branleash AI<small>Business, On Your Command.</small></a>
@@ -24,6 +24,15 @@
 <a class="btn ghost" href="/integrations.html" data-i18n="integrations">🔌 Integrations</a></p>
 <p id="installMsg" role="status"></p>
 </section>
+
+<section class="panel" id="pricing"><h2 data-i18n="v40_price_h">One subscription — clear prices</h2>
+<div class="price-cards">
+<div class="price-card"><b>Base</b><span class="plan-price">$72<small data-i18n="v40_per_month">/month</small></span></div>
+<div class="price-card"><b>Advance</b><span class="plan-price">$149<small data-i18n="v40_per_month">/month</small></span></div>
+<div class="price-card"><b>Pro</b><span class="plan-price">$199<small data-i18n="v40_per_month">/month</small></span></div>
+</div>
+<p class="muted" data-i18n="v40_price_note">Branleash AI has no separate subscription: it is included with every software. Yearly billing saves 20%: $691.20 / $1,430.40 / $1,910.40. Final price is shown before you pay.</p>
+<p><a class="btn" href="/subscription.html" data-i18n="v40_see_pack">See the one-subscription pack</a></p></section>
 
 <h2 data-i18n="choose_h">Choose your software after login</h2>
 <div class="grid" id="apps"></div>
@@ -43,8 +52,8 @@
 <p class="muted" data-i18n="linked_p">BMS product → SCCMS content → SCMS publish &amp; sell → CMS customers → BMS orders &amp; revenue. GADMS joins the same cycle for games &amp; apps: SCCMS makes graphics and trailers, SCMS launches them, CMS manages players and customers.</p>
 <p><a class="btn" href="/subscription.html" data-i18n="see_pack">See the one-subscription pack</a></p></section>
 </main>
-<footer class="footer">Branleash AI by HiFive Matrix — v39 · © 2026 HiFive Matrix. All rights reserved. · SCMS · SCCMS · GADMS · BMS · CMS</footer>
-<script src="/branleash-one.js?v=v39"></script>
+<footer class="footer"><span data-i18n="v40_footer">Branleash AI by HiFive Matrix — v40 · © 2026 HiFive Matrix. All rights reserved.</span> · SCMS · SCCMS · GADMS · BMS · CMS</footer>
+<script src="/branleash-one.js?v=v40"></script>
 <script>
 var g=document.getElementById("apps");
 function renderCards(acc){
@@ -68,4 +77,4 @@ function renderCards(acc){
 renderCards(null);
 BranleashOne.access().then(renderCards).catch(function(){});
 document.addEventListener("branleash-lang",function(){BranleashOne.access().then(renderCards).catch(function(){renderCards(null)})});
-</script><script src="/pro.js?v=v39"></script><script src="/branleash-top5.js?v=v39"></script><script src="/sidebar-fix.js?v=v39" defer></script></body></html>
+</script><script src="/pro.js?v=v40"></script><script src="/branleash-top5.js?v=v40"></script><script src="/sidebar-fix.js?v=v40" defer></script></body></html>
