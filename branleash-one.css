@@ -318,3 +318,10 @@ body.dark .pro-item small{color:#d3ddd6!important}
   body.bl-rail-closed.pro-has-rail{padding-left:0!important;padding-right:0!important}
   body.bl-rail-closed .topin{padding-inline-start:128px!important}
 }
+
+/* v39 sidebar/language overlap fix */
+.bl-langwrap,.langwrap{position:static!important;inset:auto!important;float:none!important;display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:6px 0}
+.bl-langwrap select,.langwrap select{width:auto!important;max-width:150px;min-width:0}
+.sidebar,.pro-rail{overflow-x:hidden}
+.sidebar .bl-langwrap,.pro-rail .bl-langwrap,.sidebar .langwrap,.pro-rail .langwrap{width:100%;box-sizing:border-box;padding-inline:12px}
+@media(max-width:820px){.bl-langwrap select,.langwrap select{max-width:118px}}

@@ -222,3 +222,5 @@ window.addEventListener("storage",run);
 try{var t=null;new MutationObserver(function(ms){if(ms&&ms.length&&ms.every(function(m){return m.type==="attributes"&&m.attributeName!=="style";}))return;clearTimeout(t);t=setTimeout(run,60);})
   .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});}catch(e){}
 })();
+
+/* v39: language selector stays in flow, never overlaps sidebar */(function(){function f(){document.querySelectorAll(".bl-langwrap,.langwrap").forEach(function(e){e.style.position="static";e.style.inset="auto";});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();setTimeout(f,800);})();
