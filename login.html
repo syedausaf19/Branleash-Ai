@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=v40">
+<link rel="stylesheet" href="/branleash-one.css?v=v41">
 <style>
 .google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px 20px;border:2px solid #0a7d4f;border-radius:999px;background:#fff;color:#14201a;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(10,125,79,.16)}
 .google-btn:hover{background:#e7f3ec}.google-btn:disabled{opacity:1;background:#d9efe1;color:#043d27;border-color:#065f3c;cursor:not-allowed}body.dark .google-btn:disabled{background:#173d2c;color:#a7f0c9;border-color:#8fe8bc}
@@ -89,8 +89,8 @@ body.dark .strength{background:#2e3531}
 <p id="msg" role="status" class="muted"></p>
 <p class="muted" data-i18n="comp_note">Branleash AI is a complementary service included with every software — pack, single subscription, trial or free services. There is no separate AI subscription, and locked paid features stay locked until subscribed.</p>
 </section></main>
-<footer class="footer"><span data-i18n="v40_footer">Branleash AI by HiFive Matrix — v40 · © 2026 HiFive Matrix. All rights reserved.</span> · SCMS · SCCMS · GADMS · BMS · CMS</footer>
-<script src="/branleash-one.js?v=v40"></script>
+<footer class="footer"><span data-i18n="v41_footer">Branleash AI by HiFive Matrix — v41 · © 2026 HiFive Matrix. All rights reserved.</span> · SCMS · SCCMS · GADMS · BMS · CMS</footer>
+<script src="/branleash-one.js?v=v41"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 var T=function(k){return BranleashOne.t(k)};
@@ -133,7 +133,8 @@ $("cPass").addEventListener("input",function(){
  var bar=$("strengthBar");bar.style.width=(s*20)+"%";
  bar.style.background=s<=2?"#d64545":s===3?"#e8a13a":"#0a7d4f";});
 if(recovery){show("setPassForm");}
-else BranleashOne.session().then(function(s){if(s)location.href=nextPath;}).catch(function(){});
+else{try{var _eh=new URLSearchParams(location.hash.replace(/^#/,"")).get("error_description");if(_eh)msg("❌ "+_eh);}catch(e){}
+ BranleashOne.session().then(function(s){if(s)location.href=nextPath;}).catch(function(){});}
 BranleashOne.client().then(function(sb){
  sb.auth.onAuthStateChange(function(ev){if(ev==="PASSWORD_RECOVERY"){recovery=true;show("setPassForm");}});
 }).catch(function(){});
@@ -141,7 +142,7 @@ $("googleBtn").onclick=async function(){
  if($("googleBtn").disabled)return;$("googleBtn").disabled=true;msg(T("google_wait"));
  try{var sb=await BranleashOne.client();
   var r=await sb.auth.signInWithOAuth({provider:"google",
-   options:{redirectTo:location.origin+nextPath,queryParams:{prompt:"select_account"}}});
+   options:{redirectTo:location.origin+"/login.html?next="+encodeURIComponent(nextPath),queryParams:{prompt:"select_account"}}});
   if(r.error)throw r.error;
  }catch(e){msg(friendly(e));$("googleBtn").disabled=false;}};
 $("loginForm").addEventListener("submit",async function(e){e.preventDefault();
@@ -187,4 +188,4 @@ $("setPassForm").addEventListener("submit",async function(e){e.preventDefault();
   history.replaceState(null,"","/login.html");
   setTimeout(function(){location.href="/home.html"},700);
  }catch(e){msg(friendly(e));$("setPassBtn").disabled=false;}});
-</script><script src="/pro.js?v=v40"></script><script src="/sidebar-fix.js?v=v40" defer></script></body></html>
+</script><script src="/pro.js?v=v41"></script><script src="/sidebar-fix.js?v=v41" defer></script></body></html>

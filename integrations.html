@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-branleash-180.png">
-<link rel="stylesheet" href="/branleash-one.css?v=v40">
+<link rel="stylesheet" href="/branleash-one.css?v=v41">
 <style>
 .int-status{font-size:13px;font-weight:650;color:var(--muted);line-height:1.45}
 .int-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
@@ -109,7 +109,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <p><a class="btn" href="/home.html" data-i18n="int_open_soft">Open my software</a> <a class="btn ghost" href="/guide.html" data-i18n="int_read_guide">Read the guide</a></p></section>
 <div id="intMsg" role="status"></div>
 </main>
-<footer class="footer"><span data-i18n="v40_footer">Branleash AI by HiFive Matrix — v40 · © 2026 HiFive Matrix. All rights reserved.</span> · SCMS · SCCMS · GADMS · BMS · CMS</footer>
+<footer class="footer"><span data-i18n="v41_footer">Branleash AI by HiFive Matrix — v41 · © 2026 HiFive Matrix. All rights reserved.</span> · SCMS · SCCMS · GADMS · BMS · CMS</footer>
 <div class="modal-bg" id="aiKeyModal" role="dialog" aria-modal="true" aria-labelledby="aiKeyTitle">
 <div class="modal"><h2 id="aiKeyTitle">Connect AI</h2>
 <p class="muted">Paste your own key. It is tested and saved encrypted on the server — never stored in this browser, never shown again, and cleared from this box after saving. Never share your key in chat.</p>
@@ -124,7 +124,7 @@ label.check{display:flex;gap:9px;font-weight:600;margin:8px 0}label.check input{
 <div class="modal"><h2 id="infoTitle">Info</h2><div id="infoBody"></div>
 <div class="row" id="infoActions"></div>
 <div class="row"><button class="btn ghost" id="infoClose" type="button">Close</button></div></div></div>
-<script src="/branleash-one.js?v=v40"></script>
+<script src="/branleash-one.js?v=v41"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -295,7 +295,7 @@ function loadFbSdk(appId){
  if(fbReady)return fbReady;
  fbReady=new Promise(function(resolve,reject){
   window.fbAsyncInit=function(){FB.init({appId:appId,autoLogAppEvents:true,xfbml:false,version:"v22.0"});resolve()};
-  var sc=document.createElement("script");sc.src="https://connect.facebook.net/en_US/sdk.js?v=v40";
+  var sc=document.createElement("script");sc.src="https://connect.facebook.net/en_US/sdk.js?v=v41";
   sc.async=true;sc.defer=true;sc.crossOrigin="anonymous";
   sc.onerror=function(){reject(new Error("Facebook SDK could not load. Check your connection and try again."))};
   document.head.appendChild(sc)});return fbReady}
@@ -489,4 +489,4 @@ if($("intRefresh"))$("intRefresh").onclick=async function(){
  $("intChecked").textContent=BranleashOne.t("int_checked")+": "+new Date().toLocaleTimeString();
  this.disabled=false;};
 acctMsg();
-</script><script src="/pro.js?v=v40"></script><script src="/branleash-top5.js?v=v40"></script><script src="/sidebar-fix.js?v=v40" defer></script></body></html>
+</script><script src="/pro.js?v=v41"></script><script src="/branleash-top5.js?v=v41"></script><script src="/sidebar-fix.js?v=v41" defer></script></body></html>

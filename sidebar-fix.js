@@ -46,7 +46,7 @@ function css(){
    "html[dir=rtl] body.bl-rail-closed .pro-rail,html[dir=rtl] body.bl-rail-closed .sidebar.bl-built{transform:translateX(110%)!important}"+
    "body.bl-rail-closed.pro-has-rail{padding-left:0!important;padding-right:0!important}"+
    "body.bl-rail-closed .topin{padding-inline-start:128px!important}}"+
-   "@media(min-width:901px){html body .sidebar,html body .pro-rail{width:248px!important;min-width:248px!important;flex:0 0 248px!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:16px 12px!important}"+
+   "@media(min-width:901px){html body .sidebar,html body .pro-rail{width:248px!important;min-width:248px!important;flex:0 0 248px!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:72px 12px 16px!important}"+
    "html body.pro-has-rail{padding-left:248px!important}"+
    "html[dir=rtl] body.pro-has-rail{padding-left:0!important;padding-right:248px!important}}"+
    "@media(max-width:900px){html body .sidebar,html body .pro-rail{width:min(300px,88vw)!important;min-width:0!important;max-width:88vw!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:72px 12px 16px!important}"+
@@ -223,4 +223,4 @@ try{var t=null;new MutationObserver(function(ms){if(ms&&ms.length&&ms.every(func
   .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});}catch(e){}
 })();
 
-/* v40: language selector stays in flow, never overlaps sidebar */(function(){function f(){document.querySelectorAll(".bl-langwrap,.langwrap").forEach(function(e){e.style.position="static";e.style.inset="auto";});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();setTimeout(f,800);})();
+/* v41: language selector stays in flow, never overlaps sidebar */(function(){function f(){document.querySelectorAll(".bl-langwrap,.langwrap").forEach(function(e){e.style.position="static";e.style.inset="auto";});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();setTimeout(f,800);})();

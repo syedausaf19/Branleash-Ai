@@ -640,7 +640,7 @@ function hubFloat(){
   var sup=document.createElement("a");sup.id="blSupportBtn";sup.href="/guide.html";
   sup.style.cssText="position:fixed;right:14px;left:auto;bottom:"+(page==="ai.html"?"150px":"68px")+";z-index:99995;background:#fff;color:#065c39;border:2px solid #065c39;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.22)";
   document.body.appendChild(sup);
-  /* v40 mobile: stack hides at scroll top (hero/CTA/heading clear),
+  /* v41 mobile: stack hides at scroll top (hero/CTA/heading clear),
      appears once the customer scrolls; physical right in EN and UR. */
   function stackVis(){var mob=window.innerWidth<=820,hide=mob&&window.scrollY<200&&page!=="ai.html";
     [btn,sup].forEach(function(el){el.style.opacity=hide?"0":"1";el.style.pointerEvents=hide?"none":"auto";
@@ -661,7 +661,7 @@ function hubFloat(){
  }
  btn.textContent="⬢ "+(window.BranleashOne?BranleashOne.t("v38_hub"):"Hub");
  var _sup=document.getElementById("blSupportBtn");
- if(_sup)_sup.textContent="💬 "+(window.BranleashOne?BranleashOne.t("v40_support"):"Support");
+ if(_sup)_sup.textContent="💬 "+(window.BranleashOne?BranleashOne.t("v41_support"):"Support");
  panel.innerHTML="<b style='display:block;margin-bottom:10px'>"+
   (ur?"Branleash Hub — تمام سافٹ ویئر ایک ہی جگہ":"Branleash Hub — all software, one place")+"</b>"+
   HUB.map(function(h){
